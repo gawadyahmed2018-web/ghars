@@ -130,7 +130,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .finder{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:38px;display:grid;grid-template-columns:.9fr 1.5fr;gap:30px;align-items:center}
 .finder label{font-weight:700;display:block;margin-bottom:6px;color:var(--green-soft);font-size:15px}
 .finder select{width:100%;font:inherit;font-weight:700;padding:12px 16px;border-radius:var(--r-md);border:0;background:var(--cream);color:var(--ink);min-height:50px}
-.finder-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.finder-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
 .finder-result{grid-column:1/-1}
 @media (max-width:980px){.finder{grid-template-columns:1fr}.finder-form{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.finder-form{grid-template-columns:1fr}.finder{padding:26px}}
@@ -309,6 +309,39 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
   body{background:#fff;font-size:13pt}.page{display:none!important}.page.on{display:block!important}
   .dgrid{grid-template-columns:1fr}.card{box-shadow:none;border:1px solid #ddd}
 }
+
+@keyframes dm-tape{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+@keyframes dm-roll{0%{transform:translateX(0) rotate(0)}70%,100%{transform:translateX(-250px) rotate(-540deg)}}
+@keyframes dm-rollh{0%{transform:translateX(0)}70%,100%{transform:translateX(-250px)}}
+@keyframes dm-flip{0%,15%{transform:rotate(0)}45%,100%{transform:rotate(180deg)}}
+@keyframes dm-drop{0%,45%{transform:translateY(-140px);opacity:0}50%{opacity:1}62%{transform:translateY(0)}70%{transform:translateY(-18px)}78%,100%{transform:translateY(0)}}
+@keyframes dm-walk{0%{transform:translateX(0)}100%{transform:translateX(-230px)}}
+@keyframes dm-legA{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+@keyframes dm-legB{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes dm-wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes dm-ballw{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes dm-fall{0%,25%{transform:translate(0,0)}50%{transform:translate(34px,138px)}58%{transform:translate(44px,120px)}66%,100%{transform:translate(54px,138px)}}
+@keyframes dm-pop{0%,55%{transform:scale(0);opacity:0}70%{transform:scale(1.15);opacity:1}80%,100%{transform:scale(1);opacity:1}}
+@keyframes dm-pick{0%,70%{transform:translate(0,0)}100%{transform:translate(-6px,-4px)}}
+@keyframes dm-five{0%,35%{transform:rotate(0)}50%,60%{transform:rotate(-38deg)}75%,100%{transform:rotate(0)}}
+@keyframes dm-fiveR{0%,35%{transform:rotate(0)}50%,60%{transform:rotate(38deg)}75%,100%{transform:rotate(0)}}
+@keyframes dm-spark{0%,45%{transform:scale(0);opacity:0}58%{transform:scale(1.2);opacity:1}80%,100%{transform:scale(1);opacity:0}}
+@keyframes dm-bub{0%,20%{transform:scale(0);opacity:0}32%{transform:scale(1.08);opacity:1}40%,100%{transform:scale(1);opacity:1}}
+@keyframes dm-conf{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(260px) rotate(540deg);opacity:0}}
+.dm-stage{position:relative;background:#fff;border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.dm-stage svg{width:100%;height:100%}
+.dm-scene{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.dm-scene.on{opacity:1}
+.dm-paused .dm *{animation-play-state:paused!important}
+.dm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dm-dots{display:flex;gap:8px;margin-inline-start:auto}
+.dm-dots button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-family:var(--display);font-weight:800}
+.dm-dots button[aria-current="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.dm-cap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;min-height:58px}
+.dm-cap .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);font-family:var(--display);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.dm-prog i{display:block;height:100%;background:var(--green);width:0}
+
 </style>
 </head>
 <body>
@@ -397,15 +430,21 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
     <div class="finder">
       <div><span class="eyebrow" style="background:var(--sun);color:var(--ink)">مولّد الأنشطة</span>
         <h2 class="ttl" style="font-size:clamp(28px,3.4vw,38px);margin-top:12px">قوليلنا عندك إيه…<br>ونقولك تعملوا إيه</h2>
-        <p style="color:#cfd8c9;margin-top:8px">٣ أسئلة، ونطلّعلك نشاط مناسب في ثانية.</p></div>
+        <p style="color:#cfd8c9;margin-top:8px">٤ أسئلة، ونطلّعلك نشاط مناسب في ثانية.</p></div>
       <form class="finder-form" id="finderForm">
-        <div><label for="fAge">سن طفلك</label><select id="fAge"><option value="all">أي سن</option><option value="34">٣–٤ سنين</option><option value="45">٤–٥ سنين</option><option value="57">٥–٧ سنين</option></select></div>
-        <div><label for="fTime">الوقت المتاح</label><select id="fTime"><option value="99">أي وقت</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="20">٢٠ دقيقة</option></select></div>
-        <div><label for="fMood">طفلك دلوقتي</label><select id="fMood"><option value="all">أي حالة</option><option value="energy">مليان طاقة</option><option value="calm">محتاج يهدى</option><option value="curious">بيسأل كتير</option></select></div>
-        <button class="btn btn-sun" type="submit">طلّعيلي نشاط</button>
+        <div><label for="fAge">سن طفلك</label><select id="fAge"><option value="all">أي سن</option><option value="3">٣ سنين</option><option value="4">٤ سنين</option><option value="5">٥ سنين</option><option value="6">٦ سنين</option><option value="7">٧ سنين</option></select></div>
+        <div><label for="fTime">الوقت المتاح</label><select id="fTime"><option value="99">أي وقت</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">١٥ دقيقة</option><option value="20">٢٠ دقيقة</option><option value="30">نص ساعة</option></select></div>
+        <div><label for="fMood">طفلك دلوقتي</label><select id="fMood"><option value="all">أي حالة</option><option value="energy">مليان طاقة</option><option value="calm">محتاج يهدى</option><option value="curious">بيسأل كتير</option><option value="bored">زهقان</option><option value="upset">متضايق أو متعصّب</option><option value="sleep">قبل النوم</option><option value="siblings">مع إخواته أو أصحابه</option></select></div>
+        <div><label for="fPlace">إنتوا فين؟</label><select id="fPlace"><option value="all">أي مكان</option><option value="in">جوّه البيت</option><option value="kitchen">في المطبخ</option><option value="out">البلكونة أو برّه</option><option value="car">في العربية أو المشوار</option></select></div>
+        <button class="btn btn-sun" type="submit" style="grid-column:1/-1">طلّعيلي نشاط</button>
         <div class="finder-result" id="finderResult" aria-live="polite"></div>
       </form>
     </div>
+  </div>
+
+  <div class="wrap section reveal" style="padding-top:0">
+    <div class="sec-head"><div><span class="eyebrow">حسب حالة طفلك</span><h2 class="ttl" style="margin-top:10px">طفلك عامل إيه النهارده؟</h2><p class="muted">اختاري حالته، ونوريكي أنشطة تناسبها.</p></div></div>
+    <div class="grid g4" id="moodGrid"></div>
   </div>
 
   <div class="wrap section reveal" style="padding-top:0">
@@ -478,6 +517,7 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
         <div><h4>المهارة</h4><div class="opts" id="fSkills"></div></div>
         <div><h4>الوقت</h4><div class="opts" id="fTimes"></div></div>
         <div><h4>طفلك دلوقتي</h4><div class="opts" id="fMoods"></div></div>
+        <div><h4>المكان</h4><div class="opts" id="fPlaces"></div></div>
         <label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer"><input type="checkbox" id="fFav" style="width:20px;height:20px;accent-color:#b04824"> المفضّلة بس</label>
         <button class="btn btn-ghost btn-sm" id="clearF" type="button">امسحي الفلاتر</button>
       </aside>
@@ -817,6 +857,254 @@ tree(n){ /* growing tree: n leaves (0..30) */
   return svgWrap(320,300,`${crown}<path d="M150 300V170c0-10-18-24-30-40l8-6c10 12 22 22 22 26V110h20v50c4-6 16-16 24-28l8 6c-10 18-32 32-32 40v122z" fill="${C.clay}"/><path d="M40 300c0-14 54-22 120-22s120 8 120 22z" fill="#c45a32"/>${leaves}`,'شجرة طفلك');}
 };
 </script>
+<script>/* Animated step-by-step demos. Each step is a looping SVG scene (CSS keyframes, 4s). */
+const dmAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const DEMO_CSS = `
+@keyframes dm-tape{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+@keyframes dm-roll{0%{transform:translateX(0) rotate(0)}70%,100%{transform:translateX(-250px) rotate(-540deg)}}
+@keyframes dm-rollh{0%{transform:translateX(0)}70%,100%{transform:translateX(-250px)}}
+@keyframes dm-flip{0%,15%{transform:rotate(0)}45%,100%{transform:rotate(180deg)}}
+@keyframes dm-drop{0%,45%{transform:translateY(-140px);opacity:0}50%{opacity:1}62%{transform:translateY(0)}70%{transform:translateY(-18px)}78%,100%{transform:translateY(0)}}
+@keyframes dm-walk{0%{transform:translateX(0)}100%{transform:translateX(-230px)}}
+@keyframes dm-legA{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+@keyframes dm-legB{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes dm-wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes dm-ballw{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes dm-fall{0%,25%{transform:translate(0,0)}50%{transform:translate(34px,138px)}58%{transform:translate(44px,120px)}66%,100%{transform:translate(54px,138px)}}
+@keyframes dm-pop{0%,55%{transform:scale(0);opacity:0}70%{transform:scale(1.15);opacity:1}80%,100%{transform:scale(1);opacity:1}}
+@keyframes dm-pick{0%,70%{transform:translate(0,0)}100%{transform:translate(-6px,-4px)}}
+@keyframes dm-five{0%,35%{transform:rotate(0)}50%,60%{transform:rotate(-38deg)}75%,100%{transform:rotate(0)}}
+@keyframes dm-fiveR{0%,35%{transform:rotate(0)}50%,60%{transform:rotate(38deg)}75%,100%{transform:rotate(0)}}
+@keyframes dm-spark{0%,45%{transform:scale(0);opacity:0}58%{transform:scale(1.2);opacity:1}80%,100%{transform:scale(1);opacity:0}}
+@keyframes dm-bub{0%,20%{transform:scale(0);opacity:0}32%{transform:scale(1.08);opacity:1}40%,100%{transform:scale(1);opacity:1}}
+@keyframes dm-conf{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(260px) rotate(540deg);opacity:0}}
+.dm-stage{position:relative;background:#fff;border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.dm-stage svg{width:100%;height:100%}
+.dm-scene{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.dm-scene.on{opacity:1}
+.dm-paused .dm *{animation-play-state:paused!important}
+.dm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dm-dots{display:flex;gap:8px;margin-inline-start:auto}
+.dm-dots button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-family:var(--display);font-weight:800}
+.dm-dots button[aria-current="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.dm-cap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;min-height:58px}
+.dm-cap .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);font-family:var(--display);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.dm-prog i{display:block;height:100%;background:var(--green);width:0}
+`;
+const A = (name, dur, extra='') => `style="animation:${name} ${dur}s ${extra||'ease-in-out'} infinite"`;
+const SKN='#e0a77f', HR='#3b2a20';
+/* walking kid, facing left, local origin at feet center */
+function walker(cupBall, legs=true){
+  const leg=(cls,x)=>`<g style="transform-origin:${x}px -58px;${legs?`animation:${cls} .6s ease-in-out infinite`:''}"><path d="M${x} -58V-8" stroke="#2b7246" stroke-width="13" stroke-linecap="round"/><ellipse cx="${x-6}" cy="-4" rx="10" ry="5" fill="#22301f"/></g>`;
+  return `<g>${leg('dm-legA',-6)}${leg('dm-legB',6)}
+    <rect x="-20" y="-112" width="40" height="58" rx="16" fill="#f5b83d"/>
+    <path d="M-14 -100L-40 -96L-52 -112" stroke="${SKN}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M14 -100L22 -76" stroke="${SKN}" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="0" cy="-136" r="22" fill="${SKN}"/>
+    ${[0,1,2,3,4,5].map(i=>{const a=Math.PI*(1+i/5);return `<circle cx="${(Math.cos(a)*21).toFixed(1)}" cy="${(-140+Math.sin(a)*21).toFixed(1)}" r="9" fill="${HR}"/>`}).join('')}
+    <circle cx="-10" cy="-134" r="2.6" fill="#22301f"/><path d="M-14 -124q5 4 10 0" stroke="#22301f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <g transform="translate(-52 -114)">${cupBall}</g></g>`;
+}
+const CUP=`<path d="M-15 0h30l-5 -38h-20z" fill="#4f9fcf"/><rect x="-17" y="-2" width="34" height="7" rx="3.5" fill="#2b7246"/>`; /* upside-down cup: rim at bottom */
+const BALL=(r=12)=>`<circle r="${r}" fill="#b04824"/><path d="M-${r*.85} -${r*.25}q${r*.85} ${r*.5} ${r*1.7} 0M-${r*.85} ${r*.3}q${r*.85} -${r*.5} ${r*1.7} 0" stroke="#fbe7dd" stroke-width="${(r*.14).toFixed(1)}" fill="none"/>`;
+const floor = `<rect x="0" y="230" width="400" height="70" fill="#e0f0da"/><rect x="0" y="0" width="400" height="230" fill="#fff8ec"/>`;
+const labelT=(x,y,t,c='#22301f',s=18)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Baloo Bhaijaan 2,Tajawal" font-weight="800" font-size="${s}" fill="${c}">${t}</text>`;
+
+const DEMOS = {
+ cups: {
+  title:'شوفي إزاي بيتعمل',
+  steps:[
+   {cap:'اعملي خط مستقيم على الأرض بالشريط اللاصق، طوله حوالي ٣ متر.',
+    svg:`${floor}
+      <g style="transform-origin:330px 262px;animation:dm-tape 4s ease-in-out infinite"><rect x="80" y="256" width="250" height="12" rx="6" fill="#f5b83d"/></g>
+      <g style="animation:dm-rollh 4s ease-in-out infinite"><path d="M338 262L360 180" stroke="${SKN}" stroke-width="16" stroke-linecap="round"/></g>
+      <g transform="translate(330 262)"><g style="animation:dm-roll 4s ease-in-out infinite"><circle r="20" fill="#f5b83d"/><circle r="9" fill="#fff8ec"/><path d="M0 -20v6" stroke="#22301f" stroke-width="3"/></g></g>
+      <path d="M80 286h250" stroke="#5b6355" stroke-width="2" stroke-dasharray="4 5"/><path d="M80 280v12M330 280v12" stroke="#5b6355" stroke-width="2"/>
+      ${labelT(205,40,'خط من الشريط اللاصق',undefined,22)}${labelT(205,296+0,'')}<g transform="translate(205 285)"><rect x="-34" y="-14" width="68" height="26" rx="13" fill="#fff"/>${labelT(0,6,'٣ متر','#5b6355',15)}</g>`},
+   {cap:'اقلبي الكوباية وحطّي الكورة فوقها، وخلّي طفلك يمسكها بإيد واحدة.',
+    svg:`${floor}
+      <rect x="120" y="190" width="160" height="40" rx="10" fill="#e9dfcb"/>
+      <g transform="translate(200 172)"><g style="transform-origin:0 -19px;animation:dm-flip 4s ease-in-out infinite"><g transform="translate(0 -19) rotate(180) translate(0 19)">${CUP.replace('#4f9fcf','#4f9fcf')}</g></g></g>
+      <g transform="translate(200 116)"><g style="animation:dm-drop 4s ease-out infinite">${BALL(16)}</g></g>
+      <path d="M130 120q-30-20-10-60" stroke="#b04824" stroke-width="4" fill="none" stroke-dasharray="3 7" stroke-linecap="round"/>
+      ${labelT(200,40,'اقلبي الكوباية… وفوقها الكورة',undefined,22)}`},
+   {cap:'طفلك يمشي على الخط لآخره من غير ما الكورة تقع.',
+    svg:`${floor}<rect x="40" y="256" width="320" height="12" rx="6" fill="#f5b83d"/>
+      <g transform="translate(330 262)"><g style="animation:dm-walk 4s linear infinite">${walker(`<g style="animation:dm-wob .8s ease-in-out infinite;transform-origin:0 0">${CUP}<g transform="translate(0 -50)"><g style="animation:dm-ballw .8s ease-in-out infinite">${BALL(12)}</g></g></g>`)}</g></g>
+      ${labelT(200,40,'امشي على الخط… براحة!',undefined,22)}`},
+   {cap:'لو الكورة وقعت؟ عادي! يرجّعها ويكمّل من مكانه.',
+    svg:`${floor}<rect x="40" y="256" width="320" height="12" rx="6" fill="#f5b83d"/>
+      <g transform="translate(240 262)">${walker(`${CUP}`,false)}</g>
+      <g transform="translate(188 326)"><g style="animation:dm-fall 4s ease-in infinite"><g transform="translate(0 -228)">${BALL(12)}</g></g></g>
+      <g transform="translate(92 112)"><g style="transform-origin:0 30px;animation:dm-bub 4s ease-out infinite"><rect x="-76" y="-34" width="152" height="62" rx="22" fill="#fff" stroke="#e9dfcb" stroke-width="3"/><path d="M34 26l22 22 0-24z" fill="#fff"/>${labelT(0,6,'مش مهم! كمّل',undefined,22)}</g></g>
+      ${labelT(200,40,'الغلط جزء من اللعبة',undefined,22)}`},
+   {cap:'شجّعيه على المحاولة: «عجبني إنك ركّزت وكمّلت». وجرّبوها بكوبايتين!',
+    svg:`${floor}
+      ${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${40+i*40}" y="0" width="10" height="16" rx="3" fill="${['#f5b83d','#4f9fcf','#b04824','#6fb35a'][i%4]}" style="animation:dm-conf ${2.2+(i%3)*.5}s linear ${-(i*.37).toFixed(2)}s infinite"/>`).join('')}
+      <g transform="translate(150 262)">${walker('',false).replace('<g transform="translate(-52 -114)"></g>','')}</g>
+      <g transform="translate(262 262)"><path d="M-12 -70V-8M12 -70V-8" stroke="#22301f" stroke-width="15" stroke-linecap="round"/><rect x="-26" y="-150" width="52" height="88" rx="20" fill="#6fb35a"/><circle cy="-176" r="24" fill="#f3c9a4"/><path d="M-30 -170a30 30 0 0 1 60 0v34c-10 10-50 10-60 0z" fill="#b04824"/><circle cy="-176" r="20" fill="#f3c9a4"/><circle cx="-8" cy="-178" r="2.6" fill="#22301f"/><path d="M-12 -168q5 4 10 0" stroke="#22301f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <g style="transform-origin:-20px -136px;animation:dm-fiveR 4s ease-in-out infinite"><path d="M-20 -136L-52 -170" stroke="#f3c9a4" stroke-width="12" stroke-linecap="round"/></g></g>
+      <g transform="translate(196 104) scale(.8)"><g style="transform-origin:0 0;animation:dm-spark 4s ease-out infinite"><circle r="16" fill="#f5b83d"/><path d="M0 -34v-14M0 34v14M-34 0h-14M34 0h14M-24 -24l-10-10M24 24l10 10M24 -24l10-10M-24 24l-10 10" stroke="#f5b83d" stroke-width="6" stroke-linecap="round"/></g></g>
+      ${labelT(200,40,'عجبني إنك ركّزت وكمّلت!','#2b7246',24)}`}
+  ]}
+};
+
+function demoHtml(id){
+  const d = DEMOS[id]; if(!d) return '';
+  return `<div class="card" style="padding:24px" id="dmBox"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 class="ttl" style="font-size:28px">${d.title}</h2><span class="chip" style="background:var(--sun-soft)">فيديو صامت، خطوة بخطوة</span></div>
+   <div class="dm-stage" id="dmStage">${d.steps.map((s,i)=>`<div class="dm-scene dm ${i?'':'on'}" data-i="${i}"><svg viewBox="0 0 400 300" role="img" aria-label="${s.cap}">${s.svg}</svg></div>`).join('')}</div>
+   <div class="dm-prog"><i id="dmProg"></i></div>
+   <div class="dm-cap"><span class="n" id="dmN">١</span><p id="dmCap" style="font-size:18px;font-weight:500;padding-top:6px">${d.steps[0].cap}</p></div>
+   <div class="dm-bar"><button class="btn btn-green btn-sm" id="dmPlay" type="button">إيقاف مؤقت</button><button class="btn btn-ghost btn-sm" id="dmPrev" type="button">السابق</button><button class="btn btn-ghost btn-sm" id="dmNext" type="button">التالي</button>
+     <div class="dm-dots">${d.steps.map((s,i)=>`<button type="button" data-dm="${i}" aria-current="${!i}" aria-label="الخطوة ${i+1}">${dmAr(i+1)}</button>`).join('')}</div></div></div>`;
+}
+let dmT=null;
+function demoMount(id){
+  const d = DEMOS[id]; if(!d) return;
+  let i=0, playing=true, t0=performance.now(); const STEP=4000;
+  const scenes=[...document.querySelectorAll('#dmStage .dm-scene')];
+  const show=n=>{ i=(n+scenes.length)%scenes.length; scenes.forEach((s,k)=>s.classList.toggle('on',k===i));
+    document.getElementById('dmCap').textContent=d.steps[i].cap; document.getElementById('dmN').textContent=dmAr(i+1);
+    document.querySelectorAll('[data-dm]').forEach((b,k)=>b.setAttribute('aria-current',k===i)); t0=performance.now();
+    scenes[i].querySelectorAll('*').forEach(el=>{ if(el.getAnimations) el.getAnimations().forEach(a=>{a.currentTime=0;}); }); };
+  const loop=now=>{ if(!document.getElementById('dmStage')) return; if(playing){ const p=Math.min(1,(now-t0)/STEP); document.getElementById('dmProg').style.width=(p*100)+'%'; if(p>=1) show(i+1); } else t0=now-parseFloat(document.getElementById('dmProg').style.width||0)/100*STEP; dmT=requestAnimationFrame(loop); };
+  cancelAnimationFrame(dmT); dmT=requestAnimationFrame(loop);
+  document.getElementById('dmPlay').onclick=()=>{ playing=!playing; document.getElementById('dmStage').classList.toggle('dm-paused',!playing); document.getElementById('dmPlay').textContent=playing?'إيقاف مؤقت':'تشغيل'; };
+  document.getElementById('dmPrev').onclick=()=>show(i-1);
+  document.getElementById('dmNext').onclick=()=>show(i+1);
+  document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>show(+b.dataset.dm));
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ document.getElementById('dmPlay').click(); }
+}
+</script>
+<script>/* New activities. y = ages in years, moods = list, place: in | out | kitchen | car */
+const MORE = [
+ {id:'obstacle',t:'ممر العقبات بالمخدات',s:'motor',y:[3,4,5,6],min:15,moods:['energy','bored','siblings'],place:'in',
+  d:'نحوّل الصالة لممر مغامرات: نطلع وننزل ونزحف ونلف.',tools:['مخدات','كرسي','بطانية','شريط لاصق'],
+  steps:['رصّي المخدات في خط علشان يمشي عليها.','حطّي البطانية فوق كرسيين يزحف تحتها.','اعملي خط بالشريط في الآخر يقف عليه ويقول «وصلت!».','عدّي المحاولات، وغيّري الترتيب كل مرة.'],
+  easy:'٣ عقبات بس، وإنتِ ماسكة إيده.',hard:'يعدّي الممر وهو شايل كوباية مية.',skills:'التخطيط الحركي، والتوازن، والثقة.',safe:'بعيد عن الترابيزات والزوايا الحادة.'},
+ {id:'balloon',t:'البالونة متقعش!',s:'motor',y:[3,4,5,6,7],min:10,moods:['energy','siblings','bored'],place:'in',
+  d:'نخبّط البالونة لفوق ومنسيبهاش تلمس الأرض.',tools:['بالونة'],
+  steps:['انفخي البالونة واربطيها.','العبوا تخبّطوها لفوق بالإيد بس.','غيّروا: بالراس، بالكوع، بالرجل.','عدّوا كام خبطة قبل ما تقع.'],
+  easy:'يمسك البالونة ويرميها لفوق ويلقفها.',hard:'يخبّطها وهو واقف على رجل واحدة.',skills:'التناسق بين العين والإيد، والتركيز.',safe:'البالونة المفرقعة خطر لو اتحطت في البُق. شيلي القطع فورًا.'},
+ {id:'lava',t:'الأرض حِمَم!',s:'motor',y:[3,4,5,6,7],min:10,moods:['energy','siblings'],place:'in',
+  d:'الأرض بقت حمم بركانية، ولازم ننط من جزيرة لجزيرة.',tools:['مخدات أو فوط'],
+  steps:['وزّعي المخدات على الأرض بمسافات: دي الجزر.','قولي «الأرض حمم!» والكل ينط على جزيرة.','شيلي جزيرة كل جولة.','اللي يوصل لآخر الأوضة من غير ما يلمس الأرض يكسب.'],
+  easy:'جزر قريبة من بعض.',hard:'ينط برجل واحدة بس.',skills:'القوة، والتخطيط، والتوازن.',safe:'المخدات تكون مش بتتزحلق على البلاط.'},
+ {id:'spoonrace',t:'سباق المعلقة',s:'motor',y:[4,5,6,7],min:10,moods:['energy','siblings'],place:'in',
+  d:'نشيل كورة صغيرة في معلقة ونوصل بيها من غير ما تقع.',tools:['معلقة كبيرة','كورة صغيرة أو برتقانة صغيرة'],
+  steps:['حدّدي خط البداية وخط النهاية.','الطفل يحط الكورة في المعلقة ويمسكها بإيد واحدة.','يمشي لحد النهاية من غير ما الكورة تقع.','العبوا سباق بين الإخوات أو مع الساعة.'],
+  easy:'يمسك المعلقة بإيديه الاتنين.',hard:'يمسك المعلقة ببُقّه (معلقة بلاستيك).',skills:'التوازن، والتحكم، والصبر.',safe:'—'},
+ {id:'traffic',t:'إشارة المرور',s:'motor',y:[3,4,5,6],min:5,moods:['energy','siblings'],place:'out',
+  d:'أخضر نجري، أصفر نمشي، أحمر نقف مكاننا.',tools:['٣ ورقات: أحمر وأصفر وأخضر'],
+  steps:['وريه الألوان واتفقوا على معنى كل لون.','ارفعي لون، وهو يتحرك على حسبه.','غيّري الألوان بسرعة علشان يركّز.','بدّلوا: هو يرفع وإنتِ تتحركي.'],
+  easy:'لونين بس: أخضر وأحمر.',hard:'زوّدي ألوان جديدة: أزرق نط، أبيض نلف.',skills:'التحكم في النفس، والانتباه، وقواعد المرور.',safe:'في مكان واسع، بعيد عن الشارع.'},
+ {id:'animalyoga',t:'يوجا الحيوانات',s:'motor',y:[3,4,5,6,7],min:10,moods:['calm','sleep','upset'],place:'in',
+  d:'٥ وضعيات هادية بأسماء حيوانات، تهدّي الجسم والدماغ.',tools:['مفرش أو سجادة'],
+  steps:['القطة: على إيديك وركبك، ضهرك يطلع وينزل.','الشجرة: اقف على رجل وارفع إيديك.','الفراشة: اقعد وضمّ رجليك وحرّك ركبك.','الطفل النايم: اقعد على ركبك وانزل لقدّام ونفّس.'],
+  easy:'٣ وضعيات بس، ١٠ ثواني لكل واحدة.',hard:'يمسك الوضعية ٢٠ ثانية ويعدّ.',skills:'المرونة، والتوازن، وتهدئة النفس.',safe:'من غير أي ضغط على الجسم.'},
+ {id:'volcano',t:'البركان',s:'science',y:[4,5,6,7],min:15,moods:['curious','bored'],place:'kitchen',
+  d:'بيكنج صودا وخل… وبركان بيفور في المطبخ!',tools:['كوباية','بيكنج صودا','خل','لون طعام','صينية'],
+  steps:['حطّي الكوباية في الصينية، وفيها معلقتين بيكنج صودا.','نقّطوا شوية لون أحمر.','صبّوا الخل بالراحة… وشوفوا البركان!','اسأليه: «تفتكر الفقاقيع دي جت منين؟»'],
+  easy:'إنتِ اللي تصبّي، وهو يتفرج ويعدّ.',hard:'جرّبوا كميات مختلفة: إمتى البركان بيبقى أكبر؟',skills:'الملاحظة، والسبب والنتيجة، والفضول.',safe:'الخل بيحرق العين. تحت إشراف كامل، ومن غير أكل أو شرب.'},
+ {id:'sinkfloat',t:'يغرق ولا يعوم؟',s:'science',y:[3,4,5,6],min:10,moods:['curious','calm'],place:'kitchen',
+  d:'نخمّن الأول، وبعدين نجرّب: أنهي حاجة هتغرق؟',tools:['طشت مية','حاجات من البيت: معلقة، ورقة، فلينة، مفتاح، ليمونة'],
+  steps:['اعرضي الحاجات وخلّيه يخمّن: هتغرق ولا هتعوم؟','حطّوا كل حاجة في المية وشوفوا.','قسّموها مجموعتين: غرقت، وعامت.','اسأليه: «إيه الفرق بينهم؟»'],
+  easy:'٤ حاجات بس.',hard:'يرسم جدول ويعلّم على تخمينه والنتيجة.',skills:'التوقّع، والتصنيف، والتفكير العلمي.',safe:'مية قليلة، وإنتِ جنبه طول الوقت.'},
+ {id:'rainbow',t:'المية الماشية',s:'science',y:[4,5,6,7],min:15,moods:['curious','calm'],place:'kitchen',
+  d:'المية بتمشي في المناديل وتعمل قوس قزح بالراحة.',tools:['٣ كوبايات','مناديل ورق','ألوان طعام','مية'],
+  steps:['حطّي ٣ كوبايات جنب بعض: الأولى والتالتة فيهم مية ملوّنة، والنص فاضية.','اطوي منديلين، وكل منديل يوصّل بين كوباية مليانة والفاضية.','استنّوا وشوفوا المية بتطلع وتمشي.','بعد ساعة: الكوباية الفاضية فيها لون جديد!'],
+  easy:'لون واحد بس.',hard:'جرّبوا الأحمر والأزرق: هيطلع إيه؟',skills:'الصبر، والملاحظة، وخلط الألوان.',safe:'—'},
+ {id:'waterxylo',t:'موسيقى الكوبايات',s:'science',y:[3,4,5,6,7],min:10,moods:['curious','calm','bored'],place:'kitchen',
+  d:'كوبايات فيها مية بكميات مختلفة بتطلّع أصوات مختلفة.',tools:['٥ كوبايات إزاز','مية','معلقة'],
+  steps:['املوا الكوبايات بكميات مختلفة من المية.','خبّطوا بالمعلقة بالراحة على كل كوباية.','رتّبوها من الصوت الرفيع للتخين.','اعزفوا أغنية بسيطة مع بعض.'],
+  easy:'٣ كوبايات بس.',hard:'يقلّد لحن إنتِ عزفتيه.',skills:'السمع، والترتيب، والموسيقى.',safe:'الخبط يكون خفيف، والكوبايات على ترابيزة ثابتة.'},
+ {id:'magnet',t:'صيد المغناطيس',s:'science',y:[4,5,6,7],min:10,moods:['curious','bored'],place:'in',
+  d:'مين بيلزق في المغناطيس ومين لأ؟',tools:['مغناطيس تلاجة','حاجات صغيرة: مشبك ورق، معلقة، غطا بلاستيك، مفتاح'],
+  steps:['حطّي الحاجات على الترابيزة.','قرّبوا المغناطيس من كل حاجة.','قسّموها: بتلزق، ومش بتلزق.','دوّروا في البيت على ٣ حاجات تانية بتلزق.'],
+  easy:'٤ حاجات واضحة.',hard:'يجرّب المغناطيس من ورا ورقة: لسه بيشد؟',skills:'التصنيف، والاستكشاف.',safe:'المغناطيس الصغير والقطع الصغيرة مش للبلع، خصوصًا مع إخوات أصغر.'},
+ {id:'thankjar',t:'برطمان الشكر',s:'values',y:[4,5,6,7],min:10,moods:['calm','sleep','upset'],place:'in',
+  d:'كل يوم ورقة صغيرة فيها حاجة إحنا شاكرين عليها.',tools:['برطمان فاضي','ورق صغير','قلم'],
+  steps:['زيّنوا البرطمان سوا.','كل يوم قبل النوم، كل واحد يقول حاجة هو شاكر عليها.','اكتبيها على ورقة وهو يحطها في البرطمان.','آخر الأسبوع، اقروا الورق كله سوا.'],
+  easy:'هو يرسم بدل ما يكتب.',hard:'يكتب الكلمة بنفسه.',skills:'الامتنان، والتعبير، والإيجابية.',safe:'—'},
+ {id:'shop',t:'البيّاع والزبون',s:'values',y:[3,4,5,6,7],min:15,moods:['bored','siblings','calm'],place:'in',
+  d:'نعمل محل صغير في البيت، ونتعلّم «لو سمحت» و«شكرًا».',tools:['حاجات من المطبخ','ورق للفلوس','كيس'],
+  steps:['رصّوا الحاجات على الترابيزة: ده المحل.','واحد البيّاع، والتاني الزبون.','الزبون يقول «لو سمحت عايز…»، والبيّاع يقول «اتفضل».','بدّلوا الأدوار، وعدّوا الفلوس سوا.'],
+  easy:'٣ حاجات وسعر واحد لكل حاجة.',hard:'يجمع سعر حاجتين.',skills:'الأدب، والتواصل، والعدّ.',safe:'—'},
+ {id:'faces',t:'وشوش المشاعر',s:'values',y:[3,4,5,6],min:10,moods:['upset','calm','sleep'],place:'in',
+  d:'نرسم وشوش فرحانة وزعلانة وخايفة، ونتكلم عن كل شعور.',tools:['ورق','ألوان','مراية'],
+  steps:['ارسموا ٤ دواير، وكل واحدة فيها وش: فرحان، زعلان، خايف، متعصّب.','قدّام المراية، قلّدوا كل وش.','اسأليه: «إمتى بتحس كده؟»','اتفقوا: لما تحس إنك متعصّب، تعمل إيه؟'],
+  easy:'وشّين بس: فرحان وزعلان.',hard:'يحكي موقف حصل وإيه الشعور اللي حسّه.',skills:'التعرّف على المشاعر، والتعبير عنها.',safe:'—'},
+ {id:'neighbor',t:'كارت لجارنا',s:'values',y:[4,5,6,7],min:15,moods:['calm','bored'],place:'in',
+  d:'نعمل كارت صغير ونهاديه لحد في العمارة أو العيلة.',tools:['ورق ملوّن','ألوان','لاصق'],
+  steps:['اطوي الورقة نصّين.','طفلك يرسم ويلوّن من بره.','جوّه: يكتب أو يرسم رسالة حلوة.','يسلّمه بنفسه ويقول كلمة حلوة.'],
+  easy:'يلزق ملصقات بدل الرسم.',hard:'يكتب اسم الشخص بنفسه.',skills:'الكرم، والمبادرة، والثقة.',safe:'—'},
+ {id:'stamps',t:'الطباعة بالخضار',s:'art',y:[3,4,5,6],min:20,moods:['calm','bored'],place:'kitchen',
+  d:'نقطع بطاطس ونطبع بيها أشكال ملوّنة.',tools:['بطاطساية','ألوان مية أو جواش','ورق','صحن'],
+  steps:['إنتِ اقطعي البطاطس نصّين، واحفري شكل بسيط: قلب أو نجمة.','حطّي اللون في صحن.','يغمس البطاطس في اللون ويطبع على الورق.','يعمل لوحة كاملة من الطبعات.'],
+  easy:'يطبع بالنص المقطوع من غير شكل.',hard:'يعمل نمط: قلب، نجمة، قلب، نجمة.',skills:'الإبداع، والأنماط، والتحكم في الإيد.',safe:'التقطيع على الكبار بس.'},
+ {id:'saltdough',t:'عجينة البيت',s:'art',y:[3,4,5,6,7],min:20,moods:['calm','upset','bored'],place:'kitchen',
+  d:'دقيق وملح ومية… وعجينة نعمل بيها أشكال.',tools:['كوبايتين دقيق','كوباية ملح','مية','لون طعام'],
+  steps:['اخلطوا الدقيق والملح في طبق.','زوّدوا المية شوية شوية لحد ما تبقى عجينة طرية.','قسّموها وحطّوا ألوان.','اعملوا حيوانات وأشكال، وسيبوها تنشف يومين.'],
+  easy:'تشكيل حرّ من غير هدف.',hard:'يعمل حروف اسمه بالعجينة.',skills:'تقوية عضلات الإيد، والإبداع، والهدوء.',safe:'العجينة مالحة جدًا ومش للأكل.'},
+ {id:'collage',t:'كولاج المجلات',s:'art',y:[4,5,6,7],min:20,moods:['calm','bored'],place:'in',
+  d:'نقص صور من مجلات قديمة ونعمل لوحة عن موضوع.',tools:['مجلات أو كتالوجات قديمة','مقص أطفال','لاصق','ورق كبير'],
+  steps:['اختاروا موضوع: أكل، حيوانات، ألوان.','دوّروا على صور تناسب الموضوع.','يقصّها بمقص الأطفال.','يلزقها ويحكيلك عن اللوحة.'],
+  easy:'إنتِ تقصّي وهو يختار ويلزق.',hard:'يكتب اسم كل حاجة جنبها.',skills:'القص، والتصنيف، والحكي.',safe:'مقص أطفال بس.'},
+ {id:'necklace',t:'عقد المكرونة',s:'art',y:[4,5,6,7],min:15,moods:['calm','sleep'],place:'in',
+  d:'نلضم مكرونة ملوّنة في خيط ونعمل عقد أو أسورة.',tools:['مكرونة أنابيب','خيط أو رباط جزمة','ألوان'],
+  steps:['لوّنوا المكرونة وسيبوها تنشف.','اربطي عقدة في آخر الخيط.','يلضم المكرونة واحدة واحدة.','جرّبوا نمط: أحمر، أزرق، أحمر، أزرق.'],
+  easy:'رباط جزمة بدل الخيط علشان يبقى أسهل.',hard:'يعمل نمط من ٣ ألوان.',skills:'التحكم الدقيق، والأنماط، والتركيز.',safe:'المكرونة الصغيرة ممكن تتبلع: خلي بالك من الإخوات الأصغر.'},
+ {id:'ispy',t:'أنا شايف حاجة…',s:'letters',y:[3,4,5,6,7],min:5,moods:['bored','calm'],place:'car',
+  d:'لعبة التخمين: «أنا شايف حاجة لونها أحمر»، أو «أولها حرف الباء».',tools:['ولا حاجة'],
+  steps:['قولي: «أنا شايف حاجة لونها…».','هو يدوّر ويخمّن.','لما يتقنها، غيّري للحروف: «أولها صوت ب».','بدّلوا: هو يختار وإنتِ تخمّني.'],
+  easy:'بالألوان بس.',hard:'بالحروف، أو بحاجتين: «لونها أزرق وأولها ك».',skills:'الملاحظة، والأصوات، والألوان.',safe:'—'},
+ {id:'countsteps',t:'العدّ بالخطوات',s:'letters',y:[3,4,5,6],min:5,moods:['energy','bored'],place:'out',
+  d:'كام خطوة من الباب للكنبة؟ نعدّ ونقارن.',tools:['ولا حاجة'],
+  steps:['اختاروا مكانين في البيت.','يمشي ويعدّ خطواته بصوت عالي.','جرّبوا بخطوات صغيرة وخطوات عملاقة.','اسأليه: «ليه الرقم اتغيّر؟»'],
+  easy:'لحد ١٠ بس.',hard:'يخمّن العدد الأول قبل ما يمشي.',skills:'العدّ، والقياس، والمقارنة.',safe:'—'},
+ {id:'sticks',t:'أشكال بالعيدان',s:'letters',y:[4,5,6,7],min:10,moods:['calm','curious'],place:'in',
+  d:'نعمل مربعات ومثلثات وحروف بعيدان الآيس كريم أو الكبريت المستعمل.',tools:['عيدان آيس كريم أو قشات'],
+  steps:['اعملي شكل بسيط، وهو يقلّده.','عدّوا الأضلاع: المثلث ٣، والمربع ٤.','اعملوا حروف بالعيدان: أ، ل، ت.','يعمل شكل من خياله ويسمّيه.'],
+  easy:'خطوط ومثلث بس.',hard:'يعمل بيت من مربع ومثلث.',skills:'الأشكال، والعدّ، والتفكير المكاني.',safe:'—'},
+ {id:'memory',t:'لعبة الذاكرة',s:'letters',y:[4,5,6,7],min:15,moods:['calm','siblings','bored'],place:'in',
+  d:'كروت مقلوبة، ونفتح اتنين ندوّر على الشبه.',tools:['ورق مقوّى','ألوان'],
+  steps:['اعملوا ٦ أزواج كروت: كل زوج نفس الرسمة.','اقلبيهم ووزّعيهم.','كل واحد يفتح كارتين: لو شبه بعض، ياخدهم.','اللي يجمع أكتر يكسب.'],
+  easy:'٤ أزواج بس.',hard:'١٠ أزواج، أو حروف مع صور: «ب» مع «بطة».',skills:'الذاكرة، والتركيز، والصبر في الدور.',safe:'—'},
+ {id:'colorsort',t:'تصنيف الألوان',s:'letters',y:[3,4],min:10,moods:['calm','curious'],place:'in',
+  d:'نجمع ألعاب ونقسّمها حسب لونها في سلات.',tools:['ألعاب صغيرة','٣ سلات أو أطباق'],
+  steps:['حطّي ورقة ملوّنة في كل طبق.','اخلطي الألعاب في كومة.','يحط كل لعبة في الطبق اللي لونه زيها.','عدّوا كل طبق فيه كام.'],
+  easy:'لونين بس.',hard:'يصنّف بالحجم كمان: كبير وصغير.',skills:'التصنيف، والألوان، والعدّ.',safe:'—'},
+ {id:'water',t:'سقّاي الزرع',s:'life',y:[3,4,5,6,7],min:5,moods:['calm','curious'],place:'out',
+  d:'طفلك مسؤول عن سقي زرعة في البيت كل يوم.',tools:['زرعة','كوباية أو رشّاشة صغيرة'],
+  steps:['اختاروا زرعة تبقى «زرعته».','وريه يسقي إمتى: لما التربة تبقى ناشفة.','يسقيها كل يوم الصبح.','يلاحظ: فيه ورقة جديدة طلعت؟'],
+  easy:'تحطيله المية في الكوباية بالكمية.',hard:'يعمل جدول ويعلّم كل يوم.',skills:'المسؤولية، والملاحظة.',safe:'—'},
+ {id:'packbag',t:'شنطتي جاهزة',s:'life',y:[4,5,6,7],min:10,moods:['calm'],place:'in',
+  d:'يجهّز شنطة الخروجة أو الحضانة بنفسه من قايمة بالصور.',tools:['شنطة','قايمة مرسومة'],
+  steps:['ارسموا قايمة: زمزمية، منديل، ساندوتش، لعبة.','يجمع الحاجات واحدة واحدة.','يعلّم على القايمة بعد كل حاجة.','يقفل الشنطة ويشيلها بنفسه.'],
+  easy:'٣ حاجات بس.',hard:'يجهّز شنطة لحد تاني: أخوه أو بابا.',skills:'الاعتماد على النفس، والتنظيم.',safe:'—'},
+ {id:'table',t:'نرتّب السفرة',s:'life',y:[3,4,5,6,7],min:10,moods:['calm','siblings'],place:'in',
+  d:'طفلك مسؤول عن ترتيب المعالق والفوط والكوبايات.',tools:['معالق','فوط','كوبايات بلاستيك'],
+  steps:['عدّوا كام واحد هياكل.','يحط لكل واحد طبق ومعلقة وفوطة.','يحط كوباية جنب كل طبق.','الكل يشكره قبل الأكل.'],
+  easy:'المعالق بس.',hard:'يعمل كارت باسم كل واحد.',skills:'المسؤولية، والعدّ، والانتماء.',safe:'من غير سكاكين أو إزاز.'},
+ {id:'washtoys',t:'حمّام الألعاب',s:'life',y:[3,4,5],min:15,moods:['calm','upset','bored'],place:'in',
+  d:'نغسل الألعاب البلاستيك في طشت مية وصابون.',tools:['طشت','مية','صابون','فوطة'],
+  steps:['املوا الطشت مية دافية وشوية صابون.','يغسل كل لعبة بالفرشة أو الإسفنجة.','يشطفها وينشّفها بالفوطة.','يرصّها مكانها نضيفة.'],
+  easy:'٣ ألعاب بس.',hard:'يصنّفها: اتغسلت، ولسه.',skills:'المسؤولية، وتهدئة النفس، والنضافة.',safe:'مية مش سخنة، وإنتِ جنبه.'},
+ {id:'redcars',t:'عدّاد العربيات',s:'letters',y:[3,4,5,6,7],min:10,moods:['bored'],place:'car',
+  d:'في الطريق: كل واحد يختار لون، ويعدّ العربيات اللي بلونه.',tools:['ولا حاجة'],
+  steps:['كل واحد يختار لون عربية.','عدّوا بصوت عالي كل ما تشوفوا عربية بلونكم.','اللي يوصل ١٠ الأول يكسب.','غيّروا: أتوبيسات، أو موتوسيكلات.'],
+  easy:'لحد ٥.',hard:'اجمعوا عربياتكم كلكم مع بعض.',skills:'العدّ، والملاحظة، والصبر في المشوار.',safe:'—'},
+ {id:'shadowstory',t:'حكاية بالكشاف',s:'values',y:[3,4,5,6,7],min:10,moods:['sleep','calm'],place:'in',
+  d:'نطفّي النور ونحكي حكاية بضل الإيدين على الحيطة.',tools:['كشاف أو موبايل'],
+  steps:['طفّوا النور ونوّروا الكشاف على الحيطة.','اعملوا ضل عصفورة وكلب وأرنب بإيديكم.','احكوا حكاية قصيرة أبطالها الضلال دي.','في الآخر: الأرنب بيتصبّح على الكل وينام.'],
+  easy:'حيوان واحد وحكاية من ٣ جمل.',hard:'هو يألّف الحكاية بنفسه.',skills:'الخيال، واللغة، والهدوء قبل النوم.',safe:'متبصّوش في الكشاف مباشرة.'},
+ {id:'backletters',t:'حروف على الضهر',s:'letters',y:[4,5,6,7],min:5,moods:['sleep','calm'],place:'in',
+  d:'نرسم حرف بصباعنا على ضهره، ويخمّن هو أنهي حرف.',tools:['ولا حاجة'],
+  steps:['هو ينام على بطنه.','ارسمي حرف أو شكل بصباعك على ضهره ببطء.','يخمّن: ده حرف إيه؟','بدّلوا: هو يرسم على إيدك.'],
+  easy:'أشكال بس: دايرة، خط، مثلث.',hard:'كلمة من حرفين.',skills:'الحروف، والإحساس، والتركيز، والهدوء.',safe:'—'},
+];
+</script>
 <script>
 {
 const SERIES = {
@@ -982,7 +1270,17 @@ const $$ = s => [...document.querySelectorAll(s)];
 const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mins = m => toAr(m) + (m <= 10 ? ' دقايق' : ' دقيقة');
-const ageText = a => a.ages.length === 3 ? '٣–٧ سنين' : a.ages.length === 1 ? AGES[a.ages[0]] : AGES[a.ages[0]].replace(' سنين','') + '، ' + AGES[a.ages[a.ages.length-1]];
+const ageText = a => { const y=a.y||[]; return y.length===1 ? toAr(y[0])+' سنين' : toAr(y[0])+'–'+toAr(y[y.length-1])+' سنين'; };
+
+/* ---------- normalize data: ages per year, multiple moods, place ---------- */
+const AGE_MAP={'34':[3,4],'45':[4,5],'57':[5,6,7]};
+const PLACE_OLD={oil:'kitchen',bean:'kitchen',sandwich:'kitchen',tweezers:'in',leaves:'out',shadow:'in'};
+const EXTRA_MOODS={animals:['siblings','bored'],statues:['siblings','bored'],breath:['upset','sleep'],salma:['sleep'],count:['siblings'],socks:['bored'],tree:['upset'],jumpletters:['siblings'],cups:['bored']};
+ACTS.forEach(a=>{ if(!a.y){ a.y=[...new Set(a.ages.flatMap(g=>AGE_MAP[g]))].sort(); a.moods=[a.mood].concat(EXTRA_MOODS[a.id]||[]); a.place=PLACE_OLD[a.id]||'in'; } });
+MORE.forEach(m=>ACTS.push(m));
+const YEARS=[3,4,5,6,7];
+const MOODS={energy:'مليان طاقة',calm:'محتاج يهدى',curious:'بيسأل كتير',bored:'زهقان',upset:'متضايق أو متعصّب',sleep:'قبل النوم',siblings:'مع إخواته أو أصحابه'};
+const PLACES={in:'جوّه البيت',kitchen:'في المطبخ',out:'البلكونة أو برّه',car:'في العربية أو المشوار'};
 const SKEY = 'ghars-v2';
 let S = {child:{name:'', age:'45'}, done:{}, fav:[], week:[]};
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch(e) {}
@@ -990,7 +1288,6 @@ const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catc
 let tt; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2800); }
 const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 const play = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#22301f"/></svg>`;
-const MOODS = {energy:'مليان طاقة', calm:'محتاج يهدى', curious:'بيسأل كتير'};
 const SER_ILL = {motor:'motor', values:'values', science:'science', art:'art', letters:'letters', life:'life'};
 
 /* ---------- nav ---------- */
@@ -1013,7 +1310,7 @@ function actCard(a){
     <a href="#activity-${a.id}" style="color:inherit;display:flex;flex-direction:column;flex:1">
       <div class="band ${S2.cls}"><span class="tag">${S2.label}</span>${ILL[SER_ILL[a.s]]()}</div>
       <div class="body"><h3>${esc(a.t)}</h3><p class="muted" style="font-size:16px">${esc(a.d)}</p>
-        <div class="chips"><span class="chip">${ageText(a)}</span><span class="chip">${mins(a.min)}</span><span class="chip">${toAr(a.tools.length)} أدوات</span></div></div></a></article>`;
+        <div class="chips"><span class="chip">${ageText(a)}</span><span class="chip">${mins(a.min)}</span><span class="chip">${PLACES[a.place]}</span></div></div></a></article>`;
 }
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-fav]'); if (!f) return;
@@ -1040,7 +1337,7 @@ $('#plansIll').innerHTML = ILL.pack();
 $('#nurseryIll').innerHTML = ILL.nursery();
 $('#nurseryIll2').innerHTML = ILL.nursery();
 $('#aboutIll').innerHTML = ILL.about();
-$('#heroStats').innerHTML = [[toAr(ACTS.length),'نشاط جاهز'],['٦','مهارات'],['١٠','دقايق في اليوم'],['٣','مراحل عمرية']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('#heroStats').innerHTML = [[toAr(ACTS.length),'نشاط جاهز'],['٦','مهارات'],['٧','حالات'],['٥','أعمار من ٣ لـ٧']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
 $('#stepsGrid').innerHTML = [['step1','اختاري سن طفلك','٣–٤ أو ٤–٥ أو ٥–٧ سنين. الأنشطة بتتظبط على سنّه.'],['step2','افتحي نشاط النهارده','الأدوات والخطوات ونصيحة صغيرة، كله في صفحة واحدة تتقري في دقيقة.'],['step3','العبوا سوا… وازرعوا بذرة','بعد كل نشاط، شجرة طفلك بتكبر ورقة جديدة.']]
   .map(([k,t,d],i) => `<div class="card step"><span class="num">${toAr(i+1)}</span><div class="art">${ILL[k]()}</div><h3 class="ttl" style="font-size:24px">${t}</h3><p class="muted">${d}</p></div>`).join('');
 const dayIdx = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000) / 86400000);
@@ -1064,11 +1361,18 @@ $('#homeArticles').innerHTML = ARTICLES.slice(0,3).map(artCard).join('');
 $('#homeFaq').innerHTML = faqHtml(FAQ.slice(0,4));
 $('#faq').innerHTML = faqHtml(FAQ);
 
+
+const MOOD_UI={energy:['#f5b83d','⚡'],calm:['#dcedf7','🌙'],curious:['#e0f0da','🔍'],bored:['#fdedc6','🎲'],upset:['#fbe7dd','🤗'],sleep:['#22301f','💤'],siblings:['#6fb35a','👫']};
+$('#moodGrid').innerHTML = Object.entries(MOODS).map(([k,l])=>{ const n=ACTS.filter(a=>a.moods.includes(k)).length, [bg]=MOOD_UI[k], dark=k==='sleep';
+  return `<a class="card" href="#activities-mood-${k}" style="padding:22px;background:${bg};color:${dark?'#fff8ec':'var(--ink)'};display:flex;flex-direction:column;gap:6px;transition:transform .2s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''"><b class="ttl" style="font-size:23px">${l}</b><span style="font-weight:700;opacity:.8">${toAr(n)} نشاط ←</span></a>`; }).join('');
+
 /* ---------- finder ---------- */
 $('#finderForm').addEventListener('submit', e => { e.preventDefault();
   const age=$('#fAge').value, time=+$('#fTime').value, mood=$('#fMood').value;
-  let list = ACTS.filter(a => (age==='all'||a.ages.includes(age)) && a.min<=time && (mood==='all'||a.mood===mood));
-  if(!list.length) list = ACTS.filter(a => (age==='all'||a.ages.includes(age)) && a.min<=time);
+  const place=$('#fPlace').value;
+  let list = ACTS.filter(a => (age==='all'||a.y.includes(+age)) && a.min<=time && (mood==='all'||a.moods.includes(mood)) && (place==='all'||a.place===place));
+  if(!list.length) list = ACTS.filter(a => (age==='all'||a.y.includes(+age)) && a.min<=time && (mood==='all'||a.moods.includes(mood)));
+  if(!list.length) list = ACTS.filter(a => (age==='all'||a.y.includes(+age)) && a.min<=time);
   if(!list.length) list = ACTS;
   const a = list[Math.floor(Math.random()*list.length)];
   $('#finderResult').innerHTML = `<div style="background:var(--cream);color:var(--ink);border-radius:22px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:6px">
@@ -1077,19 +1381,20 @@ $('#finderForm').addEventListener('submit', e => { e.preventDefault();
 });
 
 /* ---------- library ---------- */
-const st = {age:'all', skill:'all', time:'all', mood:'all', q:'', fav:false, sort:'def'};
+const st = {age:'all', skill:'all', time:'all', mood:'all', place:'all', q:'', fav:false, sort:'def'};
 const pillSet = (el, key, items) => { $(el).innerHTML = items.map(([k,l]) => `<button type="button" class="pill" data-k="${key}" data-v="${k}" aria-pressed="${st[key]===k}">${l}</button>`).join(''); };
 function renderFilters(){
-  pillSet('#fAges','age',[['all','الكل'],...Object.entries(AGES)]);
+  pillSet('#fAges','age',[['all','الكل'],...YEARS.map(y=>[String(y),toAr(y)+' سنين'])]);
   pillSet('#fSkills','skill',[['all','الكل'],...Object.entries(SERIES).map(([k,s])=>[k,s.label])]);
-  pillSet('#fTimes','time',[['all','أي وقت'],['5','٥ دقايق'],['10','لحد ١٠'],['20','لحد ٢٠']]);
+  pillSet('#fTimes','time',[['all','أي وقت'],['5','٥ دقايق'],['10','لحد ١٠'],['15','لحد ١٥'],['20','لحد ٢٠'],['30','لحد ٣٠']]);
+  pillSet('#fPlaces','place',[['all','أي مكان'],...Object.entries(PLACES)]);
   pillSet('#fMoods','mood',[['all','أي حالة'],...Object.entries(MOODS)]);
   $('#fFav').checked = st.fav; $('#sort').value = st.sort;
 }
 function renderActs(){
   renderFilters();
   const q = st.q.trim();
-  let list = ACTS.filter(a => (st.age==='all'||a.ages.includes(st.age)) && (st.skill==='all'||a.s===st.skill) && (st.time==='all'||a.min<=+st.time) && (st.mood==='all'||a.mood===st.mood) && (!st.fav||S.fav.includes(a.id)) && (!q||(a.t+a.d+a.tools.join(' ')+SERIES[a.s].label).includes(q)));
+  let list = ACTS.filter(a => (st.age==='all'||a.y.includes(+st.age)) && (st.skill==='all'||a.s===st.skill) && (st.time==='all'||a.min<=+st.time) && (st.mood==='all'||a.moods.includes(st.mood)) && (st.place==='all'||a.place===st.place) && (!st.fav||S.fav.includes(a.id)) && (!q||(a.t+a.d+a.tools.join(' ')+SERIES[a.s].label).includes(q)));
   if (st.sort==='short') list = list.slice().sort((x,y)=>x.min-y.min);
   if (st.sort==='az') list = list.slice().sort((x,y)=>x.t.localeCompare(y.t,'ar'));
   $('#resCount').textContent = toAr(list.length) + ' نشاط';
@@ -1099,20 +1404,20 @@ $('#filters').addEventListener('click', e => { const b=e.target.closest('[data-k
 $('#q').addEventListener('input', e => { st.q=e.target.value; renderActs(); });
 $('#fFav').addEventListener('change', e => { st.fav=e.target.checked; renderActs(); });
 $('#sort').addEventListener('change', e => { st.sort=e.target.value; renderActs(); });
-$('#clearF').addEventListener('click', () => { Object.assign(st,{age:'all',skill:'all',time:'all',mood:'all',q:'',fav:false,sort:'def'}); $('#q').value=''; renderActs(); });
+$('#clearF').addEventListener('click', () => { Object.assign(st,{age:'all',skill:'all',time:'all',mood:'all',place:'all',q:'',fav:false,sort:'def'}); $('#q').value=''; renderActs(); });
 $('#fToggle').addEventListener('click', () => { const o=$('#filters').classList.toggle('open'); $('#fToggle').setAttribute('aria-expanded',o); });
 
 /* ---------- detail ---------- */
 let timerInt=null;
 function renderDetail(id){
   const a = ACTS.find(x=>x.id===id) || ACTS[0], S2 = SERIES[a.s];
-  const related = ACTS.filter(x=>x.s===a.s&&x.id!==a.id).concat(ACTS.filter(x=>x.s!==a.s&&x.ages.some(g=>a.ages.includes(g)))).slice(0,3);
+  const related = ACTS.filter(x=>x.s===a.s&&x.id!==a.id&&x.y.some(g=>a.y.includes(g))).concat(ACTS.filter(x=>x.s!==a.s&&x.moods.some(m=>a.moods.includes(m)))).slice(0,3);
   const vid = VIDEOS.find(v=>v.a===a.id), isFav = S.fav.includes(a.id), isDone = !!S.done[a.id];
   $('#detail').innerHTML = `<div class="crumb"><a href="#home">الرئيسية</a> ‹ <a href="#activities">الأنشطة</a> ‹ <a href="#activities-skill-${a.s}">${S2.label}</a></div>
   <div class="detail-hero ${S2.cls}">
     <div style="display:flex;flex-direction:column;gap:14px"><span class="chip" style="align-self:flex-start;color:var(--ink)">${S2.label}</span>
       <h1 class="ttl">${esc(a.t)}</h1><p style="font-size:19px">${esc(a.d)}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;color:var(--ink)"><span class="chip">${ageText(a)}</span><span class="chip">${mins(a.min)}</span><span class="chip">${MOODS[a.mood]||''}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;color:var(--ink)"><span class="chip">${ageText(a)}</span><span class="chip">${mins(a.min)}</span><span class="chip">${PLACES[a.place]}</span>${a.moods.slice(0,2).map(m=>`<span class="chip">${MOODS[m]}</span>`).join('')}</div>
       <div class="dactions" style="margin-top:4px">
         <button class="btn btn-sm btn-ghost" data-fav="${a.id}" aria-pressed="${isFav}" type="button">♥ المفضّلة</button>
         <button class="btn btn-sm btn-ghost" id="printB" type="button">اطبعي النشاط</button>
@@ -1130,6 +1435,7 @@ function renderDetail(id){
       ${a.safe!=='—'?`<div class="card" style="padding:22px 26px;background:var(--clay-soft);font-size:16px"><b>للأمان:</b> ${esc(a.safe)}</div>`:''}
     </aside>
     <div style="display:flex;flex-direction:column;gap:20px">
+      ${demoHtml(a.id)}
       <div class="card" style="padding:30px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 class="ttl" style="font-size:30px">الخطوات</h2><span class="muted" style="font-weight:800" id="stMsg"></span></div>
         <div class="progress"><i id="stBar" style="width:0%"></i></div>
@@ -1151,6 +1457,7 @@ function renderDetail(id){
   $('#doneB').addEventListener('click',()=>{ if(S.done[a.id]){location.hash='mytree';return;} S.done[a.id]=Date.now(); save(); $('#doneT').textContent='برافو! البذرة دي اتزرعت ✓'; $('#doneB').textContent='افتحي الشجرة'; toast(`ورقة جديدة في شجرة ${S.child.name||'طفلك'}! 🌱`); });
   $('#printB').addEventListener('click',()=>{ try{ window.print(); }catch(e){ toast('الطباعة مش متاحة هنا'); } });
   $('#shareB').addEventListener('click',()=>{ const u=location.href; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('اتنسخ اللينك')).catch(()=>toast(u)); });
+  demoMount(a.id);
   /* timer */
   clearInterval(timerInt); let total=a.min*60, left=total, running=false;
   const draw=()=>{ $('#tTxt').textContent=toAr(String(Math.floor(left/60)).padStart(2,'0'))+':'+toAr(String(left%60).padStart(2,'0')); $('#tRing').setAttribute('stroke-dashoffset',(289*(1-left/total)).toFixed(1)); };
@@ -1294,15 +1601,16 @@ function route(){
   let page=h, arg='', anchor=null;
   if (h==='today') { location.replace('#activity-'+today.id); return; }
   if (h.startsWith('activity-')) { page='activity'; arg=h.slice(9); }
-  else if (h.startsWith('activities-age-')) { page='activities'; Object.assign(st,{age:h.slice(15),skill:'all'}); }
-  else if (h.startsWith('activities-skill-')) { page='activities'; Object.assign(st,{skill:h.slice(17),age:'all'}); }
+  else if (h.startsWith('activities-age-')) { page='activities'; Object.assign(st,{age:h.slice(15),skill:'all',mood:'all',place:'all',time:'all'}); }
+  else if (h.startsWith('activities-mood-')) { page='activities'; Object.assign(st,{mood:h.slice(16),age:'all',skill:'all',place:'all',time:'all'}); }
+  else if (h.startsWith('activities-skill-')) { page='activities'; Object.assign(st,{skill:h.slice(17),age:'all',mood:'all',place:'all',time:'all'}); }
   else if (!PAGES.includes(h)) { anchor=document.getElementById(h); const pg=anchor&&anchor.closest('.page'); page=pg?pg.id.slice(2):'home'; }
   curPage=page;
   $$('.page').forEach(p=>p.classList.remove('on'));
   document.getElementById('p-'+page).classList.add('on');
   $$('.nav a').forEach(a=>a.classList.toggle('active', a.dataset.r===page || (page==='activity'&&a.dataset.r==='activities')));
   openDrawer(false);
-  if(page!=='activity') clearInterval(timerInt);
+  if(page!=='activity'){ clearInterval(timerInt); cancelAnimationFrame(dmT); }
   if(page==='activities') renderActs();
   if(page==='activity') renderDetail(arg);
   if(page==='mytree'||page==='home') renderTree();
