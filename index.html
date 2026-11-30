@@ -2291,7 +2291,17 @@ async function openCert(){
 }
 const closeCert=()=>{ $('#certModal').classList.remove('open'); document.body.style.overflow=''; };
 $('#certModal').addEventListener('click', e => { if(e.target.id==='certModal'||e.target.closest('[data-cx]')) closeCert(); });
-$('#certDl').addEventListener('click', () => { const a=document.createElement('a'); a.download=`شهادة-${kidName()}.png`; a.href=$('#certCv').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); });
+let dlNS; const dlReady = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('downloads').then(ns => { dlNS = ns; }).catch(() => {}) : Promise.resolve();
+$('#certDl').addEventListener('click', async () => {
+  const fn = `شهادة-${kidName()}.png`, cv = $('#certCv');
+  if (dlNS) {
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    try { await dlNS.save({filename: fn, data: blob}); toast('اتحفظت الشهادة 🏅'); }
+    catch (e) { if (e && e.code !== 'declined') toast('التحميل مش متاح هنا. اطبعيها أو خدي سكرين شوت.'); }
+    return;
+  }
+  const l = document.createElement('a'); l.download = fn; l.href = cv.toDataURL('image/png'); document.body.appendChild(l); l.click(); l.remove();
+});
 $('#certPrint').addEventListener('click', () => { document.body.classList.add('printing-cert'); setTimeout(()=>{ print(); document.body.classList.remove('printing-cert'); },50); });
 
 /* ---------- plans ---------- */
