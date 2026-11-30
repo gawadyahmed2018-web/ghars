@@ -4,225 +4,316 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>غرس | كل يوم بذرة</title>
-<meta name="description" content="أنشطة وألعاب ومهارات وحكايات لأطفال من ٣ لـ٧ سنين، بأدوات من البيت.">
+<meta name="description" content="غرس: نشاط جاهز كل يوم لطفلك من ٣ لـ٧ سنين، بأدوات من البيت وفي ١٠ دقايق. ألعاب حركية وتجارب وحكايات وقيم.">
+<meta property="og:title" content="غرس | كل يوم بذرة">
+<meta property="og:description" content="أنشطة وألعاب ومهارات لأطفال ٣–٧ سنين، بأدوات من البيت.">
+<meta name="theme-color" content="#2b7246">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2226%22%20r%3D%2210%22%20fill%3D%22%23f5b83d%22/%3E%0A%3Cpath%20d%3D%22M64%2092V62%22%20stroke%3D%22%232b7246%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%0A%3Cpath%20d%3D%22M62%2072C46%2074%2031%2065%2028%2046c17-2%2032%207%2034%2026z%22%20fill%3D%22%236fb35a%22/%3E%0A%3Cpath%20d%3D%22M65%2063c3-22%2020-36%2044-35%200%2023-17%2037-44%2035z%22%20fill%3D%22%232b7246%22/%3E%0A%3Cpath%20d%3D%22M20%20104c0-12%2019.7-20%2044-20s44%208%2044%2020c0%206-8%2010-18%2010H38c-10%200-18-4-18-10z%22%20fill%3D%22%23b04824%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
 :root{
   --cream:#fff8ec;--paper:#fff;--ink:#22301f;--muted:#5b6355;--line:#e9dfcb;
-  --green:#2b7246;--green-soft:#e0f0da;--leaf:#6fb35a;--sun:#f5b83d;--sun-soft:#fdedc6;
+  --green:#2b7246;--green-d:#235f3a;--green-soft:#e0f0da;--leaf:#6fb35a;--sun:#f5b83d;--sun-soft:#fdedc6;
   --clay:#b04824;--clay-soft:#fbe7dd;--sky:#4f9fcf;--sky-soft:#dcedf7;
-  --r-sm:10px;--r-md:18px;--r-lg:32px;
+  --r-md:18px;--r-lg:32px;
   --display:"Baloo Bhaijaan 2",Tajawal,system-ui,sans-serif;
   --body:Tajawal,"Baloo Bhaijaan 2",system-ui,sans-serif;
-  --shadow:0 10px 30px rgba(34,48,31,.10);
+  --shadow:0 14px 40px rgba(34,48,31,.10);--shadow-s:0 4px 14px rgba(34,48,31,.07);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75}
-h1,h2,h3,h4,p,ul,ol{margin:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 a{color:var(--green);text-decoration:none}
 a:hover{color:var(--ink)}
-img,svg{display:block}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.ttl{font-family:var(--display);font-weight:800;line-height:1.2}
+svg{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
+.ttl{font-family:var(--display);font-weight:800;line-height:1.18}
 .muted{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:var(--r-md);font-weight:700;border:2px solid transparent;transition:transform .15s,background .15s}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--green);background:var(--green-soft);padding:6px 16px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:var(--r-md);font-weight:800;border:2px solid transparent;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn-green{background:var(--green);color:#fff}.btn-green:hover{color:#fff;background:#235f3a}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(43,114,70,.25)}.btn-green:hover{color:#fff;background:var(--green-d)}
 .btn-ink{background:var(--ink);color:var(--cream)}.btn-ink:hover{color:var(--cream)}
 .btn-sun{background:var(--sun);color:var(--ink)}.btn-sun:hover{color:var(--ink)}
 .btn-ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--paper);white-space:nowrap}
-.tag{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.btn-sm{min-height:42px;padding:8px 18px;font-size:15px}
+.icon-btn{width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--cream);white-space:nowrap}
 .card{background:var(--paper);border-radius:var(--r-lg)}
-.section{padding-top:56px;padding-bottom:56px}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
-.sec-head h2{font-size:clamp(30px,4vw,40px)}
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.g4{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.section{padding-block:72px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)}
+.sec-head p{max-width:560px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-.logo svg{height:52px;width:auto}
-.nav{display:flex;gap:4px;align-items:center}
-.nav a{color:var(--ink);font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.topbar{background:var(--green);color:var(--green-soft);font-size:14px;font-weight:700;text-align:center;padding:8px 16px}
+.topbar a{color:var(--sun)}
+.site-header{position:sticky;top:0;z-index:60;background:rgba(255,248,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:18px;padding-block:12px}
+.logo svg{height:50px;width:auto}
+.nav{display:flex;gap:2px;align-items:center;margin-inline-start:auto}
+.nav a{color:var(--ink);font-weight:700;padding:8px 13px;border-radius:999px;white-space:nowrap;font-size:16px}
 .nav a:hover{background:var(--green-soft)}
 .nav a.active{background:var(--green);color:#fff}
-.nav .soon{font-size:11px;background:var(--sun-soft);color:var(--ink);padding:1px 8px;border-radius:999px;margin-inline-start:4px}
-.menu-btn{display:none;background:var(--paper);border:2px solid var(--line);border-radius:14px;width:48px;height:48px;align-items:center;justify-content:center}
-@media (max-width:960px){
-  .menu-btn{display:inline-flex}
-  .nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:12px 24px 20px;border-bottom:2px solid var(--line)}
-  .nav.open{display:flex}
-  .nav a{padding:12px 16px}
-  .hdr-cta{display:none}
-}
-@media (max-width:1180px) and (min-width:961px){
-  .hdr-cta{display:none}
-}
+.hdr-tools{display:flex;gap:8px;align-items:center}
+.menu-btn{display:none}
+.drawer{position:fixed;inset:0;z-index:90;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(34,48,31,.45)}
+.drawer .panel{position:absolute;top:0;bottom:0;right:0;width:min(86vw,340px);background:var(--cream);padding:24px;display:flex;flex-direction:column;gap:6px;overflow:auto;animation:slin .25s ease}
+@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+.drawer .panel a{color:var(--ink);font-weight:800;font-size:19px;padding:12px 14px;border-radius:14px}
+.drawer .panel a:hover{background:var(--green-soft)}
+@media (max-width:1100px){.nav{display:none}.menu-btn{display:inline-flex}.hdr-tools{margin-inline-start:auto}}
+@media (max-width:560px){.hdr-cta{display:none}.logo svg{height:42px}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
-.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.12}
-.hero-art{position:relative;aspect-ratio:1/1;max-width:500px;width:100%;justify-self:center}
-.float-card{position:absolute;background:var(--paper);border-radius:22px;padding:12px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;line-height:1.35;font-size:15px}
-.float-card .n{width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:20px;flex:none}
-@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}.hero-art{max-width:380px}}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-block:56px 40px}
+.hero h1{font-size:clamp(40px,6vw,70px);line-height:1.1}
+.hero h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:14px;background:var(--sun);opacity:.45;border-radius:10px;z-index:-1}
+.hero-art{position:relative}
+.hero-art .blob{position:absolute;inset:6% 4% 0 4%;background:var(--sun-soft);border-radius:46% 54% 42% 58%/55% 45% 55% 45%;z-index:-1}
+.float{position:absolute;background:var(--paper);border-radius:20px;padding:10px 16px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35;animation:bob 4s ease-in-out infinite}
+.float b{font-size:15px}
+.float .n{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;flex:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:8px}
+.stats div{display:flex;flex-direction:column;line-height:1.25}
+.stats b{font-family:var(--display);font-size:30px;color:var(--green)}
+.stats span{font-size:14px;color:var(--muted);font-weight:700}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}.hero-art{max-width:520px;justify-self:center;width:100%}}
+
+/* trust strip */
+.strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;padding:18px 24px;background:var(--paper);border-radius:999px;box-shadow:var(--shadow-s);font-weight:700}
+.strip span{display:inline-flex;align-items:center;gap:8px}
+.strip i{width:26px;height:26px;border-radius:50%;background:var(--green-soft);display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:var(--green)}
+
+/* problem/solution */
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.ps>div{padding:40px}
+.ps .pb{background:var(--paper)}
+.ps .sl{background:var(--green);color:#fff}
+.ps ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.ps li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.ps li i{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-top:2px}
+.ps .pb li i{background:var(--clay-soft);color:var(--clay)}
+.ps .sl li i{background:var(--sun);color:var(--ink)}
+@media (max-width:860px){.ps{grid-template-columns:1fr}.ps>div{padding:28px}}
+
+/* steps */
+.steps{counter-reset:s}
+.step{padding:26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.step .art{background:var(--cream);border-radius:24px;padding:14px;margin-bottom:6px}
+.step .art svg{max-height:190px;margin:auto}
+.step .num{position:absolute;top:18px;inset-inline-start:18px;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:20px}
+
+/* today */
+.today{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:var(--sun);border-radius:var(--r-lg);padding:40px;position:relative;overflow:hidden}
+.today .ill{background:rgba(255,248,236,.55);border-radius:26px;padding:16px}
+.countdown{display:flex;gap:8px;align-items:center;font-weight:800;font-size:15px}
+.countdown b{background:var(--ink);color:var(--cream);border-radius:10px;padding:2px 10px;font-family:var(--display);font-size:20px;min-width:46px;text-align:center}
+@media (max-width:860px){.today{grid-template-columns:1fr;padding:28px}}
 
 /* finder */
-.finder{background:var(--green);color:#fff;border-radius:var(--r-lg);padding:36px;display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:center}
-.finder label{font-weight:700;display:block;margin-bottom:6px;color:var(--green-soft)}
+.finder{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:38px;display:grid;grid-template-columns:.9fr 1.5fr;gap:30px;align-items:center}
+.finder label{font-weight:700;display:block;margin-bottom:6px;color:var(--green-soft);font-size:15px}
 .finder select{width:100%;font:inherit;font-weight:700;padding:12px 16px;border-radius:var(--r-md);border:0;background:var(--cream);color:var(--ink);min-height:50px}
 .finder-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
 .finder-result{grid-column:1/-1}
-@media (max-width:960px){.finder{grid-template-columns:1fr}.finder-form{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.finder-form{grid-template-columns:1fr}}
-
-/* age cards */
-.age{border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:6px;color:var(--ink);position:relative;overflow:hidden;min-height:210px;transition:transform .15s}
-.age:hover{transform:translateY(-4px);color:var(--ink)}
-.age .big{font-family:var(--display);font-weight:800;font-size:56px;line-height:1}
-.age svg{position:absolute;left:-10px;bottom:-10px;opacity:.9}
-.age>*:not(svg){position:relative;z-index:1}
-.age .muted{max-width:75%}
-
-/* activity card */
-.act{display:flex;flex-direction:column;overflow:hidden;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.act:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(--ink)}
-.act-band{padding:22px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;overflow:hidden}
-.act-band .ttl{font-size:26px;position:relative}
-.act-band .tag{background:var(--cream);color:var(--ink);align-self:flex-start;position:relative}
-.act-band svg{position:absolute;left:-12px;bottom:-16px;opacity:.35}
-.act-body{padding:16px 24px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.act-body .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.act-body .chip{background:var(--cream)}
+@media (max-width:980px){.finder{grid-template-columns:1fr}.finder-form{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.finder-form{grid-template-columns:1fr}.finder{padding:26px}}
 
 /* series */
-.s-motor{background:var(--green);color:#fff}
-.s-values{background:var(--clay);color:#fff}
-.s-science{background:var(--sky);color:var(--ink)}
-.s-art{background:var(--sun);color:var(--ink)}
-.s-letters{background:var(--green-soft);color:var(--ink)}
-.s-life{background:var(--clay-soft);color:var(--ink)}
+.series{border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;color:inherit;transition:transform .2s,box-shadow .2s;min-height:330px}
+.series:hover{transform:translateY(-5px);box-shadow:var(--shadow);color:inherit}
+.series .art{padding:18px 18px 0;flex:1;display:flex;align-items:flex-end;justify-content:center}
+.series .art svg{max-height:190px}
+.series .txt{padding:18px 24px 22px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.series .txt b{font-family:var(--display);font-size:26px;display:block;line-height:1.2}
 
-/* filters */
-.filters{padding:22px 26px;display:flex;flex-direction:column;gap:14px}
-.f-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.f-row b{min-width:80px}
-.pill{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--cream);color:var(--ink);font-weight:700;font-size:15px}
+/* activity cards */
+.act{display:flex;flex-direction:column;overflow:hidden;color:var(--ink);transition:transform .2s,box-shadow .2s;position:relative}
+.act:hover{transform:translateY(-5px);box-shadow:var(--shadow);color:var(--ink)}
+.act .band{height:170px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 14px}
+.act .band svg{height:160px;width:auto}
+.act .band .tag{position:absolute;top:14px;inset-inline-end:14px;background:var(--cream);color:var(--ink);font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
+.act .body{padding:16px 22px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.act .body h3{font-family:var(--display);font-size:23px;line-height:1.3}
+.act .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.fav{position:absolute;top:12px;inset-inline-start:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,248,236,.92);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:var(--shadow-s)}
+.fav svg{width:22px;height:22px}
+.fav[aria-pressed="true"] path{fill:var(--clay);stroke:var(--clay)}
+.done-badge{position:absolute;top:60px;inset-inline-start:12px;background:var(--green);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;z-index:2}
+.s-motor{background:var(--green);color:#fff}.s-values{background:var(--clay);color:#fff}.s-science{background:var(--sky);color:var(--ink)}
+.s-art{background:var(--sun);color:var(--ink)}.s-letters{background:var(--green-soft);color:var(--ink)}.s-life{background:var(--clay-soft);color:var(--ink)}
+
+/* library */
+.lib{display:grid;grid-template-columns:290px 1fr;gap:26px;align-items:start}
+.filters{padding:22px;display:flex;flex-direction:column;gap:18px;position:sticky;top:100px}
+.filters h4{font-family:var(--display);font-size:18px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:40px;padding:6px 15px;border-radius:999px;border:2px solid var(--line);background:var(--cream);color:var(--ink);font-weight:700;font-size:14px}
 .pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.search{flex:1 1 260px;font:inherit;padding:12px 18px;min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--cream)}
+.search{width:100%;font:inherit;padding:12px 18px 12px 44px;min-height:50px;border-radius:999px;border:2px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235b6355' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 16px center}
+.lib-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.lib-top select{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--paper);min-height:44px}
+.filter-toggle{display:none}
+@media (max-width:900px){.lib{grid-template-columns:1fr}.filters{position:static;display:none}.filters.open{display:flex}.filter-toggle{display:inline-flex}}
 
 /* detail */
-.detail-hero{border-radius:var(--r-lg);padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.detail-hero{border-radius:var(--r-lg);padding:36px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin-top:18px;position:relative;overflow:hidden}
 .detail-hero h1{font-size:clamp(34px,5vw,54px)}
-.video-ph{aspect-ratio:16/9;background:var(--ink);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--cream);text-align:center;padding:16px}
-.play{width:72px;height:72px;border-radius:999px;background:var(--sun);border:0;display:flex;align-items:center;justify-content:center}
-.detail-grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start;margin-top:24px}
+.detail-hero .ill{background:rgba(255,248,236,.85);border-radius:26px;padding:16px}
+.dgrid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start;margin-top:24px}
 .tools label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-.tools input{width:22px;height:22px;accent-color:var(--green)}
+.tools input,.steps-list input{width:22px;height:22px;accent-color:var(--green);flex:none}
 .tools input:checked+span{text-decoration:line-through;color:var(--muted)}
-.step{display:flex;gap:16px;align-items:flex-start}
-.step .n{flex:none;width:46px;height:46px;border-radius:999px;background:var(--green);color:#fff;font-family:var(--display);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
-.step p{padding-top:6px}
-@media (max-width:900px){.detail-hero,.detail-grid{grid-template-columns:1fr}.detail-hero{padding:28px}}
+.steps-list label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;cursor:pointer;transition:background .2s}
+.steps-list label:hover{background:var(--cream)}
+.steps-list .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--display);font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center}
+.steps-list input:checked~.n{background:var(--leaf)}
+.steps-list input:checked~p{color:var(--muted);text-decoration:line-through}
+.steps-list p{padding-top:6px}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--leaf);border-radius:999px;transition:width .3s}
+.timer{display:flex;align-items:center;gap:18px}
+.timer .ring{position:relative;width:110px;height:110px;flex:none}
+.timer .ring svg{transform:rotate(-90deg)}
+.timer .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:26px;direction:ltr}
+.dactions{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.detail-hero,.dgrid{grid-template-columns:1fr}.detail-hero{padding:26px}}
+
+/* tree page */
+.treebox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.badge{background:var(--paper);border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.45;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;box-shadow:var(--shadow-s)}
+.badge .b{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+@media (max-width:860px){.treebox{grid-template-columns:1fr}}
 
 /* challenge */
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
-.day{background:var(--cream);color:var(--ink);border-radius:22px;padding:16px 12px;text-align:center;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:170px}
+.day{background:var(--cream);color:var(--ink);border-radius:22px;padding:16px 10px;text-align:center;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:176px}
 .day b{font-family:var(--display);font-size:18px}
 .day span{font-size:14px;line-height:1.5}
 .day[aria-pressed="true"]{border-color:var(--sun);background:#fff}
-.day .seed{width:42px;height:42px}
+.day svg{width:46px;height:46px}
 @media (max-width:900px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.progress{height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--sun);border-radius:999px;transition:width .3s}
+.bar{height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:999px;transition:width .3s}
 
-/* articles */
-.article{padding:26px;display:flex;flex-direction:column;gap:10px;color:var(--ink);text-align:start;border:0;width:100%}
-.article:hover{box-shadow:var(--shadow)}
-.article .k{color:var(--green);font-weight:700;font-size:14px}
-.article h3{font-family:var(--display);font-size:23px;line-height:1.4}
+/* plans */
+.billing{display:inline-flex;background:var(--paper);border-radius:999px;padding:6px;gap:4px;box-shadow:var(--shadow-s)}
+.billing button{border:0;background:transparent;border-radius:999px;padding:10px 22px;font-weight:800;min-height:44px}
+.billing button[aria-pressed="true"]{background:var(--green);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:30px}
+.plan{padding:34px 30px;display:flex;flex-direction:column;gap:10px;position:relative}
+.plan.featured{background:var(--green);color:#fff;transform:translateY(-10px);box-shadow:var(--shadow)}
+.plan .price{margin:8px 0 2px;font-weight:700}
+.plan .price .ttl{font-size:46px;line-height:1}
+.plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin:10px 0 22px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
+.plan .flag{position:absolute;top:-15px;inset-inline-end:26px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}.plan.featured{transform:none}}
+.peek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.peek .pg{background:var(--paper);border-radius:18px;aspect-ratio:3/4;padding:14px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:8px;font-size:13px;overflow:hidden}
+.peek .pg .hd{border-radius:10px;padding:8px 10px;font-family:var(--display);font-weight:800;font-size:15px}
+.peek .ln{height:8px;border-radius:5px;background:var(--line)}
+@media (max-width:760px){.peek{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* modal */
+/* articles & misc */
+.article{padding:0;display:flex;flex-direction:column;color:var(--ink);text-align:start;border:0;width:100%;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.article .top{height:120px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:22px;padding:16px;text-align:center}
+.article .in{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.article .k{color:var(--green);font-weight:800;font-size:14px}
+.article h3{font-family:var(--display);font-size:22px;line-height:1.4}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+details{background:var(--paper);border-radius:22px;padding:4px 24px}
+details+details{margin-top:12px}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-size:28px;color:var(--green);line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;color:var(--muted)}
+.vid{color:var(--ink);display:flex;flex-direction:column;gap:12px}
+.vid .th{aspect-ratio:16/9;border-radius:24px;position:relative;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;padding:0 12px}
+.vid .th svg{height:88%;width:auto}
+.vid .dur{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--cream);font-size:13px;padding:2px 10px;border-radius:8px}
+.vid .pl{position:absolute;inset-inline-end:14px;top:14px;width:52px;height:52px;border-radius:50%;background:rgba(255,248,236,.95);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-s)}
+.prod{overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:20px}
+.prod .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.input{font:inherit;padding:12px 18px;min-height:50px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--cream);width:100%}
+textarea.input{min-height:110px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.cta{background:var(--green);color:#fff;border-radius:var(--r-lg);padding:44px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.cta .deco{position:absolute;inset-inline-start:-40px;bottom:-60px;width:220px;opacity:.25}
+@media (max-width:760px){.cta{grid-template-columns:1fr;padding:30px}}
+
+/* modal, search, toast */
 .modal{position:fixed;inset:0;background:rgba(34,48,31,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .modal.open{display:flex}
 .modal-box{background:var(--cream);border-radius:var(--r-lg);max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:36px;position:relative}
-.modal-x{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:999px;border:0;background:var(--paper)}
+.modal-x{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper)}
 .prose p{margin-bottom:14px}
 .prose h4{font-family:var(--display);font-size:22px;margin:18px 0 8px}
 .prose ul{padding-inline-start:22px;margin-bottom:14px}
-
-/* video cards */
-.vid{color:var(--ink);display:flex;flex-direction:column;gap:12px}
-.vid .th{aspect-ratio:16/9;border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px;text-align:center}
-.vid .th .ttl{font-size:28px;position:relative}
-.vid .dur{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--cream);font-size:13px;padding:2px 10px;border-radius:8px}
-.vid .pl{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:999px;background:rgba(255,248,236,.92);display:flex;align-items:center;justify-content:center}
-
-/* products */
-.prod{overflow:hidden;display:flex;flex-direction:column}
-.prod .pic{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.prod .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-
-/* plans */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;padding-top:16px}
-.plan{padding:34px 30px;display:flex;flex-direction:column;gap:10px;position:relative}
-.plan.featured{background:var(--green);color:#fff;transform:translateY(-8px);box-shadow:var(--shadow)}
-.plan .price{margin:10px 0 6px;font-weight:700}
-.plan .price .ttl{font-size:44px;line-height:1}
-.plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin:8px 0 22px;flex:1}
-.plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
-.how{padding:24px;display:flex;flex-direction:column;gap:6px}
-.how .n{width:44px;height:44px;border-radius:999px;background:var(--sun);font-family:var(--display);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-@media (max-width:900px){.plans{grid-template-columns:1fr}.plan.featured{transform:none;margin-top:12px}}
-
-/* faq */
-details{background:var(--paper);border-radius:22px;padding:4px 22px}
-details+details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--display);font-size:26px;color:var(--green);line-height:1}
-details[open] summary::after{content:"−"}
-details p{padding-bottom:18px;color:var(--muted)}
-
-/* forms */
-.input{font:inherit;padding:12px 18px;min-height:50px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--cream);width:100%}
-.toast{opacity:0;pointer-events:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--cream);padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:transform .3s;box-shadow:var(--shadow)}
+.sbox{position:fixed;inset:0;z-index:110;background:rgba(34,48,31,.55);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px}
+.sbox.open{display:flex}
+.sbox .in{background:var(--cream);border-radius:26px;width:min(680px,100%);padding:18px;box-shadow:var(--shadow)}
+.sbox .res{max-height:52vh;overflow:auto;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.sbox .res a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;color:var(--ink)}
+.sbox .res a:hover,.sbox .res a.sel{background:var(--paper)}
+.sbox .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.toast{opacity:0;pointer-events:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--cream);padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:transform .3s,opacity .3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:70;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
 
-footer{background:var(--green);color:var(--green-soft);padding:56px 0 28px;margin-top:40px}
-footer a{color:var(--green-soft)}footer a:hover{color:#fff}
+footer{background:var(--ink);color:#cfd8c9;padding:64px 0 28px;margin-top:64px}
+footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
-.foot b{color:#fff;display:block;margin-bottom:8px}
-.foot ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.foot b{color:#fff;display:block;margin-bottom:10px;font-family:var(--display);font-size:18px}
+.foot ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
 @media (max-width:760px){.foot{grid-template-columns:1fr 1fr}}
 
-.page{display:none;animation:fade .25s}
-.page.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.crumb{font-size:15px;color:var(--muted);padding-top:24px}
+.page{display:none}
+.page.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.crumb{font-size:15px;color:var(--muted);padding-top:26px}
 .crumb a{color:var(--muted)}
+.page-head{padding:18px 0 30px;max-width:780px}
+.page-head h1{font-size:clamp(36px,5vw,56px)}
+.page-head p{font-size:19px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
-body{overflow-x:hidden}
-@media (max-width:760px){
-  #todayCard,#joinBox,#storeHero,#chBand,#plansTeaser,.nursery{grid-template-columns:1fr !important;padding:28px !important}
-  .chip{white-space:normal}
-  .finder,.detail-hero{padding:24px}
-  .modal-box{padding:28px 22px}
-  .section{padding-top:40px;padding-bottom:40px}
+@media (max-width:700px){.section{padding-block:48px}}
+@media print{
+  .site-header,.topbar,footer,.wa-float,.dactions,.no-print,.timer,.crumb{display:none!important}
+  body{background:#fff;font-size:13pt}.page{display:none!important}.page.on{display:block!important}
+  .dgrid{grid-template-columns:1fr}.card{box-shadow:none;border:1px solid #ddd}
 }
 </style>
 </head>
 <body>
-
+<a href="#main" class="no-print" style="position:absolute;inset-inline-start:-999px">تخطّي للمحتوى</a>
+<div class="topbar no-print">🌱 نشاط جديد كل يوم على قناة الواتساب، ببلاش · <a href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس">تابعي القناة</a></div>
 <header class="site-header">
   <div class="wrap hdr">
     <a href="#home" class="logo" aria-label="غرس، الصفحة الرئيسية"><svg role="img" aria-label="غرس" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 128"><g transform="translate(-2.73 86.76) scale(0.078)"><path d="M845 -350Q874 -350 895.5 -340.0Q917 -330 918 -294L920 -239Q922 -196 941.5 -183.0Q961 -170 989 -170Q1012 -170 1028.0 -178.5Q1044 -187 1044 -197Q1044 -216 1040.0 -245.5Q1036 -275 1030.0 -308.5Q1024 -342 1017.0 -372.0Q1010 -402 1005 -423Q1017 -431 1039.0 -440.0Q1061 -449 1085 -449Q1125 -449 1146.5 -430.0Q1168 -411 1183 -357Q1189 -337 1192.5 -314.0Q1196 -291 1198.0 -269.0Q1200 -247 1200 -229Q1200 -120 1153.0 -60.0Q1106 0 1008 0Q957 0 922.5 -17.0Q888 -34 869.5 -62.0Q851 -90 847 -121H860Q860 -61 826.0 -30.5Q792 0 743 0Q710 0 688.5 -11.5Q667 -23 654.5 -39.0Q642 -55 634 -68L645 -220Q659 -192 674.0 -181.5Q689 -171 710 -171Q738 -171 753.5 -186.0Q769 -201 770 -239L774 -342Q789 -345 806.0 -347.5Q823 -350 845 -350ZM518 -58Q516 -89 505.0 -132.0Q494 -175 478.0 -223.5Q462 -272 443 -318Q457 -333 480.0 -344.5Q503 -356 534 -356Q578 -356 603.5 -332.0Q629 -308 644 -247Q655 -202 660.5 -159.5Q666 -117 668 -57Q665 32 628.5 100.0Q592 168 522.5 206.5Q453 245 351 245Q259 245 187.5 211.5Q116 178 75.5 110.5Q35 43 35 -58Q35 -162 65.0 -205.5Q95 -249 144 -249Q167 -249 187.0 -241.5Q207 -234 221 -223Q209 -179 203.0 -149.0Q197 -119 197 -76Q197 -8 239.0 33.5Q281 75 361 75Q411 75 445.0 57.5Q479 40 497.5 9.5Q516 -21 518 -58ZM1431 -58Q1429 -89 1418.0 -132.0Q1407 -175 1391.0 -223.5Q1375 -272 1356 -318Q1370 -333 1393.0 -344.5Q1416 -356 1447 -356Q1491 -356 1515.5 -332.0Q1540 -308 1555 -247Q1566 -202 1573.0 -157.5Q1580 -113 1582 -53Q1574 43 1536.5 111.5Q1499 180 1439.5 216.5Q1380 253 1306 253Q1235 253 1192.0 225.5Q1149 198 1149 131Q1149 108 1158.5 86.0Q1168 64 1181 51Q1205 65 1229.0 73.5Q1253 82 1278 82Q1346 82 1384.5 47.0Q1423 12 1431 -58ZM1638 0Q1585 0 1553.0 -37.5Q1521 -75 1488 -161L1557 -233Q1568 -191 1592.0 -181.0Q1616 -171 1648 -171H1654V0ZM1654 0V-171Q1664 -155 1669.0 -134.0Q1674 -113 1674 -86Q1674 -59 1669.0 -37.0Q1664 -15 1654 0ZM1838 -178Q1906 -182 1962.5 -191.5Q2019 -201 2062.0 -213.0Q2105 -225 2132 -235Q2144 -222 2154.0 -198.5Q2164 -175 2164 -149Q2164 -104 2145.5 -83.5Q2127 -63 2083 -47Q2053 -36 2008.0 -27.5Q1963 -19 1911.5 -12.5Q1860 -6 1809.0 -3.0Q1758 0 1715 0H1638V-171H1741ZM1796 -110Q1743 -145 1717.5 -192.0Q1692 -239 1692 -293Q1692 -359 1722.0 -405.5Q1752 -452 1804.5 -477.0Q1857 -502 1924 -502Q2001 -502 2049.5 -472.0Q2098 -442 2098 -391Q2098 -360 2085.0 -337.0Q2072 -314 2058 -301Q2036 -320 2008.5 -329.5Q1981 -339 1946 -339Q1902 -339 1876.0 -318.0Q1850 -297 1851 -260Q1852 -229 1877.5 -206.0Q1903 -183 1948 -181ZM1901 -572Q1864 -572 1842.0 -594.2352941176471Q1820.0 -616.4705882352941 1820 -653Q1820.0 -689.5294117647059 1842.235294117647 -711.7647058823529Q1864.4705882352941 -734.0 1901 -734Q1938 -734 1959.5 -711.7647058823529Q1981.0 -689.5294117647059 1981 -653Q1981.0 -616.4705882352941 1959.5 -594.2352941176471Q1938 -572 1901 -572Z" fill="#22301f"/></g><g transform="translate(178 0)"><circle cx="30" cy="26" r="10" fill="#f5b83d"/>
@@ -230,181 +321,229 @@ body{overflow-x:hidden}
 <path d="M62 72C46 74 31 65 28 46c17-2 32 7 34 26z" fill="#6fb35a"/>
 <path d="M65 63c3-22 20-36 44-35 0 23-17 37-44 35z" fill="#2b7246"/>
 <path d="M20 104c0-12 19.7-20 44-20s44 8 44 20c0 6-8 10-18 10H38c-10 0-18-4-18-10z" fill="#b04824"/></g></svg></a>
-    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
-      <a href="#activities" data-r="activities">الأنشطة</a>
-      <a href="#videos" data-r="videos">الفيديوهات</a>
-      <a href="#challenge" data-r="challenge">تحدّي الأسبوع</a>
-      <a href="#parents" data-r="parents">ركن الأهل</a>
-      <a href="#printables" data-r="printables">للطباعة</a>
-      <a href="#plans" data-r="plans">الخطط</a>
-      <a href="#store" data-r="store">المتجر<span class="soon">قريبًا</span></a>
-    </nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a href="#activity-cups" class="btn btn-green hdr-cta" id="todayBtn">نشاط النهارده</a>
-      <button class="menu-btn" id="menuBtn" aria-label="افتح القائمة" aria-expanded="false" aria-controls="nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+    <nav class="nav" aria-label="القائمة الرئيسية" id="nav"></nav>
+    <div class="hdr-tools">
+      <button class="icon-btn" id="searchBtn" aria-label="دوّري في الأنشطة (Ctrl+K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <a href="#mytree" class="icon-btn" aria-label="شجرة طفلي والمفضّلة" title="شجرة طفلي"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg></a>
+      <a href="#today" class="btn btn-green btn-sm hdr-cta" id="todayBtn">نشاط النهارده</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="افتح القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
+<div class="drawer" id="drawer"><div class="bg" data-close></div><div class="panel" id="drawerPanel" role="dialog" aria-label="القائمة"></div></div>
 
 <main id="main">
 
-<!-- ============ HOME ============ -->
+<!-- HOME -->
 <section class="page" id="p-home">
   <div class="wrap hero">
     <div style="display:flex;flex-direction:column;gap:20px">
-      <span class="tag" style="background:var(--green-soft);color:var(--green);align-self:flex-start">لأطفال من ٣ لـ٧ سنين</span>
-      <h1 class="ttl">كل يوم بذرة.<br>وطفلك يكبر بيها.</h1>
-      <p style="font-size:21px;max-width:540px" class="muted">ألعاب حركية وتجارب وحكايات بأدوات موجودة في بيتك. بتطلّع طفلك من قدّام الشاشة، وبتقرّبه منك، ومش محتاجة غير ١٠ دقايق.</p>
+      <span class="eyebrow">🌱 لأطفال من ٣ لـ٧ سنين</span>
+      <h1 class="ttl">كل يوم بذرة،<br>وطفلك <em>يكبر بيها</em></h1>
+      <p style="font-size:20px;max-width:540px" class="muted">نشاط جاهز كل يوم: ألعاب حركية، وتجارب، وحكايات بقيم حلوة. كله بأدوات من بيتك، وفي ١٠ دقايق، ومن غير شاشة.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a href="#activities" class="btn btn-green">اختاري نشاط لطفلك</a>
-        <a href="#finder" class="btn btn-ghost">عندي ١٠ دقايق… أعمل إيه؟</a>
+        <a href="#activities" class="btn btn-green">ابدئي بنشاط النهارده ←</a>
+        <a href="#how" class="btn btn-ghost">إزاي بتشتغل؟</a>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:6px" class="muted">
-        <span><b style="color:var(--ink)" id="countActs">١٥</b> نشاط جاهز</span>
-        <span><b style="color:var(--ink)">٦</b> مهارات</span>
-        <span>ومفيش <b style="color:var(--ink)">أدوات غالية</b></span>
-      </div>
+      <div class="stats" id="heroStats"></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 500 500" width="100%" height="100%">
-        <rect x="70" y="30" width="400" height="440" rx="48" fill="#2b7246"/>
-        <circle cx="110" cy="110" r="70" fill="#f5b83d"/>
-        <path d="M120 470c0-80 70-130 150-130s150 50 150 130z" fill="#b04824"/>
-        <path d="M270 350V230" stroke="#e0f0da" stroke-width="18" stroke-linecap="round"/>
-        <path d="M265 285c-50 6-95-22-104-82 52-6 98 22 104 82z" fill="#6fb35a"/>
-        <path d="M276 250c9-70 62-114 138-110 0 72-54 116-138 110z" fill="#e0f0da"/>
-        <g fill="#6fb35a" opacity=".55"><path d="M400 400a30 30 0 0 1 30-30a30 30 0 0 1-30 30z"/><path d="M430 330a22 22 0 0 1 22-22a22 22 0 0 1-22 22z"/></g>
-      </svg>
-      <div class="float-card" style="left:-6px;bottom:70px"><div class="n" style="background:var(--sun-soft)">١٠</div><div><b>دقايق تحضير</b><br><span class="muted">بأدوات من البيت</span></div></div>
-      <div class="float-card" style="right:-6px;top:56px"><div class="n" style="background:var(--green-soft);color:var(--green)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b7246" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div><b>من غير شاشة</b><br><span class="muted">لعب حقيقي وحركة</span></div></div>
+    <div class="hero-art">
+      <div class="blob"></div>
+      <div id="heroIll"></div>
+      <div class="float" style="inset-inline-end:-4px;top:16%"><div class="n" style="background:var(--sun-soft)">١٠</div><div><b>دقايق تحضير</b><br><span class="muted">بأدوات من البيت</span></div></div>
+      <div class="float" style="inset-inline-start:0;bottom:12%;animation-delay:-2s"><div class="n" style="background:var(--green-soft);color:var(--green)">✓</div><div><b>من غير شاشة</b><br><span class="muted">لعب حقيقي وحركة</span></div></div>
     </div>
   </div>
 
-  <div class="wrap section" style="padding-top:8px">
-    <div class="sec-head"><div><h2 class="ttl">اختاري سن طفلك</h2><p class="muted">كل سن ليه أنشطة على مقاسه.</p></div></div>
-    <div class="grid g3">
-      <a class="age" href="#activities-age-34" style="background:var(--sun-soft)"><span class="big">٣–٤</span><b style="font-size:21px">سنين، سن الاستكشاف</b><span class="muted">حواس وألوان وأشكال، وحركات كبيرة بسيطة.</span>
-        <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="40" cy="70" r="40" fill="#f5b83d"/></svg></a>
-      <a class="age" href="#activities-age-45" style="background:var(--green-soft)"><span class="big">٤–٥</span><b style="font-size:21px">سنين، سن الحركة واللعب</b><span class="muted">توازن وتركيز ومهارات الإيد الدقيقة.</span>
-        <svg width="120" height="110" viewBox="0 0 120 110"><path d="M10 110a90 90 0 0 1 90-90a90 90 0 0 1-90 90z" fill="#6fb35a"/></svg></a>
-      <a class="age" href="#activities-age-57" style="background:var(--sky-soft)"><span class="big">٥–٧</span><b style="font-size:21px">سنين، قبل المدرسة</b><span class="muted">حروف وأرقام بالحركة، وتجارب علمية.</span>
-        <svg width="130" height="90" viewBox="0 0 130 90"><path d="M0 90a65 65 0 0 1 130 0z" fill="#4f9fcf"/></svg></a>
+  <div class="wrap reveal"><div class="strip">
+    <span><i>✓</i> مناسب لسن طفلك</span><span><i>✓</i> أدوات موجودة في البيت</span><span><i>✓</i> آمن ومجرّب</span><span><i>✓</i> عربي ١٠٠٪</span>
+  </div></div>
+
+  <div class="wrap section reveal">
+    <div class="ps">
+      <div class="pb">
+        <span class="eyebrow" style="background:var(--clay-soft);color:var(--clay)">المشكلة</span>
+        <h2 class="ttl" style="font-size:clamp(28px,3.4vw,38px);margin-top:12px">طفلك قدّام الشاشة… وإنتي محتارة</h2>
+        <div id="probIll" style="max-width:330px;margin:16px auto 0"></div>
+        <ul>
+          <li><i>!</i><span>الوقت ضيق، ومش فاضية تدوّري على أفكار كل يوم.</span></li>
+          <li><i>!</i><span>الأفكار اللي على النت كتير ومش مناسبة لسنّه أو لبيتنا.</span></li>
+          <li><i>!</i><span>الألعاب التعليمية غالية، وبتتنسي بعد يومين.</span></li>
+        </ul>
+      </div>
+      <div class="sl">
+        <span class="eyebrow" style="background:var(--sun);color:var(--ink)">الحل مع غرس</span>
+        <h2 class="ttl" style="font-size:clamp(28px,3.4vw,38px);margin-top:12px">نشاط واحد جاهز… كل يوم</h2>
+        <ul>
+          <li><i>✓</i><span><b>جاهز ومتخطّط:</b> افتحي النشاط، اقري الخطوات في دقيقة، وابدئي.</span></li>
+          <li><i>✓</i><span><b>على مقاس سنّه:</b> ٣ مراحل عمرية، وكل نشاط ليه نسخة أسهل ونسخة أصعب.</span></li>
+          <li><i>✓</i><span><b>من بيتك:</b> كوباية، وكورة، وورق. مفيش مشتريات.</span></li>
+          <li><i>✓</i><span><b>بيبني حاجة حقيقية:</b> حركة، وتفكير، وقيم، ولغة، واعتماد على النفس.</span></li>
+          <li><i>✓</i><span><b>بيقرّبكم:</b> ١٠ دقايق لعب سوا كل يوم بتفرق في علاقتكم.</span></li>
+        </ul>
+        <a href="#activities" class="btn btn-sun" style="margin-top:22px">شوفي الأنشطة</a>
+      </div>
     </div>
   </div>
 
-  <div class="wrap" id="finder">
+  <div class="wrap section reveal" id="how" style="padding-top:0">
+    <div class="sec-head"><div><span class="eyebrow">إزاي بتشتغل؟</span><h2 class="ttl" style="margin-top:10px">٣ خطوات… وتبدأوا</h2></div></div>
+    <div class="grid g3 steps" id="stepsGrid"></div>
+  </div>
+
+  <div class="wrap reveal" id="todayWrap"><div class="today" id="todayCard"></div></div>
+
+  <div class="wrap section reveal" id="finder">
     <div class="finder">
-      <div>
-        <span class="tag" style="background:var(--sun);color:var(--ink)">مولّد الأنشطة</span>
-        <h2 class="ttl" style="font-size:clamp(28px,3.4vw,38px);margin-top:12px">قوليلنا عندك إيه…<br>ونقولك تعملوا إيه.</h2>
-      </div>
+      <div><span class="eyebrow" style="background:var(--sun);color:var(--ink)">مولّد الأنشطة</span>
+        <h2 class="ttl" style="font-size:clamp(28px,3.4vw,38px);margin-top:12px">قوليلنا عندك إيه…<br>ونقولك تعملوا إيه</h2>
+        <p style="color:#cfd8c9;margin-top:8px">٣ أسئلة، ونطلّعلك نشاط مناسب في ثانية.</p></div>
       <form class="finder-form" id="finderForm">
-        <div><label for="fAge">سن طفلك</label>
-          <select id="fAge"><option value="all">أي سن</option><option value="34">٣–٤ سنين</option><option value="45">٤–٥ سنين</option><option value="57">٥–٧ سنين</option></select></div>
-        <div><label for="fTime">الوقت المتاح</label>
-          <select id="fTime"><option value="99">أي وقت</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="20">٢٠ دقيقة</option></select></div>
-        <div><label for="fMood">طفلك دلوقتي</label>
-          <select id="fMood"><option value="all">أي حالة</option><option value="energy">مليان طاقة</option><option value="calm">محتاج يهدى</option><option value="curious">بيسأل كتير</option></select></div>
+        <div><label for="fAge">سن طفلك</label><select id="fAge"><option value="all">أي سن</option><option value="34">٣–٤ سنين</option><option value="45">٤–٥ سنين</option><option value="57">٥–٧ سنين</option></select></div>
+        <div><label for="fTime">الوقت المتاح</label><select id="fTime"><option value="99">أي وقت</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="20">٢٠ دقيقة</option></select></div>
+        <div><label for="fMood">طفلك دلوقتي</label><select id="fMood"><option value="all">أي حالة</option><option value="energy">مليان طاقة</option><option value="calm">محتاج يهدى</option><option value="curious">بيسأل كتير</option></select></div>
         <button class="btn btn-sun" type="submit">طلّعيلي نشاط</button>
         <div class="finder-result" id="finderResult" aria-live="polite"></div>
       </form>
     </div>
   </div>
 
-  <div class="wrap section">
-    <div class="card" id="todayCard" style="background:var(--sun);padding:40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center"></div>
-  </div>
-
-  <div class="wrap section" style="padding-top:0">
-    <div class="sec-head"><div><h2 class="ttl">استكشفي حسب المهارة</h2><p class="muted">٦ سلاسل، لكل واحدة لون تعرفيها بيه.</p></div><a href="#activities" style="font-weight:700">كل الأنشطة ←</a></div>
+  <div class="wrap section reveal" style="padding-top:0">
+    <div class="sec-head"><div><span class="eyebrow">٦ مهارات</span><h2 class="ttl" style="margin-top:10px">استكشفي حسب المهارة</h2><p class="muted">كل سلسلة ليها لون، علشان تعرفيها من أول نظرة.</p></div><a href="#activities" style="font-weight:800">كل الأنشطة ←</a></div>
     <div class="grid g3" id="seriesGrid"></div>
   </div>
 
-  <section style="background:var(--ink);color:var(--cream);padding:64px 0">
-    <div class="wrap">
-      <div class="sec-head"><div><h2 class="ttl">اتفرجوا… وبعدين قوموا اعملوها</h2><p style="color:var(--green-soft)">فيديوهات قصيرة يتفرج عليها طفلك معاكي، وبعدها تقوموا تلعبوا.</p></div><a href="#videos" style="color:var(--sun);font-weight:700">كل الفيديوهات ←</a></div>
+  <section style="background:var(--green-soft)" class="reveal">
+    <div class="wrap section">
+      <div class="treebox">
+        <div><span class="eyebrow" style="background:#fff">جديد</span><h2 class="ttl" style="font-size:clamp(30px,4vw,44px);margin-top:10px">شجرة طفلك بتكبر مع كل نشاط</h2>
+          <p class="muted" style="font-size:19px;margin:10px 0 18px">كل نشاط تخلّصوه بيزرع ورقة جديدة في شجرته، ومع الوقت بيكسب شارات. الأطفال بيحبوا يشوفوا تقدّمهم بعينهم.</p>
+          <a href="#mytree" class="btn btn-green">افتحي شجرة طفلك</a></div>
+        <div id="homeTree" style="max-width:420px;justify-self:center;width:100%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--ink);color:var(--cream)" class="reveal">
+    <div class="wrap section">
+      <div class="sec-head"><div><h2 class="ttl">اتفرّجوا… وبعدين قوموا اعملوها</h2><p style="color:#cfd8c9">فيديوهات قصيرة تتفرجوا عليها سوا، وفي آخر كل فيديو نشاط.</p></div><a href="#videos" style="color:var(--sun);font-weight:800">كل الفيديوهات ←</a></div>
       <div class="grid g3" id="homeVideos"></div>
     </div>
   </section>
 
-  <div class="wrap section">
-    <div class="card" id="chBand" style="background:var(--green);color:#fff;padding:40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center">
-      <div><span style="color:var(--sun);font-weight:700">تحدّي الأسبوع</span><h2 class="ttl" style="font-size:clamp(30px,4vw,42px)">٧ أيام، ٧ بذور</h2><p style="color:var(--green-soft);max-width:560px">كل يوم مهمة صغيرة. علّموا عليها، وشوفوا شجرة طفلك وهي بتكبر يوم بعد يوم.</p></div>
-      <a href="#challenge" class="btn btn-sun">ابدأوا التحدي</a>
+  <div class="wrap section reveal">
+    <div class="split card" style="padding:40px;background:var(--sun-soft)">
+      <div><span class="eyebrow" style="background:var(--sun);color:var(--ink)">باقة الشهر</span><h2 class="ttl" style="font-size:clamp(30px,4vw,44px);margin-top:10px">شهر كامل متخطّط لطفلك</h2>
+        <p class="muted" style="font-size:19px;margin:10px 0 16px">٣٠ نشاط مرتّبين يوم بيوم حسب سنّه، وقايمة أدوات الشهر، وأوراق للطباعة، وتحدّي الشهر وشهادة في الآخر.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a href="#plans" class="btn btn-ink">شوفي الباقات</a><span class="muted" style="font-weight:700">تبدأ من ١٤٩ جنيه / شهر</span></div></div>
+      <div id="packIll"></div>
     </div>
   </div>
 
-  <div class="wrap section" style="padding-top:0">
-    <div class="sec-head"><div><h2 class="ttl">ركن الأهل</h2><p class="muted">نصايح قصيرة وعملية، من غير محاضرات.</p></div><a href="#parents" style="font-weight:700">كل المقالات ←</a></div>
+  <div class="wrap section reveal" style="padding-top:0">
+    <div class="sec-head"><div><h2 class="ttl">ركن الأهل</h2><p class="muted">مقالات بتتقري في ٣ دقايق، وكل مقال فيه خطوة تجرّبيها النهارده.</p></div><a href="#parents" style="font-weight:800">كل المقالات ←</a></div>
     <div class="grid g3" id="homeArticles"></div>
   </div>
 
-  <div class="wrap section" style="padding-top:0">
-    <div class="card" style="background:var(--sun-soft);padding:40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center" id="plansTeaser">
-      <div><span class="tag" style="background:var(--sun);color:var(--ink)">باقة الشهر</span><h2 class="ttl" style="font-size:clamp(28px,3.4vw,38px);margin-top:10px">شهر كامل متخطّط لطفلك</h2><p class="muted" style="max-width:620px">٣٠ نشاط مرتّبين حسب سنه، وأوراق طباعة، وتحدّي الشهر. كل اللي عليكي إنك تفتحي نشاط النهارده.</p></div>
-      <a class="btn btn-ink" href="#plans">شوفي الخطط</a>
+  <div class="wrap section reveal" style="padding-top:0">
+    <div class="split">
+      <div id="nurseryIll" class="card" style="padding:20px;background:var(--sky-soft)"></div>
+      <div><span class="eyebrow" style="background:var(--sky-soft);color:var(--ink)">للحضانات والمدارس</span><h2 class="ttl" style="font-size:clamp(30px,4vw,44px);margin-top:10px">منهج أنشطة جاهز لفصلك</h2>
+        <p class="muted" style="font-size:19px;margin:10px 0 16px">أنشطة جماعية مرتّبة حسب السن، وخطة أسبوعية للمعلمة، وأوراق للفصل كله، كل شهر.</p>
+        <a href="#nurseries" class="btn btn-ghost">اعرفي أكتر</a></div>
     </div>
   </div>
 
-<div class="wrap section" style="padding-top:0">
-    <div class="sec-head"><div><h2 class="ttl">أهالي جرّبوا</h2><p class="muted">[مساحة لآراء حقيقية من أول أهالي تجرّب غرس]</p></div></div>
-    <div class="grid g3">
-      <div class="card" style="padding:26px;border:2px dashed var(--line);background:transparent"><p class="muted">[رأي أم حقيقية عن نشاط جرّبته، مع اسمها الأول وسن طفلها]</p></div>
-      <div class="card" style="padding:26px;border:2px dashed var(--line);background:transparent"><p class="muted">[رأي أب أو أم عن تحدّي الأسبوع]</p></div>
-      <div class="card" style="padding:26px;border:2px dashed var(--line);background:transparent"><p class="muted">[رأي معلّمة حضانة استخدمت الأنشطة في الفصل]</p></div>
-    </div>
+  <div class="wrap reveal" style="max-width:860px">
+    <h2 class="ttl" style="font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:22px">أسئلة بتتكرر</h2>
+    <div id="homeFaq"></div>
   </div>
 
-  <div class="wrap section" style="padding-top:0">
-    <div class="card" style="padding:40px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center" id="joinBox">
-      <div><h2 class="ttl" style="font-size:clamp(28px,3.4vw,36px)">نشاط كل يوم على قناة الواتساب</h2><p class="muted">تابعي قناة غرس، وكل يوم الصبح هينزل نشاط النهارده بخطواته. مجانًا، ورقمك مش هيظهر لحد.</p></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="btn btn-green" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>تابعي القناة</a>
-        <a class="btn btn-ghost" href="#" data-toast="هنا هيتحط رابط قناة تيليجرام"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 4L3 11l5 2 2 6 3-4 5 4z"/></svg>تيليجرام</a>
+  <div class="wrap section reveal">
+    <div class="cta"><svg class="deco" viewBox="0 0 60 60"><path d="M4 56a52 52 0 0 1 52-52a52 52 0 0 1-52 52z" fill="#6fb35a"/></svg>
+      <div style="position:relative"><h2 class="ttl" style="font-size:clamp(28px,4vw,42px)">نشاط كل يوم على قناة الواتساب</h2><p style="color:var(--green-soft);font-size:19px">تابعي القناة، وكل يوم الصبح هينزل نشاط النهارده. ببلاش، ورقمك مش هيظهر لحد.</p></div>
+      <a class="btn btn-sun" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس" style="position:relative">تابعي قناة غرس</a></div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="page" id="p-activities">
+  <div class="wrap">
+    <div class="crumb"><a href="#home">الرئيسية</a> ‹ الأنشطة</div>
+    <div class="page-head"><h1 class="ttl">مكتبة الأنشطة</h1><p class="muted">اختاري سن طفلك والمهارة والوقت، أو دوّري باسم أداة عندك في البيت.</p></div>
+    <div class="lib">
+      <aside class="card filters" id="filters" aria-label="الفلاتر">
+        <input id="q" class="search" type="search" placeholder="كوباية، كورة، ورق…" aria-label="دوّري في الأنشطة">
+        <div><h4>السن</h4><div class="opts" id="fAges"></div></div>
+        <div><h4>المهارة</h4><div class="opts" id="fSkills"></div></div>
+        <div><h4>الوقت</h4><div class="opts" id="fTimes"></div></div>
+        <div><h4>طفلك دلوقتي</h4><div class="opts" id="fMoods"></div></div>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer"><input type="checkbox" id="fFav" style="width:20px;height:20px;accent-color:#b04824"> المفضّلة بس</label>
+        <button class="btn btn-ghost btn-sm" id="clearF" type="button">امسحي الفلاتر</button>
+      </aside>
+      <div>
+        <div class="lib-top">
+          <p class="muted" style="font-weight:800" id="resCount" aria-live="polite"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm filter-toggle" id="fToggle" type="button" aria-expanded="false">الفلاتر</button>
+            <label class="muted" style="display:flex;gap:8px;align-items:center;font-weight:700">ترتيب
+              <select id="sort"><option value="def">المقترح</option><option value="short">الأقصر</option><option value="az">أبجدي</option></select></label>
+          </div>
+        </div>
+        <div class="grid g3" id="actGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ACTIVITIES ============ -->
-<section class="page" id="p-activities">
+<!-- DETAIL -->
+<section class="page" id="p-activity"><div class="wrap" id="detail"></div></section>
+
+<!-- MY TREE -->
+<section class="page" id="p-mytree">
   <div class="wrap">
-    <div class="crumb"><a href="#home">الرئيسية</a> ‹ الأنشطة</div>
-    <div style="padding:20px 0 24px"><h1 class="ttl" style="font-size:clamp(36px,5vw,52px)">مكتبة الأنشطة</h1><p class="muted" style="font-size:19px">اختاري سن طفلك والمهارة، أو دوّري باسم أداة عندك في البيت.</p></div>
-    <div class="card filters">
-      <div class="f-row"><b>السن</b><span id="fAges" style="display:contents"></span></div>
-      <div class="f-row"><b>المهارة</b><span id="fSkills" style="display:contents"></span></div>
-      <div class="f-row"><b>دوّري</b><input id="q" class="search" type="search" placeholder="مثلًا: كوباية، كورة، ورق…" aria-label="دوّري في الأنشطة"></div>
+    <div class="crumb"><a href="#home">الرئيسية</a> ‹ شجرة طفلي</div>
+    <div class="page-head"><h1 class="ttl" id="treeTitle">شجرة طفلك</h1><p class="muted">كل نشاط تخلّصوه بيزرع ورقة. الشجرة والمفضّلة محفوظين على الجهاز ده بس.</p></div>
+    <div class="treebox card" style="padding:32px">
+      <div id="treeIll"></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <form id="childForm" class="form-grid">
+          <div><label for="cName">اسم طفلك</label><input id="cName" class="input" placeholder="مثلًا: يوسف"></div>
+          <div><label for="cAge">سنّه</label><select id="cAge" class="input"><option value="34">٣–٤ سنين</option><option value="45">٤–٥ سنين</option><option value="57">٥–٧ سنين</option></select></div>
+          <button class="btn btn-green" type="submit" style="grid-column:1/-1">احفظي</button>
+        </form>
+        <div style="display:flex;gap:14px;flex-wrap:wrap" id="treeStats"></div>
+        <div class="progress"><i id="treeBar" style="width:0%"></i></div>
+        <p class="muted" id="treeNext"></p>
+      </div>
     </div>
-    <p class="muted" style="font-weight:700;margin:18px 0" id="resCount" aria-live="polite"></p>
-    <div class="grid g3" id="actGrid"></div>
+    <h2 class="ttl" style="font-size:30px;margin:40px 0 16px">الشارات</h2>
+    <div class="badges" id="badges"></div>
+    <h2 class="ttl" style="font-size:30px;margin:40px 0 16px">المفضّلة</h2>
+    <div class="grid g3" id="favGrid"></div>
+    <h2 class="ttl" style="font-size:30px;margin:40px 0 16px">اللي خلّصتوه</h2>
+    <div class="grid g3" id="doneGrid"></div>
   </div>
 </section>
 
-<!-- ============ ACTIVITY DETAIL ============ -->
-<section class="page" id="p-activity"><div class="wrap" id="detail"></div></section>
-
-<!-- ============ VIDEOS ============ -->
+<!-- VIDEOS -->
 <section class="page" id="p-videos">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ الفيديوهات</div>
-    <div style="padding:20px 0 28px"><h1 class="ttl" style="font-size:clamp(36px,5vw,52px)">فيديوهات غرس</h1><p class="muted" style="font-size:19px">كل فيديو أقل من ٧ دقايق، وفي آخره نشاط تعملوه سوا. القاعدة عندنا: نتفرج شوية، ونلعب كتير.</p></div>
+    <div class="page-head"><h1 class="ttl">فيديوهات غرس</h1><p class="muted">كل فيديو أقل من ٧ دقايق، وفي آخره نشاط تعملوه سوا. القاعدة عندنا: نتفرج شوية، ونلعب كتير.</p></div>
     <div class="grid g3" id="allVideos"></div>
     <div class="card" style="margin-top:32px;padding:28px;background:var(--sky-soft)"><b class="ttl" style="font-size:22px">للأهل: إزاي تستفيدي من الفيديو؟</b><p>اتفرجي معاه مش بداله. وقّفي الفيديو واسأليه: «تفتكر هيحصل إيه؟». ولما يخلص، قوموا اعملوا النشاط على طول وهو لسه متحمّس.</p></div>
   </div>
 </section>
 
-<!-- ============ CHALLENGE ============ -->
+<!-- CHALLENGE -->
 <section class="page" id="p-challenge">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ تحدّي الأسبوع</div>
     <div class="card" style="background:var(--green);color:#fff;padding:40px;margin-top:20px;display:flex;flex-direction:column;gap:22px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end">
-        <div><span style="color:var(--sun);font-weight:700">تحدّي الأسبوع</span><h1 class="ttl" style="font-size:clamp(38px,6vw,64px)">٧ أيام، ٧ بذور</h1><p style="color:var(--green-soft);max-width:560px">دوسوا على اليوم لما تخلّصوا مهمّته. كل يوم بيزرع ورقة جديدة في شجرة طفلك.</p></div>
-        <div style="min-width:240px"><b id="chLabel">٠ من ٧</b><div class="progress" style="margin-top:8px"><i id="chBar" style="width:0%"></i></div></div>
+        <div><span style="color:var(--sun);font-weight:800">تحدّي الأسبوع</span><h1 class="ttl" style="font-size:clamp(38px,6vw,64px)">٧ أيام، ٧ بذور</h1><p style="color:var(--green-soft);max-width:560px">دوسوا على اليوم لما تخلّصوا مهمّته، وكل يوم بيزرع ورقة جديدة.</p></div>
+        <div style="min-width:240px"><b id="chLabel"></b><div class="bar" style="margin-top:8px"><i id="chBar" style="width:0%"></i></div></div>
       </div>
       <div class="days" id="days"></div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
@@ -412,153 +551,274 @@ body{overflow-x:hidden}
         <button class="btn btn-ghost" id="chReset" type="button">ابدأوا أسبوع جديد</button>
       </div>
     </div>
-    <div class="grid g3" style="margin-top:24px">
-      <div class="card" style="padding:26px"><b class="ttl" style="font-size:22px">ليه ٧ أيام؟</b><p class="muted">العادة الصغيرة اللي بتتكرر كل يوم بتثبت أكتر من نشاط كبير مرة في الشهر.</p></div>
-      <div class="card" style="padding:26px"><b class="ttl" style="font-size:22px">فاتكم يوم؟</b><p class="muted">ولا يهمك. كمّلوا من اليوم اللي بعده. الهدف إن طفلك يستمتع، مش إنه يبقى مثالي.</p></div>
-      <div class="card" style="padding:26px"><b class="ttl" style="font-size:22px">اطبعيها</b><p class="muted">في نسخة ورقية من الجدول في قسم <a href="#printables">للطباعة</a>، علشان تتعلّق على التلاجة.</p></div>
-    </div>
   </div>
 </section>
 
-<!-- ============ PARENTS ============ -->
+<!-- PLANS -->
+<section class="page" id="p-plans">
+  <div class="wrap">
+    <div class="crumb"><a href="#home">الرئيسية</a> ‹ الباقات</div>
+    <div class="split" style="margin-top:10px">
+      <div class="page-head"><h1 class="ttl">اختاري اللي يناسبك</h1><p class="muted">ابدئي ببلاش. ولو عايزة شهر كامل متخطّط ومن غير تفكير، باقة الشهر معمولة علشانك.</p>
+        <div class="billing" role="group" aria-label="طريقة الدفع" style="margin-top:20px"><button type="button" data-bill="m" aria-pressed="true">شهري</button><button type="button" data-bill="y" aria-pressed="false">سنوي (وفّري شهرين)</button></div></div>
+      <div id="plansIll" style="max-width:380px;width:100%;justify-self:center"></div>
+    </div>
+    <div class="plans" id="plansGrid"></div>
+    <h2 class="ttl" style="font-size:32px;margin:56px 0 8px">بصّة جوّه الباقة</h2>
+    <p class="muted" style="margin-bottom:18px">صفحات من باقة ديسمبر لسن ٤–٥ سنين.</p>
+    <div class="peek" id="peek"></div>
+    <div class="card" style="padding:34px;margin-top:40px" id="plans-buy">
+      <h2 class="ttl" style="font-size:clamp(26px,4vw,36px)">إزاي تشتري؟</h2><p class="muted" style="margin-bottom:20px">٤ خطوات، وتستلمي باقتك في نفس اليوم.</p>
+      <div class="grid g4" id="buySteps"></div>
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn btn-green" href="#" data-toast="هنا هيتحط رابط واتساب بيزنس غرس">ابعتي على واتساب غرس</a><span class="muted">مفيش أي تجديد تلقائي، كل شهر بتشتري لو حبيتي.</span></div>
+    </div>
+    <h2 class="ttl" style="font-size:32px;margin:48px 0 16px">أسئلة عن الباقات</h2>
+    <div id="planFaq"></div>
+  </div>
+</section>
+
+<!-- PARENTS -->
 <section class="page" id="p-parents">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ ركن الأهل</div>
-    <div style="padding:20px 0 28px"><h1 class="ttl" style="font-size:clamp(36px,5vw,52px)">ركن الأهل</h1><p class="muted" style="font-size:19px">مقالات بتتقري في ٣ دقايق، وكل مقال فيه حاجة واحدة تقدري تجرّبيها النهارده.</p></div>
+    <div class="page-head"><h1 class="ttl">ركن الأهل</h1><p class="muted">مقالات بتتقري في ٣ دقايق، وكل مقال فيه حاجة واحدة تقدري تجرّبيها النهارده.</p></div>
+    <div class="cats" id="artCats"></div>
     <div class="grid g3" id="allArticles"></div>
-    <div style="margin-top:48px"><h2 class="ttl" style="font-size:34px;margin-bottom:18px">أسئلة بتتكرر</h2><div id="faq"></div></div>
+    <div style="margin-top:56px;max-width:860px"><h2 class="ttl" style="font-size:34px;margin-bottom:18px">أسئلة بتتكرر</h2><div id="faq"></div></div>
   </div>
 </section>
 
-<!-- ============ PRINTABLES ============ -->
+<!-- PRINTABLES -->
 <section class="page" id="p-printables">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ للطباعة</div>
-    <div style="padding:20px 0 28px"><h1 class="ttl" style="font-size:clamp(36px,5vw,52px)">أوراق للطباعة</h1><p class="muted" style="font-size:19px">اطبعيها في البيت على ورق A4 عادي. فيه أوراق مجانية، وفيه باقات كاملة.</p></div>
+    <div class="page-head"><h1 class="ttl">أوراق للطباعة</h1><p class="muted">اطبعيها في البيت على ورق A4 عادي. فيه أوراق مجانية، وفيه مجموعات كاملة.</p></div>
     <div class="grid g4" id="printGrid"></div>
   </div>
 </section>
 
-<!-- ============ STORE ============ -->
+<!-- NURSERIES -->
+<section class="page" id="p-nurseries">
+  <div class="wrap">
+    <div class="crumb"><a href="#home">الرئيسية</a> ‹ للحضانات</div>
+    <div class="split" style="margin-top:16px">
+      <div class="page-head"><span class="eyebrow" style="background:var(--sky-soft);color:var(--ink)">غرس للحضانات والمدارس</span><h1 class="ttl" style="margin-top:12px">منهج أنشطة جاهز لفصلك، كل شهر</h1>
+        <p class="muted">وفّري على المعلمات ساعات التحضير، وادّي الأطفال يوم مليان حركة وتعلّم.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a href="#n-form" class="btn btn-green">اطلبي عرض سعر</a><span class="muted" style="font-weight:700;align-self:center">من ٤٩٩ جنيه للفصل في الشهر</span></div></div>
+      <div class="card" style="padding:20px;background:var(--sky-soft)" id="nurseryIll2"></div>
+    </div>
+    <div class="grid g3" style="margin-top:40px" id="nFeatures"></div>
+    <div class="card" style="padding:34px;margin-top:40px" id="n-form">
+      <h2 class="ttl" style="font-size:clamp(26px,4vw,36px)">اطلبي عرض سعر لحضانتك</h2><p class="muted" style="margin-bottom:18px">املي البيانات، وهيتفتح الواتساب برسالة جاهزة تبعتيها لنا.</p>
+      <form id="nForm" class="form-grid">
+        <div><label for="nName">اسم الحضانة</label><input id="nName" class="input" required></div>
+        <div><label for="nArea">المنطقة</label><input id="nArea" class="input" placeholder="مثلًا: مدينة نصر"></div>
+        <div><label for="nClasses">عدد الفصول</label><input id="nClasses" class="input" type="number" min="1" value="2"></div>
+        <div><label for="nAges">الأعمار</label><select id="nAges" class="input"><option>٣–٤ سنين</option><option>٤–٥ سنين</option><option>٥–٧ سنين</option><option>أكتر من سن</option></select></div>
+        <div style="grid-column:1/-1"><label for="nMsg">ملاحظات</label><textarea id="nMsg" class="input"></textarea></div>
+        <button class="btn btn-green" type="submit" style="grid-column:1/-1">جهّزي الرسالة</button>
+      </form>
+      <div id="nOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE -->
 <section class="page" id="p-store">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ المتجر</div>
-    <div class="card" style="background:var(--clay);color:#fff;padding:44px;margin-top:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center" id="storeHero">
-      <div><span class="tag" style="background:var(--clay-soft);color:var(--clay)">قريبًا</span><h1 class="ttl" style="font-size:clamp(36px,5vw,56px);margin-top:12px">متجر غرس</h1><p style="color:var(--clay-soft);font-size:19px">صناديق أنشطة جاهزة بتوصل لحد باب البيت. كل صندوق فيه كل الأدوات والكروت لنشاط كل يوم في الشهر.</p></div>
-      <div style="background:var(--cream);color:var(--ink);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px">
-        <b class="ttl" style="font-size:22px">عايزة تعرفي أول ما نفتح؟</b>
-        <p class="muted">هنعلن عن فتح المتجر والطلب المسبق على قناة الواتساب الأول.</p>
-        <a class="btn btn-green" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>تابعي قناة غرس</a>
-      </div>
+    <div class="cta" style="background:var(--clay);margin-top:20px">
+      <div><span class="eyebrow" style="background:var(--clay-soft);color:var(--clay)">قريبًا</span><h1 class="ttl" style="font-size:clamp(36px,5vw,56px);margin-top:12px">متجر غرس</h1><p style="color:var(--clay-soft);font-size:19px">صناديق أنشطة جاهزة توصل لحد باب البيت، فيها كل الأدوات والكروت.</p></div>
+      <a class="btn btn-sun" href="#" data-toast="هنعلن عن فتح المتجر على قناة الواتساب الأول">بلّغيني لما يفتح</a>
     </div>
     <h2 class="ttl" style="font-size:32px;margin:40px 0 18px">اللي بنحضّره</h2>
     <div class="grid g3" id="prodGrid"></div>
   </div>
 </section>
 
-<!-- ============ PLANS ============ -->
-<section class="page" id="p-plans">
-  <div class="wrap">
-    <div class="crumb"><a href="#home">الرئيسية</a> ‹ الخطط والأسعار</div>
-    <div style="padding:20px 0 30px;max-width:760px"><h1 class="ttl" style="font-size:clamp(36px,5vw,52px)">اختاري اللي يناسبك</h1><p class="muted" style="font-size:19px">ابدئي ببلاش. ولو عايزة شهر كامل متخطّط ومن غير تفكير، باقة الشهر معمولة علشانك.</p></div>
-    <div class="plans">
-      <div class="card plan"><b class="ttl" style="font-size:26px">مجاني</b><p class="muted">باب الدخول لغرس</p>
-        <div class="price"><span class="ttl">ببلاش</span></div>
-        <ul><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>نشاط كل يوم على قناة الواتساب</span></li><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>مكتبة الأنشطة كاملة على الموقع</span></li><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>الفيديوهات على يوتيوب</span></li><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>تحدّي الأسبوع و٤ أوراق طباعة مجانية</span></li></ul>
-        <a class="btn btn-ghost" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس">تابعي القناة</a></div>
-      <div class="card plan featured"><span class="tag" style="background:var(--sun);color:var(--ink);position:absolute;top:-16px;right:28px">الأكتر طلبًا</span>
-        <b class="ttl" style="font-size:26px">باقة الشهر</b><p style="color:var(--green-soft)">شهر كامل جاهز لطفلك</p>
-        <div class="price"><span class="ttl">١٤٩</span> جنيه / شهر</div><p style="color:var(--sun-soft);font-weight:700;margin-top:-4px">عرض الإطلاق: أول شهر بـ٩٩ جنيه</p>
-        <ul><li><span style="color:var(--sun);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>٣٠ نشاط متخطّطين يوم بيوم</span></li><li><span style="color:var(--sun);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>مرتّبين حسب سن طفلك: ٣–٤ أو ٤–٥ أو ٥–٧</span></li><li><span style="color:var(--sun);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>أوراق طباعة جديدة كل شهر</span></li><li><span style="color:var(--sun);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>تحدّي الشهر وشهادة لطفلك في الآخر</span></li><li><span style="color:var(--sun);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>قايمة أدوات الشهر كله من أول يوم</span></li></ul>
-        <a class="btn btn-sun" href="#plans-buy">اشتري باقة الشهر</a></div>
-      <div class="card plan"><span class="tag" style="background:var(--green-soft);color:var(--green);position:absolute;top:-16px;right:28px">وفّري شهرين</span>
-        <b class="ttl" style="font-size:26px">باقة السنة</b><p class="muted">للي جرّبت وعجبها</p>
-        <div class="price"><span class="ttl">١٬٤٩٠</span> جنيه / سنة</div><p class="muted" style="margin-top:-4px">يعني حوالي ١٢٤ جنيه في الشهر</p>
-        <ul><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>كل اللي في باقة الشهر، لمدة ١٢ شهر</span></li><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>بتدفعي ١٠ شهور بس</span></li><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>باقة هدية في عيد ميلاد طفلك</span></li><li><span style="color:var(--green);flex:none;padding-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>أولوية في الطلب المسبق لصناديق المتجر</span></li></ul>
-        <a class="btn btn-green" href="#plans-buy">اشتري باقة السنة</a></div>
-    </div>
-
-    <div class="card nursery" style="background:var(--clay);color:#fff;padding:40px;margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center">
-      <div><span class="tag" style="background:var(--clay-soft);color:var(--clay)">للحضانات ورياض الأطفال</span><h2 class="ttl" style="font-size:clamp(26px,3.4vw,36px);margin-top:10px">منهج أنشطة جاهز لفصلك كل شهر</h2><p style="color:var(--clay-soft);max-width:640px">أنشطة جماعية مرتّبة حسب السن، وأوراق للفصل كله، وخطة أسبوعية للمعلمة. تبدأ من ٤٩٩ جنيه للفصل في الشهر، وخصم على التعاقد السنوي.</p></div>
-      <a class="btn btn-ghost" href="#" data-toast="هنا هيتحط رابط واتساب بيزنس للحضانات">كلّمينا</a>
-    </div>
-
-    <div id="plans-buy" style="padding-top:56px">
-      <h2 class="ttl" style="font-size:clamp(28px,4vw,38px);margin-bottom:8px">إزاي تشتري؟</h2>
-      <p class="muted" style="margin-bottom:22px">٤ خطوات، وتستلمي باقتك في نفس اليوم.</p>
-      <div class="grid g4">
-        <div class="card how"><span class="n">١</span><b>اختاري الباقة وسن طفلك</b><p class="muted">شهر ولا سنة، ولأي سن: ٣–٤ أو ٤–٥ أو ٥–٧.</p></div>
-        <div class="card how"><span class="n">٢</span><b>ادفعي</b><p class="muted">بـInstaPay أو فودافون كاش على الرقم: [رقم الدفع]</p></div>
-        <div class="card how"><span class="n">٣</span><b>ابعتي صورة التحويل</b><p class="muted">على واتساب غرس، ومعاها الباقة اللي اخترتيها وسن طفلك.</p></div>
-        <div class="card how"><span class="n">٤</span><b>استلمي باقتك</b><p class="muted">هيوصلك لينك فيه أنشطة الشهر وأوراق الطباعة، جاهزين للتحميل.</p></div>
-      </div>
-      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-        <a class="btn btn-green" href="#" data-toast="هنا هيتحط رابط واتساب بيزنس غرس"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>ابعتي على واتساب غرس</a>
-        <span class="muted">الباقة الجديدة بتنزل أول كل شهر، وهنفكّرك بيها على القناة.</span>
-      </div>
-    </div>
-
-    <div style="margin-top:56px"><h2 class="ttl" style="font-size:32px;margin-bottom:18px">أسئلة عن الباقات</h2>
-      <details><summary>هو اشتراك بيتجدد لوحده؟</summary><p>لأ. كل شهر بتشتري الباقة بنفسك لو حبيتي تكمّلي، ومفيش أي خصم تلقائي من حسابك.</p></details>
-      <details><summary>عندي طفلين في سنّين مختلفين، أعمل إيه؟</summary><p>ابعتيلنا سن الاتنين، وهنبعتلك الباقتين وباقة الطفل التاني عليها خصم ٣٠٪.</p></details>
-      <details><summary>محتاجة طابعة؟</summary><p>الأنشطة نفسها مش محتاجة طباعة. أوراق الطباعة إضافة حلوة، وممكن تطبعيها في أي مكتبة.</p></details>
-      <details><summary>لو الباقة معجبتنيش؟</summary><p>كلّمينا على الواتساب خلال ٧ أيام وقوليلنا إيه اللي معجبكيش. هدفنا إن طفلك يستمتع.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
+<!-- ABOUT -->
 <section class="page" id="p-about">
-  <div class="wrap" style="max-width:860px">
+  <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ عن غرس</div>
-    <h1 class="ttl" style="font-size:clamp(36px,5vw,52px);margin:20px 0">عن غرس</h1>
-    <div class="prose" style="font-size:19px">
-      <p>الأطفال النهارده قاعدين قدّام الشاشات أكتر من أي وقت. والأهل عايزين بديل حقيقي، لكن الوقت ضيق، والأفكار بتخلص، والأدوات التعليمية غالية.</p>
-      <p><b>غرس</b> بتحل ده بحاجة بسيطة: كل يوم نشاط واحد جاهز، بأدوات موجودة في بيتك، بيعلّم طفلك مهارة أو قيمة، وبيقرّبه منك.</p>
-      <h4>إحنا مؤمنين بـ</h4>
-      <ul>
-        <li><b>اللعب الأول:</b> الطفل بيتعلّم وهو بيلعب ويتحرك، مش وهو قاعد يسمع.</li>
-        <li><b>البساطة:</b> أي نشاط يتعمل بأدوات البيت، وفي أقل من ١٠ دقايق تحضير.</li>
-        <li><b>القيمة قبل المعلومة:</b> الصدق والتعاون والصبر قبل الحروف والأرقام.</li>
-        <li><b>الأمان والاحترام:</b> كل نشاط آمن لسنّه، وخصوصية الأطفال عندنا خط أحمر.</li>
-        <li><b>الأهل شركاء:</b> إحنا هنا نساعدكم، مش نحكم عليكم.</li>
-      </ul>
-      <h4>مين ورا غرس؟</h4>
-      <p class="muted">[اكتبي هنا قصتك: مين إنتِ، وليه بدأتي غرس، وخبرتك مع الأطفال.]</p>
+    <div class="split" style="margin-top:16px">
+      <div class="page-head"><h1 class="ttl">إحنا بنزرع… مش بنحفّظ</h1>
+        <div class="prose" style="font-size:19px;margin-top:16px">
+          <p>الأطفال النهارده قاعدين قدّام الشاشات أكتر من أي وقت. والأهل عايزين بديل حقيقي، بس الوقت ضيق، والأفكار بتخلص، والأدوات التعليمية غالية.</p>
+          <p><b>غرس</b> بتحل ده بحاجة بسيطة: نشاط واحد جاهز كل يوم، بأدوات من بيتك، بيعلّم طفلك مهارة أو قيمة وبيقرّبه منك.</p>
+        </div></div>
+      <div id="aboutIll"></div>
     </div>
+    <div class="grid g3" style="margin-top:30px" id="values"></div>
+    <div class="card" style="padding:30px;margin-top:30px;border:2px dashed var(--line);background:transparent"><b class="ttl" style="font-size:24px">مين ورا غرس؟</b><p class="muted">[اكتبي هنا قصتك: مين إنتِ، وليه بدأتي غرس، وخبرتك مع الأطفال.]</p></div>
   </div>
 </section>
-
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><a href="#home" aria-label="غرس"><svg role="img" aria-label="غرس" style="height:56px;width:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 128"><g transform="translate(-2.73 86.76) scale(0.078)"><path d="M845 -350Q874 -350 895.5 -340.0Q917 -330 918 -294L920 -239Q922 -196 941.5 -183.0Q961 -170 989 -170Q1012 -170 1028.0 -178.5Q1044 -187 1044 -197Q1044 -216 1040.0 -245.5Q1036 -275 1030.0 -308.5Q1024 -342 1017.0 -372.0Q1010 -402 1005 -423Q1017 -431 1039.0 -440.0Q1061 -449 1085 -449Q1125 -449 1146.5 -430.0Q1168 -411 1183 -357Q1189 -337 1192.5 -314.0Q1196 -291 1198.0 -269.0Q1200 -247 1200 -229Q1200 -120 1153.0 -60.0Q1106 0 1008 0Q957 0 922.5 -17.0Q888 -34 869.5 -62.0Q851 -90 847 -121H860Q860 -61 826.0 -30.5Q792 0 743 0Q710 0 688.5 -11.5Q667 -23 654.5 -39.0Q642 -55 634 -68L645 -220Q659 -192 674.0 -181.5Q689 -171 710 -171Q738 -171 753.5 -186.0Q769 -201 770 -239L774 -342Q789 -345 806.0 -347.5Q823 -350 845 -350ZM518 -58Q516 -89 505.0 -132.0Q494 -175 478.0 -223.5Q462 -272 443 -318Q457 -333 480.0 -344.5Q503 -356 534 -356Q578 -356 603.5 -332.0Q629 -308 644 -247Q655 -202 660.5 -159.5Q666 -117 668 -57Q665 32 628.5 100.0Q592 168 522.5 206.5Q453 245 351 245Q259 245 187.5 211.5Q116 178 75.5 110.5Q35 43 35 -58Q35 -162 65.0 -205.5Q95 -249 144 -249Q167 -249 187.0 -241.5Q207 -234 221 -223Q209 -179 203.0 -149.0Q197 -119 197 -76Q197 -8 239.0 33.5Q281 75 361 75Q411 75 445.0 57.5Q479 40 497.5 9.5Q516 -21 518 -58ZM1431 -58Q1429 -89 1418.0 -132.0Q1407 -175 1391.0 -223.5Q1375 -272 1356 -318Q1370 -333 1393.0 -344.5Q1416 -356 1447 -356Q1491 -356 1515.5 -332.0Q1540 -308 1555 -247Q1566 -202 1573.0 -157.5Q1580 -113 1582 -53Q1574 43 1536.5 111.5Q1499 180 1439.5 216.5Q1380 253 1306 253Q1235 253 1192.0 225.5Q1149 198 1149 131Q1149 108 1158.5 86.0Q1168 64 1181 51Q1205 65 1229.0 73.5Q1253 82 1278 82Q1346 82 1384.5 47.0Q1423 12 1431 -58ZM1638 0Q1585 0 1553.0 -37.5Q1521 -75 1488 -161L1557 -233Q1568 -191 1592.0 -181.0Q1616 -171 1648 -171H1654V0ZM1654 0V-171Q1664 -155 1669.0 -134.0Q1674 -113 1674 -86Q1674 -59 1669.0 -37.0Q1664 -15 1654 0ZM1838 -178Q1906 -182 1962.5 -191.5Q2019 -201 2062.0 -213.0Q2105 -225 2132 -235Q2144 -222 2154.0 -198.5Q2164 -175 2164 -149Q2164 -104 2145.5 -83.5Q2127 -63 2083 -47Q2053 -36 2008.0 -27.5Q1963 -19 1911.5 -12.5Q1860 -6 1809.0 -3.0Q1758 0 1715 0H1638V-171H1741ZM1796 -110Q1743 -145 1717.5 -192.0Q1692 -239 1692 -293Q1692 -359 1722.0 -405.5Q1752 -452 1804.5 -477.0Q1857 -502 1924 -502Q2001 -502 2049.5 -472.0Q2098 -442 2098 -391Q2098 -360 2085.0 -337.0Q2072 -314 2058 -301Q2036 -320 2008.5 -329.5Q1981 -339 1946 -339Q1902 -339 1876.0 -318.0Q1850 -297 1851 -260Q1852 -229 1877.5 -206.0Q1903 -183 1948 -181ZM1901 -572Q1864 -572 1842.0 -594.2352941176471Q1820.0 -616.4705882352941 1820 -653Q1820.0 -689.5294117647059 1842.235294117647 -711.7647058823529Q1864.4705882352941 -734.0 1901 -734Q1938 -734 1959.5 -711.7647058823529Q1981.0 -689.5294117647059 1981 -653Q1981.0 -616.4705882352941 1959.5 -594.2352941176471Q1938 -572 1901 -572Z" fill="#fff8ec"/></g><g transform="translate(178 0)"><circle cx="30" cy="26" r="10" fill="#f5b83d"/>
+      <div><a href="#home" aria-label="غرس"><svg role="img" aria-label="غرس" style="height:58px;width:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 128"><g transform="translate(-2.73 86.76) scale(0.078)"><path d="M845 -350Q874 -350 895.5 -340.0Q917 -330 918 -294L920 -239Q922 -196 941.5 -183.0Q961 -170 989 -170Q1012 -170 1028.0 -178.5Q1044 -187 1044 -197Q1044 -216 1040.0 -245.5Q1036 -275 1030.0 -308.5Q1024 -342 1017.0 -372.0Q1010 -402 1005 -423Q1017 -431 1039.0 -440.0Q1061 -449 1085 -449Q1125 -449 1146.5 -430.0Q1168 -411 1183 -357Q1189 -337 1192.5 -314.0Q1196 -291 1198.0 -269.0Q1200 -247 1200 -229Q1200 -120 1153.0 -60.0Q1106 0 1008 0Q957 0 922.5 -17.0Q888 -34 869.5 -62.0Q851 -90 847 -121H860Q860 -61 826.0 -30.5Q792 0 743 0Q710 0 688.5 -11.5Q667 -23 654.5 -39.0Q642 -55 634 -68L645 -220Q659 -192 674.0 -181.5Q689 -171 710 -171Q738 -171 753.5 -186.0Q769 -201 770 -239L774 -342Q789 -345 806.0 -347.5Q823 -350 845 -350ZM518 -58Q516 -89 505.0 -132.0Q494 -175 478.0 -223.5Q462 -272 443 -318Q457 -333 480.0 -344.5Q503 -356 534 -356Q578 -356 603.5 -332.0Q629 -308 644 -247Q655 -202 660.5 -159.5Q666 -117 668 -57Q665 32 628.5 100.0Q592 168 522.5 206.5Q453 245 351 245Q259 245 187.5 211.5Q116 178 75.5 110.5Q35 43 35 -58Q35 -162 65.0 -205.5Q95 -249 144 -249Q167 -249 187.0 -241.5Q207 -234 221 -223Q209 -179 203.0 -149.0Q197 -119 197 -76Q197 -8 239.0 33.5Q281 75 361 75Q411 75 445.0 57.5Q479 40 497.5 9.5Q516 -21 518 -58ZM1431 -58Q1429 -89 1418.0 -132.0Q1407 -175 1391.0 -223.5Q1375 -272 1356 -318Q1370 -333 1393.0 -344.5Q1416 -356 1447 -356Q1491 -356 1515.5 -332.0Q1540 -308 1555 -247Q1566 -202 1573.0 -157.5Q1580 -113 1582 -53Q1574 43 1536.5 111.5Q1499 180 1439.5 216.5Q1380 253 1306 253Q1235 253 1192.0 225.5Q1149 198 1149 131Q1149 108 1158.5 86.0Q1168 64 1181 51Q1205 65 1229.0 73.5Q1253 82 1278 82Q1346 82 1384.5 47.0Q1423 12 1431 -58ZM1638 0Q1585 0 1553.0 -37.5Q1521 -75 1488 -161L1557 -233Q1568 -191 1592.0 -181.0Q1616 -171 1648 -171H1654V0ZM1654 0V-171Q1664 -155 1669.0 -134.0Q1674 -113 1674 -86Q1674 -59 1669.0 -37.0Q1664 -15 1654 0ZM1838 -178Q1906 -182 1962.5 -191.5Q2019 -201 2062.0 -213.0Q2105 -225 2132 -235Q2144 -222 2154.0 -198.5Q2164 -175 2164 -149Q2164 -104 2145.5 -83.5Q2127 -63 2083 -47Q2053 -36 2008.0 -27.5Q1963 -19 1911.5 -12.5Q1860 -6 1809.0 -3.0Q1758 0 1715 0H1638V-171H1741ZM1796 -110Q1743 -145 1717.5 -192.0Q1692 -239 1692 -293Q1692 -359 1722.0 -405.5Q1752 -452 1804.5 -477.0Q1857 -502 1924 -502Q2001 -502 2049.5 -472.0Q2098 -442 2098 -391Q2098 -360 2085.0 -337.0Q2072 -314 2058 -301Q2036 -320 2008.5 -329.5Q1981 -339 1946 -339Q1902 -339 1876.0 -318.0Q1850 -297 1851 -260Q1852 -229 1877.5 -206.0Q1903 -183 1948 -181ZM1901 -572Q1864 -572 1842.0 -594.2352941176471Q1820.0 -616.4705882352941 1820 -653Q1820.0 -689.5294117647059 1842.235294117647 -711.7647058823529Q1864.4705882352941 -734.0 1901 -734Q1938 -734 1959.5 -711.7647058823529Q1981.0 -689.5294117647059 1981 -653Q1981.0 -616.4705882352941 1959.5 -594.2352941176471Q1938 -572 1901 -572Z" fill="#fff8ec"/></g><g transform="translate(178 0)"><circle cx="30" cy="26" r="10" fill="#f5b83d"/>
 <path d="M64 92V62" stroke="#e0f0da" stroke-width="8" stroke-linecap="round" fill="none"/>
 <path d="M62 72C46 74 31 65 28 46c17-2 32 7 34 26z" fill="#6fb35a"/>
 <path d="M65 63c3-22 20-36 44-35 0 23-17 37-44 35z" fill="#e0f0da"/>
-<path d="M20 104c0-12 19.7-20 44-20s44 8 44 20c0 6-8 10-18 10H38c-10 0-18-4-18-10z" fill="#b04824"/></g></svg></a><p style="margin-top:14px;max-width:320px">كل يوم بذرة. أنشطة وألعاب ومهارات وحكايات لأطفال من ٣ لـ٧ سنين، بأدوات من البيت.</p></div>
-      <div><b>استكشفي</b><ul><li><a href="#activities">الأنشطة</a></li><li><a href="#videos">الفيديوهات</a></li><li><a href="#challenge">تحدّي الأسبوع</a></li><li><a href="#printables">للطباعة</a></li></ul></div>
-      <div><b>غرس</b><ul><li><a href="#about">عن غرس</a></li><li><a href="#plans">الخطط والأسعار</a></li><li><a href="#parents">ركن الأهل</a></li><li><a href="#store">المتجر</a></li><li><a href="#about">سياسة الخصوصية</a></li></ul></div>
-      <div><b>تابعونا</b><ul><li><a href="#" data-toast="هنا هيتحط رابط قناة الواتساب">قناة الواتساب</a></li><li><a href="#">فيسبوك</a></li><li><a href="#">إنستجرام</a></li><li><a href="#">يوتيوب</a></li><li><a href="#">تيك توك</a></li></ul><p style="margin-top:10px" dir="ltr">@ghars.kids</p></div>
+<path d="M20 104c0-12 19.7-20 44-20s44 8 44 20c0 6-8 10-18 10H38c-10 0-18-4-18-10z" fill="#b04824"/></g></svg></a><p style="margin-top:14px;max-width:340px">كل يوم بذرة. أنشطة وألعاب ومهارات وحكايات لأطفال من ٣ لـ٧ سنين، بأدوات من البيت.</p>
+        <a class="btn btn-sun btn-sm" style="margin-top:16px" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس">تابعي قناة الواتساب</a></div>
+      <div><b>استكشفي</b><ul><li><a href="#activities">الأنشطة</a></li><li><a href="#videos">الفيديوهات</a></li><li><a href="#challenge">تحدّي الأسبوع</a></li><li><a href="#printables">للطباعة</a></li><li><a href="#mytree">شجرة طفلي</a></li></ul></div>
+      <div><b>غرس</b><ul><li><a href="#about">عن غرس</a></li><li><a href="#plans">الباقات والأسعار</a></li><li><a href="#nurseries">للحضانات</a></li><li><a href="#parents">ركن الأهل</a></li><li><a href="#store">المتجر</a></li></ul></div>
+      <div><b>تابعونا</b><ul><li><a href="https://www.facebook.com/profile.php?id=61596936637088" target="_blank" rel="noopener">فيسبوك</a></li><li><a href="#" data-toast="رابط إنستجرام قريب">إنستجرام</a></li><li><a href="#" data-toast="رابط يوتيوب قريب">يوتيوب</a></li><li><a href="#" data-toast="رابط تيك توك قريب">تيك توك</a></li></ul><p style="margin-top:10px" dir="ltr">@ghars.kids</p></div>
     </div>
-    <p style="border-top:1px solid rgba(224,240,218,.3);margin-top:36px;padding-top:20px;font-size:14px">© غرس ٢٠٢٦، كل الأنشطة تتعمل تحت إشراف شخص كبير.</p>
+    <p style="border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:14px">© غرس ٢٠٢٦ · كل الأنشطة تتعمل تحت إشراف شخص كبير.</p>
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="modal-box"><button class="modal-x" id="mClose" aria-label="اقفل">
-    <svg width="18" height="18" viewBox="0 0 24 24" stroke="#22301f" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mBody"></div></div>
-</div>
+<a class="wa-float no-print" href="#" data-toast="هنا هيتحط رابط واتساب غرس" aria-label="كلّمينا على واتساب"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal-box"><button class="modal-x" id="mClose" aria-label="اقفل"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#22301f" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mBody"></div></div></div>
+<div class="sbox" id="sbox" role="dialog" aria-modal="true" aria-label="بحث"><div class="in"><input id="sq" class="search" type="search" placeholder="دوّري على نشاط، مقال، أو أداة…" aria-label="بحث"><div class="res" id="sres"></div><p class="muted" style="font-size:13px;margin-top:8px">Esc للخروج · ↑↓ للتنقل · Enter للفتح</p></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script>
-(function(){
-const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+<script>/* Ghars illustration kit: flat SVG people + scenes in the brand palette */
+const C={cream:'#fff8ec',ink:'#22301f',green:'#2b7246',leaf:'#6fb35a',gsoft:'#e0f0da',sun:'#f5b83d',ssoft:'#fdedc6',clay:'#b04824',csoft:'#fbe7dd',sky:'#4f9fcf',skysoft:'#dcedf7',line:'#e9dfcb',white:'#fff'};
+const SKIN=['#f3c9a4','#e0a77f','#b97a55'];
+const HAIR=['#3b2a20','#6b4a2e','#1f1a17'];
 
+/* arm: shoulder at (sx,sy), angle deg (0 = right, 90 = down), length, bend */
+function arm(sx,sy,a1,a2,len,col,w){
+  const r=Math.PI/180, ex=sx+Math.cos(a1*r)*len, ey=sy+Math.sin(a1*r)*len,
+        hx=ex+Math.cos(a2*r)*len*.9, hy=ey+Math.sin(a2*r)*len*.9;
+  return `<path d="M${sx} ${sy}L${ex.toFixed(1)} ${ey.toFixed(1)}L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`+
+         `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${w*.62}" fill="${col}"/>`;
+}
+/* hand position helper (same math as arm) */
+function hand(sx,sy,a1,a2,len){const r=Math.PI/180;const ex=sx+Math.cos(a1*r)*len,ey=sy+Math.sin(a1*r)*len;return [ex+Math.cos(a2*r)*len*.9,ey+Math.sin(a2*r)*len*.9];}
+
+/* person in local 0..100 x 0..200 box, feet at y=200. o: {skin,hair,style,shirt,pants,aL:[a1,a2],aR:[a1,a2],legs,kid,face,extra} */
+function person(x,y,s,o){
+  const sk=o.skin||SKIN[0], hr=o.hair||HAIR[0], sh=o.shirt||C.sky, pa=o.pants||C.ink;
+  const kid=o.kid!==false;
+  const headR=kid?24:20, headY=kid?52:40, torsoT=kid?78:64, torsoB=kid?138:132, sw=kid?11:12;
+  let legs='';
+  if(o.legs==='sit'){
+    legs=`<path d="M36 ${torsoB-4}h34a10 10 0 0 1 10 10v0H36z" fill="${pa}"/><path d="M60 ${torsoB+2}L92 ${torsoB+4}L92 ${torsoB+30}" stroke="${pa}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M44 ${torsoB+2}L80 ${torsoB+10}L82 ${torsoB+34}" stroke="${pa}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="96" cy="${torsoB+36}" rx="11" ry="6" fill="${C.ink}"/><ellipse cx="86" cy="${torsoB+40}" rx="11" ry="6" fill="${C.ink}"/>`;
+  } else if(o.legs==='kneel'){
+    legs=`<path d="M40 ${torsoB-6}L36 ${torsoB+26}L70 ${torsoB+28}" stroke="${pa}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M62 ${torsoB-6}L60 ${torsoB+26}L92 ${torsoB+28}" stroke="${pa}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if(o.legs==='jump'){
+    legs=`<path d="M42 ${torsoB-4}L28 ${torsoB+22}L38 ${torsoB+44}" stroke="${pa}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M58 ${torsoB-4}L74 ${torsoB+22}L64 ${torsoB+44}" stroke="${pa}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="40" cy="${torsoB+48}" rx="11" ry="6" fill="${C.ink}"/><ellipse cx="62" cy="${torsoB+48}" rx="11" ry="6" fill="${C.ink}"/>`;
+  } else {
+    const st=o.legs==='walk'?[[42,36],[58,66]]:[[42,42],[58,58]];
+    legs=st.map(([a,b])=>`<path d="M${a} ${torsoB-4}L${b} 192" stroke="${pa}" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="${b+(b>50?4:-4)}" cy="195" rx="11" ry="6" fill="${C.ink}"/>`).join('');
+  }
+  const sL=[34,torsoT+10], sR=[66,torsoT+10];
+  const aL=o.aL||[110,95], aR=o.aR||[70,85];
+  const armLen=kid?24:28;
+  const arms=arm(sL[0],sL[1],aL[0],aL[1],armLen,sk,sw)+arm(sR[0],sR[1],aR[0],aR[1],armLen,sk,sw);
+  const sleeves=`<circle cx="${sL[0]}" cy="${sL[1]}" r="${sw*.8}" fill="${sh}"/><circle cx="${sR[0]}" cy="${sR[1]}" r="${sw*.8}" fill="${sh}"/>`;
+  const torso=o.dress?`<path d="M34 ${torsoT}h32l10 ${torsoB-torsoT+14}H24z" fill="${sh}"/>`:`<rect x="30" y="${torsoT}" width="40" height="${torsoB-torsoT}" rx="16" fill="${sh}"/>`;
+  let hair='';
+  const hx=50, hy=headY;
+  if(o.style==='hijab'){
+    hair=`<path d="M${hx-headR-6} ${hy+6}a${headR+6} ${headR+6} 0 0 1 ${2*(headR+6)} 0v${headR+18}c-8 10-20 14-${headR+6} 14s-${headR-6}-4-${headR+6}-14z" fill="${o.hijab||C.clay}"/>`;
+  } else if(o.style==='bun'){
+    hair=`<circle cx="${hx}" cy="${hy-headR-4}" r="11" fill="${hr}"/><path d="M${hx-headR-1} ${hy+2}a${headR+1} ${headR+1} 0 0 1 ${2*headR+2} 0c-8-10-20-14-${headR} -12c-10 0-${headR-12} 4-${headR+2} 12z" fill="${hr}"/>`;
+  } else if(o.style==='pony'){
+    hair=`<path d="M${hx+headR-4} ${hy-8}c16 4 18 26 8 40c-2-14-8-22-14-26z" fill="${hr}"/><path d="M${hx-headR-1} ${hy+2}a${headR+1} ${headR+1} 0 0 1 ${2*headR+2} 0c-10-12-30-14-${2*headR-2} 0z" fill="${hr}"/>`;
+  } else if(o.style==='curly'){
+    hair=[0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(1+i/6);return `<circle cx="${(hx+Math.cos(a)*headR*.95).toFixed(1)}" cy="${(hy-4+Math.sin(a)*headR*.95).toFixed(1)}" r="10" fill="${hr}"/>`}).join('');
+  } else {
+    hair=`<path d="M${hx-headR-1} ${hy+2}a${headR+1} ${headR+1} 0 0 1 ${2*headR+2} 0c-6-8-14-10-${headR}-8c-12 0-${headR-14} 2-${headR+2} 8z" fill="${hr}"/>`;
+  }
+  const face=o.face===false?'':`<circle cx="${hx-8}" cy="${hy+2}" r="2.6" fill="${C.ink}"/><circle cx="${hx+8}" cy="${hy+2}" r="2.6" fill="${C.ink}"/><path d="M${hx-7} ${hy+11}q7 6 14 0" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="${hx-14}" cy="${hy+9}" r="4" fill="#f08a6b" opacity=".35"/><circle cx="${hx+14}" cy="${hy+9}" r="4" fill="#f08a6b" opacity=".35"/>`;
+  const back=o.style==='hijab'?hair:'', front=o.style==='hijab'?'':hair;
+  const fl=o.flip?`translate(100 0) scale(-1 1)`:'';
+  return `<g transform="translate(${x} ${y}) scale(${s}) translate(-50 -200)"><g transform="${fl}">${o.behind||''}${legs}${torso}${sleeves}${arms}${back}<circle cx="${hx}" cy="${hy}" r="${headR}" fill="${sk}"/>${front}${face}${o.extra||''}</g></g>`;
+}
+
+const leafP=(x,y,s,c,r=0)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0c-2-16 10-30 28-30c2 16-10 30-28 30z" fill="${c}"/>`;
+const sprout=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0c0-9 10-14 22-14s22 5 22 14z" fill="${C.clay}"/><path d="M0 -12V-34" stroke="${C.green}" stroke-width="5" stroke-linecap="round"/><path d="M-1 -24c-11 1-19-5-21-18 11-1 19 5 21 18z" fill="${C.leaf}"/><path d="M1 -30c2-15 13-24 29-23 0 15-11 24-29 23z" fill="${C.green}"/></g>`;
+const cupS=(x,y,s,c=C.sky)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -36h28l-5 36h-18z" fill="${c}"/><rect x="-16" y="-40" width="32" height="7" rx="3.5" fill="${C.green}"/></g>`;
+const ballS=(x,y,r,c=C.clay)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*.85} ${y-r*.25}q${r*.85} ${r*.5} ${r*1.7} 0M${x-r*.85} ${y+r*.3}q${r*.85} -${r*.5} ${r*1.7} 0" stroke="${C.csoft}" stroke-width="${r*.14}" fill="none"/></g>`;
+const svgWrap=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+
+const ILL={
+hero(){
+  const kid=person(330,330,1.05,{skin:SKIN[1],hair:HAIR[0],style:'curly',shirt:C.sun,pants:C.green,aL:[200,250],aR:[-20,-70],legs:'walk',
+    extra:''});
+  const [hx,hy]=[330+(66-50+Math.cos(-20*Math.PI/180)*24+Math.cos(-70*Math.PI/180)*21.6)*1.05, 330-200*1.05+(88+Math.sin(-20*Math.PI/180)*24+Math.sin(-70*Math.PI/180)*21.6)*1.05];
+  const mom=person(150,335,1.05,{kid:false,skin:SKIN[0],style:'hijab',hijab:C.clay,shirt:C.leaf,pants:C.ink,legs:'kneel',aL:[170,200],aR:[10,-50]});
+  return svgWrap(520,420,`
+   <circle cx="420" cy="70" r="52" fill="${C.sun}"/>
+   <path d="M0 420c40-70 140-100 260-100s220 30 260 100z" fill="${C.gsoft}"/>
+   <path d="M120 360h330" stroke="${C.ink}" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
+   ${leafP(40,110,1.6,C.leaf,-20)}${leafP(470,230,1.2,C.green,30)}
+   ${mom}${kid}
+   ${cupS(hx,hy+8,1.1)}${ballS(hx,hy-40,13)}
+   ${sprout(470,380,1.4)}
+   <g transform="translate(40 300)"><rect width="60" height="44" rx="10" fill="${C.white}"/><path d="M12 14h36M12 26h24" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/></g>`,'أم وطفلها بيلعبوا لعبة التوازن بالكوبايات');
+},
+problem(){
+  const k=person(210,330,1.1,{skin:SKIN[0],hair:HAIR[1],style:'short',shirt:C.sky,pants:C.ink,legs:'sit',aL:[60,-30],aR:[110,-60],face:false,
+    extra:`<circle cx="42" cy="54" r="2.6" fill="${C.ink}"/><circle cx="58" cy="54" r="2.6" fill="${C.ink}"/><path d="M43 66h14" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/>`});
+  return svgWrap(420,360,`
+   <rect x="60" y="230" width="300" height="80" rx="30" fill="${C.clay}"/><rect x="40" y="200" width="60" height="110" rx="28" fill="${C.clay}"/><rect x="320" y="200" width="60" height="110" rx="28" fill="${C.clay}"/>
+   ${k}
+   <g transform="translate(222 160) rotate(-8)"><rect x="-26" y="-44" width="52" height="88" rx="10" fill="${C.ink}"/><rect x="-21" y="-38" width="42" height="72" rx="6" fill="${C.sky}"/></g>
+   <path d="M222 120l-60-70h120z" fill="${C.sky}" opacity=".18"/>
+   <g transform="translate(340 70)"><circle r="40" fill="${C.white}" stroke="${C.ink}" stroke-width="6"/><path d="M0 0V-24M0 0h16" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/></g>
+   <text x="110" y="80" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="30" fill="${C.clay}">٣ ساعات؟</text>`,'طفل قاعد على الكنبة قدام الموبايل');
+},
+step1(){return svgWrap(240,200,`<rect x="70" y="10" width="100" height="180" rx="20" fill="${C.ink}"/><rect x="78" y="22" width="84" height="156" rx="12" fill="${C.white}"/>
+   <text x="120" y="54" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="16" fill="${C.ink}">سن طفلك؟</text>
+   ${['٣–٤','٤–٥','٥–٧'].map((t,i)=>`<rect x="88" y="${68+i*32}" width="64" height="24" rx="12" fill="${i==1?C.green:C.cream}" stroke="${C.line}" stroke-width="2"/><text x="120" y="${85+i*32}" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="13" fill="${i==1?'#fff':C.ink}">${t}</text>`).join('')}
+   <circle cx="160" cy="118" r="18" fill="${C.sun}" opacity=".6"/><circle cx="160" cy="118" r="8" fill="${C.sun}"/>`,'اختيار سن الطفل');},
+step2(){return svgWrap(240,200,`<g transform="rotate(-6 120 100)"><rect x="40" y="26" width="160" height="150" rx="18" fill="${C.white}" stroke="${C.line}" stroke-width="3"/><rect x="40" y="26" width="160" height="48" rx="18" fill="${C.sun}"/><rect x="40" y="56" width="160" height="18" fill="${C.sun}"/>
+   <text x="120" y="58" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="16" fill="${C.ink}">نشاط النهارده</text>
+   <path d="M60 100h120M60 122h90M60 144h104" stroke="${C.line}" stroke-width="10" stroke-linecap="round"/></g>${sprout(196,186,1)}`,'كارت نشاط النهارده');},
+step3(){
+  const a=person(80,195,.82,{kid:false,skin:SKIN[2],style:'short',hair:HAIR[2],shirt:C.green,pants:C.ink,aL:[110,95],aR:[-40,-60]});
+  const b=person(160,195,.82,{skin:SKIN[0],style:'pony',hair:HAIR[1],shirt:C.sun,pants:C.sky,dress:true,aL:[220,250],aR:[80,90],legs:'jump'});
+  return svgWrap(240,200,`<circle cx="120" cy="60" r="12" fill="${C.sun}"/><path d="M120 30v-10M150 60h10M90 60h-10M141 39l7-7M99 39l-7-7" stroke="${C.sun}" stroke-width="5" stroke-linecap="round"/>${a}${b}`,'أب وبنته بيحتفلوا');},
+motor(){
+  const k=person(150,210,.95,{skin:SKIN[1],style:'short',hair:HAIR[0],shirt:C.sun,pants:C.ink,legs:'jump',aL:[210,230],aR:[-30,-50]});
+  return svgWrap(300,220,`<ellipse cx="150" cy="210" rx="70" ry="8" fill="#000" opacity=".12"/>${k}<path d="M60 150q-20-40 10-70M240 150q20-40-10-70" stroke="${C.cream}" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="2 12"/>`,'طفل بينط');},
+science(){
+  return svgWrap(300,220,`<g transform="translate(150 200)"><path d="M-55 -150h110l-12 150h-86z" fill="${C.white}" opacity=".95"/><path d="M-50 -70h100l-8 70h-84z" fill="${C.sky}"/><path d="M-53 -110h106l-3 40h-100z" fill="${C.sun}"/>
+   <circle cx="-14" cy="-90" r="9" fill="${C.clay}"/><circle cx="18" cy="-40" r="10" fill="${C.clay}"/><circle cx="-6" cy="-20" r="7" fill="${C.leaf}"/></g>
+   <g transform="translate(220 40) rotate(25)"><rect x="-8" y="0" width="16" height="50" rx="6" fill="${C.ink}"/><circle cx="0" cy="56" r="8" fill="${C.clay}"/></g><circle cx="205" cy="105" r="6" fill="${C.clay}"/>`,'برطمان فيه مية وزيت ونقط ملونة');},
+values(){
+  const a=person(100,210,.9,{skin:SKIN[0],style:'bun',hair:HAIR[0],shirt:C.csoft,pants:C.ink,dress:true,aL:[110,95],aR:[10,0]});
+  const b=person(205,210,.8,{skin:SKIN[1],style:'curly',hair:HAIR[2],shirt:C.sky,pants:C.ink,aL:[170,180],aR:[70,90]});
+  return svgWrap(300,220,`${a}${b}<circle cx="152" cy="142" r="13" fill="#c98a4b"/><circle cx="148" cy="138" r="2.5" fill="#7a4a22"/><circle cx="156" cy="146" r="2.5" fill="#7a4a22"/>
+   <path d="M150 60c-8-12-28-8-24 8 3 12 24 22 24 22s21-10 24-22c4-16-16-20-24-8z" fill="${C.cream}"/>`,'طفلين بيتقاسموا بسكوتة');},
+art(){
+  const cups=[C.clay,C.sun,C.sky].map((c,i)=>`<g transform="translate(${70+i*80} 190)"><path d="M-26 -50h52l-6 50h-40z" fill="${C.white}"/><rect x="-28" y="-54" width="56" height="8" rx="4" fill="${c}"/>${[0,1,2,3].map(j=>`<circle cx="${-12+j*8}" cy="${-14-(j%2)*8}" r="6" fill="${c}"/>`).join('')}</g>`).join('');
+  return svgWrap(300,220,`${cups}<g transform="translate(200 40) rotate(30)"><rect x="-5" y="0" width="10" height="70" rx="5" fill="${C.ink}"/><rect x="5" y="0" width="10" height="70" rx="5" fill="${C.ink}" transform="rotate(-10 5 0)"/></g><circle cx="230" cy="112" r="7" fill="${C.sky}"/>`,'ملقاط وكوبايات فيها حبوب ملونة');},
+letters(){
+  const tiles=['أ','ب','ت','م'].map((t,i)=>`<g transform="translate(${50+i*68} ${170-(i%2)*14})"><rect x="-28" y="-28" width="56" height="56" rx="12" fill="${[C.white,C.ssoft,C.white,C.ssoft][i]}"/><text y="14" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="34" fill="${[C.green,C.clay,C.sky,C.green][i]}">${t}</text></g>`).join('');
+  const k=person(160,130,.62,{skin:SKIN[2],style:'pony',hair:HAIR[2],shirt:C.clay,pants:C.ink,legs:'jump',dress:true,aL:[200,230],aR:[-20,-40]});
+  return svgWrap(300,220,`${tiles}${k}`,'طفلة بتنط على حروف');},
+life(){
+  const k=person(110,215,.9,{skin:SKIN[0],style:'short',hair:HAIR[1],shirt:C.green,pants:C.sky,aL:[120,100],aR:[20,-10]});
+  const socks=[[185,140,C.sun],[225,140,C.sky]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><path d="M0 0h22v44c0 4 2 6 6 6h10a10 10 0 0 1 0 20H12A12 12 0 0 1 0 58z" fill="${c}"/><rect x="0" y="0" width="22" height="9" fill="${C.white}" opacity=".6"/></g>`).join('');
+  return svgWrap(300,220,`<rect x="160" y="200" width="120" height="10" rx="5" fill="${C.ink}" opacity=".15"/>${k}${socks}`,'طفل بيرتب الشرابات');},
+pack(){
+  const cards=[[C.sun,-18,70],[C.sky,6,150],[C.clay,-4,230],[C.leaf,14,300]].map(([c,r,x],i)=>`<g transform="translate(${x} ${70+(i%2)*20}) rotate(${r})"><rect x="-38" y="-48" width="76" height="96" rx="12" fill="${C.white}"/><rect x="-38" y="-48" width="76" height="30" rx="12" fill="${c}"/><rect x="-38" y="-30" width="76" height="12" fill="${c}"/><path d="M-24 0h48M-24 16h32" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/></g>`).join('');
+  return svgWrap(380,300,`${cards}<path d="M60 170h260l-20 120H80z" fill="${C.clay}"/><path d="M40 150h300v34H40z" fill="#c45a32"/><rect x="172" y="150" width="36" height="140" fill="${C.sun}"/><text x="190" y="252" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="40" fill="${C.cream}">٣٠</text>${sprout(320,300,1.3)}`,'باقة الشهر فيها ٣٠ نشاط');},
+nursery(){
+  const t=person(70,280,1.1,{kid:false,skin:SKIN[1],style:'hijab',hijab:C.green,shirt:C.sun,pants:C.ink,aL:[120,100],aR:[-30,-80]});
+  const kids=[[170,C.sky,'curly',SKIN[2]],[245,C.clay,'pony',SKIN[0]],[320,C.leaf,'short',SKIN[1]]].map(([x,c,st,sk],i)=>person(x,280,.78,{skin:sk,style:st,hair:HAIR[i%3],shirt:c,pants:C.ink,legs:'sit',aL:[-40,-70],aR:[220,250],dress:st==='pony'}));
+  return svgWrap(400,300,`<rect x="20" y="20" width="200" height="110" rx="14" fill="${C.green}"/><text x="120" y="88" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="40" fill="${C.cream}">أ ب ت</text>${t}${kids}`,'معلمة وأطفال في الحضانة');},
+about(){
+  const m=person(140,300,1.1,{kid:false,skin:SKIN[0],style:'hijab',hijab:C.sky,shirt:C.clay,pants:C.ink,aL:[110,95],aR:[40,-40]});
+  const k=person(230,300,.85,{skin:SKIN[0],style:'bun',hair:HAIR[1],shirt:C.sun,pants:C.green,dress:true,aL:[140,200],aR:[70,90]});
+  return svgWrap(360,320,`<circle cx="190" cy="150" r="140" fill="${C.gsoft}"/>${m}${k}${sprout(190,190,1.6)}`,'أم وبنتها بيزرعوا نبتة');},
+tree(n){ /* growing tree: n leaves (0..30) */
+  const spots=[];for(let i=0;i<30;i++){const a=(i*137.5)*Math.PI/180, r=18+Math.sqrt(i)*16;spots.push([160+Math.cos(a)*r*1.25,120+Math.sin(a)*r*.85, (i*47)%360]);}
+  const leaves=spots.slice(0,n).map(([x,y,r],i)=>leafP(x,y,.9,[C.leaf,C.green,'#8cc47a'][i%3],r)).join('');
+  const crown=n>0?`<ellipse cx="160" cy="120" rx="${60+n*3}" ry="${40+n*2.2}" fill="${C.gsoft}"/>`:'';
+  return svgWrap(320,300,`${crown}<path d="M150 300V170c0-10-18-24-30-40l8-6c10 12 22 22 22 26V110h20v50c4-6 16-16 24-28l8 6c-10 18-32 32-32 40v122z" fill="${C.clay}"/><path d="M40 300c0-14 54-22 120-22s120 8 120 22z" fill="#c45a32"/>${leaves}`,'شجرة طفلك');}
+};
+</script>
+<script>
+{
 const SERIES = {
   motor:{label:'مهارات حركية',desc:'جري ونط وتوازن',cls:'s-motor',color:'#6fb35a'},
   values:{label:'قيم وحكايات',desc:'حكاية وسؤال كل أسبوع',cls:'s-values',color:'#fbe7dd'},
@@ -716,179 +976,344 @@ const PRODUCTS = [
 
 const WEEK = [['السبت','رتّب لعبك بنفسك'],['الأحد','ساعد في تحضير الأكل'],['الاتنين','قول شكرًا ٣ مرات'],['التلات','ازرع بذرة في كوباية'],['الأربع','ارسم حد بتحبه وادّيهوله'],['الخميس','العب لعبة من غير شاشة'],['الجمعة','احكي لأهلك أحلى يوم']];
 
-const leaf = (c,s=60) => `<svg width="${s}" height="${s}" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56a52 52 0 0 1 52-52a52 52 0 0 1-52 52z" fill="${c}"/></svg>`;
-const playIco = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#22301f"/></svg>`;
 
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mins = m => toAr(m) + (m <= 10 ? ' دقايق' : ' دقيقة');
+const ageText = a => a.ages.length === 3 ? '٣–٧ سنين' : a.ages.length === 1 ? AGES[a.ages[0]] : AGES[a.ages[0]].replace(' سنين','') + '، ' + AGES[a.ages[a.ages.length-1]];
+const SKEY = 'ghars-v2';
+let S = {child:{name:'', age:'45'}, done:{}, fav:[], week:[]};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch(e) {}
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e) {} };
+let tt; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2800); }
+const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+const play = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#22301f"/></svg>`;
+const MOODS = {energy:'مليان طاقة', calm:'محتاج يهدى', curious:'بيسأل كتير'};
+const SER_ILL = {motor:'motor', values:'values', science:'science', art:'art', letters:'letters', life:'life'};
+
+/* ---------- nav ---------- */
+const NAV = [['activities','الأنشطة'],['videos','الفيديوهات'],['challenge','تحدّي الأسبوع'],['plans','الباقات'],['parents','ركن الأهل'],['nurseries','للحضانات']];
+$('#nav').innerHTML = NAV.map(([k,l]) => `<a href="#${k}" data-r="${k}">${l}</a>`).join('');
+$('#drawerPanel').innerHTML = `<div style="margin-bottom:12px">${document.querySelector('.logo').innerHTML}</div>` +
+  [['home','الرئيسية'],...NAV,['mytree','شجرة طفلي'],['printables','للطباعة'],['store','المتجر'],['about','عن غرس']].map(([k,l]) => `<a href="#${k}">${l}</a>`).join('') +
+  `<a class="btn btn-green" style="margin-top:14px;color:#fff" href="#today">نشاط النهارده</a>`;
+const drawer = $('#drawer');
+const openDrawer = o => { drawer.classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); };
+$('#menuBtn').addEventListener('click', () => openDrawer(true));
+drawer.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a')) openDrawer(false); });
+
+/* ---------- cards ---------- */
 function actCard(a){
-  const S = SERIES[a.s];
-  return `<a class="card act" href="#activity-${a.id}">
-    <div class="act-band ${S.cls}">${leaf(S.color,110)}<span class="tag">${S.label}</span><span class="ttl">${esc(a.t)}</span></div>
-    <div class="act-body"><p class="muted">${esc(a.d)}</p>
-      <div class="chips"><span class="chip">${a.ages.length===3?'٣–٧ سنين':a.ages.map(x=>AGES[x]).join('، ')}</span><span class="chip">${toAr(a.min)} دقايق</span><span class="chip">${toAr(a.tools.length)} أدوات</span></div></div></a>`;
+  const S2 = SERIES[a.s], isFav = S.fav.includes(a.id), isDone = !!S.done[a.id];
+  return `<article class="card act">
+    <button class="fav" data-fav="${a.id}" aria-pressed="${isFav}" aria-label="${isFav?'شيلي من':'ضيفي لـ'}المفضّلة: ${esc(a.t)}">${heart}</button>
+    ${isDone?'<span class="done-badge">✓ خلّصتوه</span>':''}
+    <a href="#activity-${a.id}" style="color:inherit;display:flex;flex-direction:column;flex:1">
+      <div class="band ${S2.cls}"><span class="tag">${S2.label}</span>${ILL[SER_ILL[a.s]]()}</div>
+      <div class="body"><h3>${esc(a.t)}</h3><p class="muted" style="font-size:16px">${esc(a.d)}</p>
+        <div class="chips"><span class="chip">${ageText(a)}</span><span class="chip">${mins(a.min)}</span><span class="chip">${toAr(a.tools.length)} أدوات</span></div></div></a></article>`;
 }
-function vidCard(v){
-  return `<a class="vid" href="#activity-${v.a}"><div class="th ${v.cls}"><span class="pl">${playIco}</span><span class="ttl">${esc(v.t)}</span><span class="dur">${v.dur}</span></div><b style="font-size:18px">${esc(v.t)}: ${esc(v.sub)}</b></a>`;
-}
-function artCard(a,i){
-  return `<button class="card article" data-art="${i}"><span class="k">${a.k}</span><h3>${esc(a.t)}</h3><p class="muted">${esc(a.x)}</p><span style="font-weight:700;color:var(--green);margin-top:auto">اقري المقال ←</span></button>`;
-}
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]'); if (!f) return;
+  e.preventDefault(); const id = f.dataset.fav;
+  S.fav = S.fav.includes(id) ? S.fav.filter(x => x !== id) : S.fav.concat(id); save();
+  const on = S.fav.includes(id);
+  $$(`[data-fav="${id}"]`).forEach(b => b.setAttribute('aria-pressed', on));
+  toast(on ? 'اتضاف للمفضّلة' : 'اتشال من المفضّلة');
+  if (curPage === 'mytree') renderTree();
+});
+const vidCard = (v, dark) => { const a = ACTS.find(x => x.id === v.a); return `<a class="vid" href="#activity-${v.a}" style="${dark?'color:var(--cream)':''}">
+  <div class="th ${v.cls}"><span class="pl">${play}</span>${ILL[SER_ILL[a.s]]()}<span class="dur">${v.dur}</span></div><b style="font-size:18px">${esc(v.t)}: ${esc(v.sub)}</b></a>`; };
+const ART_COL = {'تربية':'var(--sun-soft)','الشاشات':'var(--sky-soft)','روتين':'var(--green-soft)','لعب':'var(--sun-soft)','مشاعر':'var(--clay-soft)','استقلالية':'var(--green-soft)'};
+const artCat = a => a.k.split('،')[0].trim();
+const artCard = (a, i) => `<button class="card article" data-art="${i}"><div class="top" style="background:${ART_COL[artCat(a)]||'var(--cream)'}">${esc(artCat(a))}</div>
+  <div class="in"><span class="k">${a.k}</span><h3>${esc(a.t)}</h3><p class="muted">${esc(a.x)}</p><span style="font-weight:800;color:var(--green);margin-top:auto">اقري المقال ←</span></div></button>`;
+const faqHtml = list => list.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-/* home */
-$('#countActs').textContent = toAr(ACTS.length);
-const today = ACTS[new Date().getDate() % ACTS.length];
+/* ---------- home ---------- */
+$('#heroIll').innerHTML = ILL.hero();
+$('#probIll').innerHTML = ILL.problem();
+$('#packIll').innerHTML = ILL.pack();
+$('#plansIll').innerHTML = ILL.pack();
+$('#nurseryIll').innerHTML = ILL.nursery();
+$('#nurseryIll2').innerHTML = ILL.nursery();
+$('#aboutIll').innerHTML = ILL.about();
+$('#heroStats').innerHTML = [[toAr(ACTS.length),'نشاط جاهز'],['٦','مهارات'],['١٠','دقايق في اليوم'],['٣','مراحل عمرية']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('#stepsGrid').innerHTML = [['step1','اختاري سن طفلك','٣–٤ أو ٤–٥ أو ٥–٧ سنين. الأنشطة بتتظبط على سنّه.'],['step2','افتحي نشاط النهارده','الأدوات والخطوات ونصيحة صغيرة، كله في صفحة واحدة تتقري في دقيقة.'],['step3','العبوا سوا… وازرعوا بذرة','بعد كل نشاط، شجرة طفلك بتكبر ورقة جديدة.']]
+  .map(([k,t,d],i) => `<div class="card step"><span class="num">${toAr(i+1)}</span><div class="art">${ILL[k]()}</div><h3 class="ttl" style="font-size:24px">${t}</h3><p class="muted">${d}</p></div>`).join('');
+const dayIdx = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000) / 86400000);
+const today = ACTS[dayIdx % ACTS.length];
 $('#todayBtn').href = '#activity-' + today.id;
-$('#todayCard').innerHTML = `<div style="display:flex;flex-direction:column;gap:12px"><span class="tag" style="background:var(--ink);color:var(--cream);align-self:flex-start">نشاط النهارده</span>
-  <h2 class="ttl" style="font-size:clamp(30px,4vw,46px)">${esc(today.t)}</h2><p style="font-size:19px;max-width:640px">${esc(today.d)}</p>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip" style="background:var(--cream)">${SERIES[today.s].label}</span><span class="chip" style="background:var(--cream)">${toAr(today.min)} دقايق</span><span class="chip" style="background:var(--cream)">${today.tools.map(esc).join('، ')}</span></div></div>
-  <a class="btn btn-ink" href="#activity-${today.id}">يلا نبدأ</a>`;
-$('#seriesGrid').innerHTML = Object.entries(SERIES).map(([k,S]) => {
-  const n = ACTS.filter(a=>a.s===k).length;
-  return `<a class="card ${S.cls}" href="#activities-skill-${k}" style="padding:26px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
-    <span style="position:absolute;left:-10px;bottom:-14px;opacity:.4">${leaf(S.color,100)}</span>
-    <b class="ttl" style="font-size:27px;position:relative">${S.label}</b><span style="position:relative">${S.desc}، ${toAr(n)} أنشطة</span></a>`;}).join('');
-$('#homeVideos').innerHTML = VIDEOS.slice(0,3).map(v => vidCard(v).replace('class="vid"','class="vid" style="color:var(--cream)"')).join('');
+$('#todayCard').innerHTML = `<div style="display:flex;flex-direction:column;gap:14px;position:relative">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="eyebrow" style="background:var(--ink);color:var(--cream)">نشاط النهارده</span><span class="countdown" id="cd"></span></div>
+  <h2 class="ttl" style="font-size:clamp(30px,4vw,48px)">${esc(today.t)}</h2><p style="font-size:19px;max-width:620px">${esc(today.d)}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">${SERIES[today.s].label}</span><span class="chip">${ageText(today)}</span><span class="chip">${mins(today.min)}</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><a class="btn btn-ink" href="#activity-${today.id}">يلا نبدأ</a><a class="btn btn-ghost" href="#finder">عايزة نشاط تاني</a></div></div>
+  <div class="ill">${ILL[SER_ILL[today.s]]()}</div>`;
+function tick(){ const n=new Date(), m=new Date(n); m.setHours(24,0,0,0); let s=Math.floor((m-n)/1000);
+  const h=Math.floor(s/3600), mm=Math.floor(s%3600/60), ss=s%60, p=x=>toAr(String(x).padStart(2,'0'));
+  const el=$('#cd'); if(el) el.innerHTML = `النشاط الجاي بعد <b>${p(h)}</b>:<b>${p(mm)}</b>:<b>${p(ss)}</b>`; }
+tick(); setInterval(tick, 1000);
+$('#seriesGrid').innerHTML = Object.entries(SERIES).map(([k,S2]) => { const n = ACTS.filter(a => a.s===k).length;
+  return `<a class="series ${S2.cls}" href="#activities-skill-${k}"><div class="art">${ILL[SER_ILL[k]]()}</div><div class="txt"><div><b>${S2.label}</b><span>${S2.desc}</span></div><span class="chip" style="color:var(--ink)">${toAr(n)} أنشطة</span></div></a>`; }).join('');
+$('#homeVideos').innerHTML = VIDEOS.slice(0,3).map(v => vidCard(v,true)).join('');
+$('#allVideos').innerHTML = VIDEOS.map(v => vidCard(v)).join('');
 $('#homeArticles').innerHTML = ARTICLES.slice(0,3).map(artCard).join('');
-$('#allVideos').innerHTML = VIDEOS.map(vidCard).join('');
-$('#allArticles').innerHTML = ARTICLES.map(artCard).join('');
-$('#faq').innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-$('#printGrid').innerHTML = PRINTS.map(p => `<div class="card prod"><div class="pic ${p.cls==='s-sky'?'s-science':p.cls}" style="aspect-ratio:3/4;max-height:230px">
-  <svg width="110" height="140" viewBox="0 0 110 140" aria-hidden="true"><rect x="8" y="8" width="94" height="124" rx="10" fill="#fff8ec"/><rect x="22" y="26" width="66" height="10" rx="5" fill="#e9dfcb"/><rect x="22" y="46" width="48" height="10" rx="5" fill="#e9dfcb"/><circle cx="34" cy="92" r="14" fill="#f5b83d"/><path d="M60 110a28 28 0 0 1 28-28a28 28 0 0 1-28 28z" fill="#6fb35a"/></svg></div>
-  <div class="body"><b class="ttl" style="font-size:21px">${p.t}</b><p class="muted" style="font-size:15px">${p.d}</p>
-  <button class="btn ${p.free?'btn-green':'btn-ghost'}" data-print="${p.free?1:0}" style="margin-top:auto">${p.free?'حمّلي مجانًا':p.price+'، اطلبيها'}</button></div></div>`).join('');
-$('#prodGrid').innerHTML = PRODUCTS.map(p => `<div class="card prod"><div class="pic ${p.cls}">
-  <svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><rect x="15" y="40" width="120" height="74" rx="12" fill="#fff8ec"/><rect x="8" y="26" width="134" height="22" rx="8" fill="#fff8ec" opacity=".85"/><rect x="66" y="26" width="18" height="88" fill="#f5b83d"/><path d="M75 26c-14-18-34-16-30-4 3 8 18 6 30 4zm0 0c14-18 34-16 30-4-3 8-18 6-30 4z" fill="#b04824"/></svg></div>
-  <div class="body"><b class="ttl" style="font-size:22px">${p.t}</b><p class="muted">${p.d}</p><span style="font-weight:700;margin-top:auto">${p.p}</span></div></div>`).join('');
+$('#homeFaq').innerHTML = faqHtml(FAQ.slice(0,4));
+$('#faq').innerHTML = faqHtml(FAQ);
 
-/* activities page */
-const st = {age:'all', skill:'all', q:''};
-function pills(){
-  $('#fAges').innerHTML = [['all','الكل']].concat(Object.entries(AGES)).map(([k,l]) => `<button class="pill" data-age="${k}" aria-pressed="${st.age===k}">${l}</button>`).join('');
-  $('#fSkills').innerHTML = [['all','الكل']].concat(Object.entries(SERIES).map(([k,S])=>[k,S.label])).map(([k,l]) => `<button class="pill" data-skill="${k}" aria-pressed="${st.skill===k}">${l}</button>`).join('');
-}
-function renderActs(){
-  pills();
-  const q = st.q.trim();
-  const list = ACTS.filter(a => (st.age==='all'||a.ages.includes(st.age)) && (st.skill==='all'||a.s===st.skill) && (!q || (a.t+a.d+a.tools.join(' ')).includes(q)));
-  $('#resCount').textContent = toAr(list.length) + ' نشاط';
-  $('#actGrid').innerHTML = list.length ? list.map(actCard).join('') : `<div class="card empty" style="grid-column:1/-1">لسه مفيش أنشطة بالاختيار ده. جرّبي سن أو مهارة تانية.</div>`;
-}
-$('#fAges').addEventListener('click', e => { const b=e.target.closest('[data-age]'); if(b){st.age=b.dataset.age;renderActs();} });
-$('#fSkills').addEventListener('click', e => { const b=e.target.closest('[data-skill]'); if(b){st.skill=b.dataset.skill;renderActs();} });
-$('#q').addEventListener('input', e => { st.q=e.target.value; renderActs(); });
-
-/* detail */
-function renderDetail(id){
-  const a = ACTS.find(x=>x.id===id) || ACTS[0]; const S = SERIES[a.s];
-  const related = ACTS.filter(x=>x.s===a.s && x.id!==a.id).concat(ACTS.filter(x=>x.s!==a.s)).slice(0,3);
-  const vid = VIDEOS.find(v=>v.a===a.id);
-  $('#detail').innerHTML = `<div class="crumb"><a href="#home">الرئيسية</a> ‹ <a href="#activities">الأنشطة</a> ‹ <a href="#activities-skill-${a.s}">${S.label}</a></div>
-  <div class="detail-hero ${S.cls}" style="margin-top:20px">
-    <div style="display:flex;flex-direction:column;gap:14px"><span class="tag" style="background:var(--cream);color:var(--ink);align-self:flex-start">${S.label}</span>
-      <h1 class="ttl">${esc(a.t)}</h1><p style="font-size:19px">${esc(a.d)}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip" style="background:var(--cream);color:var(--ink)">${a.ages.length===3?'٣–٧ سنين':a.ages.map(x=>AGES[x]).join('، ')}</span><span class="chip" style="background:var(--cream);color:var(--ink)">${toAr(a.min)} دقايق</span></div></div>
-    <div class="video-ph"><button class="play" aria-label="شغّل الفيديو" data-toast="الفيديو هيتربط بقناة يوتيوب أول ما ينزل">${playIco.replace('18','28').replace('18','28')}</button><b>${vid?'فيديو النشاط، '+vid.dur:'فيديو النشاط، قريبًا على يوتيوب'}</b></div>
-  </div>
-  <div class="detail-grid">
-    <aside style="display:flex;flex-direction:column;gap:20px">
-      <div class="card tools" style="padding:26px"><h2 class="ttl" style="font-size:24px;margin-bottom:6px">هتحتاجي إيه؟</h2>
-        ${a.tools.map((t,i)=>`<label><input type="checkbox" data-tool="${i}"><span>${esc(t)}</span></label>`).join('')}
-        <p class="muted" style="font-size:15px;margin-top:6px" id="toolMsg">علّمي على اللي جهّزتيه</p></div>
-      <div class="card" style="padding:26px;background:var(--green-soft)"><h2 class="ttl" style="font-size:22px">النشاط ده بينمّي</h2><p>${esc(a.skills)}</p></div>
-      ${a.safe!=='—'?`<div class="card" style="padding:22px 26px;background:var(--clay-soft);font-size:16px"><b>للأمان:</b> ${esc(a.safe)}</div>`:''}
-    </aside>
-    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
-      <div class="card" style="padding:32px;display:flex;flex-direction:column;gap:18px"><h2 class="ttl" style="font-size:30px">الخطوات</h2>
-        ${a.steps.map((s,i)=>`<div class="step"><span class="n">${toAr(i+1)}</span><p>${esc(s)}</p></div>`).join('')}</div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-        <div class="card" style="padding:24px 26px"><b class="ttl" style="font-size:21px">نسخة أسهل</b><p class="muted">${esc(a.easy)}</p></div>
-        <div class="card" style="padding:24px 26px"><b class="ttl" style="font-size:21px">نسخة أصعب</b><p class="muted">${esc(a.hard)}</p></div></div>
-      <div class="card" style="background:var(--green);color:#fff;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-        <div><b class="ttl" style="font-size:26px" id="doneT">عملتوها؟</b><p style="color:var(--green-soft)">صوّروا طفلكم وشاركونا بهاشتاج #يلا_نغرس</p></div>
-        <button class="btn btn-sun" id="doneB" type="button">خلّصنا النشاط</button></div>
-    </div>
-  </div>
-  <h2 class="ttl" style="font-size:32px;margin:48px 0 18px">أنشطة شبهها</h2>
-  <div class="grid g3">${related.map(actCard).join('')}</div>`;
-  const boxes = document.querySelectorAll('[data-tool]');
-  boxes.forEach(b => b.addEventListener('change', () => {
-    const n = [...boxes].filter(x=>x.checked).length;
-    $('#toolMsg').textContent = n===boxes.length ? 'كله جاهز. يلا نبدأ!' : `جهّزتي ${toAr(n)} من ${toAr(boxes.length)}`;
-  }));
-  $('#doneB').addEventListener('click', () => { $('#doneT').textContent='برافو عليكم! بذرة جديدة اتزرعت'; $('#doneB').textContent='اتسجّل'; toast('برافو! كمّلوا بكرة بنشاط جديد'); });
-}
-
-/* challenge */
-let week = [];
-try { week = JSON.parse(localStorage.getItem('ghars-week')||'[]'); } catch(e) { week = []; }
-function seedSvg(stage){
-  const lv = stage ? `<path d="M30 40V26" stroke="#2b7246" stroke-width="4" stroke-linecap="round"/><path d="M29 31c-8 1-14-4-15-13 8-1 14 4 15 13z" fill="#6fb35a"/><path d="M31 27c1-10 9-16 19-15 0 10-8 16-19 15z" fill="#2b7246"/>` : `<ellipse cx="30" cy="40" rx="6" ry="4" fill="#b04824"/>`;
-  return `<svg class="seed" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 52c0-8 10-12 22-12s22 4 22 12z" fill="#b04824" opacity=".85"/>${lv}</svg>`;
-}
-function renderWeek(){
-  $('#days').innerHTML = WEEK.map(([d,t],i)=>`<button class="day" data-day="${i}" aria-pressed="${!!week[i]}">${seedSvg(week[i])}<b>${d}</b><span>${t}</span></button>`).join('');
-  const n = week.filter(Boolean).length;
-  $('#chLabel').textContent = `${toAr(n)} من ٧` + (n===7?'، برافو! خلّصتوا التحدي':'');
-  $('#chBar').style.width = (n/7*100)+'%';
-}
-$('#days').addEventListener('click', e => { const b=e.target.closest('[data-day]'); if(!b) return; const i=+b.dataset.day; week[i]=!week[i];
-  try{localStorage.setItem('ghars-week',JSON.stringify(week));}catch(err){} renderWeek(); if(week[i]) toast('ورقة جديدة في الشجرة!'); });
-$('#chReset').addEventListener('click', () => { week=[]; try{localStorage.removeItem('ghars-week');}catch(err){} renderWeek(); });
-
-/* finder */
-$('#finderForm').addEventListener('submit', e => {
-  e.preventDefault();
+/* ---------- finder ---------- */
+$('#finderForm').addEventListener('submit', e => { e.preventDefault();
   const age=$('#fAge').value, time=+$('#fTime').value, mood=$('#fMood').value;
   let list = ACTS.filter(a => (age==='all'||a.ages.includes(age)) && a.min<=time && (mood==='all'||a.mood===mood));
   if(!list.length) list = ACTS.filter(a => (age==='all'||a.ages.includes(age)) && a.min<=time);
   if(!list.length) list = ACTS;
   const a = list[Math.floor(Math.random()*list.length)];
-  $('#finderResult').innerHTML = `<div style="background:var(--cream);color:var(--ink);border-radius:22px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:6px">
-    <div><span class="muted" style="font-size:14px;font-weight:700">${SERIES[a.s].label}، ${toAr(a.min)} دقايق</span><b class="ttl" style="display:block;font-size:24px">${esc(a.t)}</b><span class="muted">${esc(a.d)}</span></div>
-    <div style="display:flex;gap:8px"><button class="btn btn-ghost" type="submit">غيره</button><a class="btn btn-green" href="#activity-${a.id}">يلا بينا</a></div></div>`;
+  $('#finderResult').innerHTML = `<div style="background:var(--cream);color:var(--ink);border-radius:22px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:6px">
+    <div><span class="muted" style="font-size:14px;font-weight:800">${SERIES[a.s].label}، ${mins(a.min)}</span><b class="ttl" style="display:block;font-size:24px">${esc(a.t)}</b><span class="muted">${esc(a.d)}</span></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" type="submit">غيره</button><a class="btn btn-green btn-sm" href="#activity-${a.id}">يلا بينا</a></div></div>`;
 });
 
-/* modal, toast, forms */
+/* ---------- library ---------- */
+const st = {age:'all', skill:'all', time:'all', mood:'all', q:'', fav:false, sort:'def'};
+const pillSet = (el, key, items) => { $(el).innerHTML = items.map(([k,l]) => `<button type="button" class="pill" data-k="${key}" data-v="${k}" aria-pressed="${st[key]===k}">${l}</button>`).join(''); };
+function renderFilters(){
+  pillSet('#fAges','age',[['all','الكل'],...Object.entries(AGES)]);
+  pillSet('#fSkills','skill',[['all','الكل'],...Object.entries(SERIES).map(([k,s])=>[k,s.label])]);
+  pillSet('#fTimes','time',[['all','أي وقت'],['5','٥ دقايق'],['10','لحد ١٠'],['20','لحد ٢٠']]);
+  pillSet('#fMoods','mood',[['all','أي حالة'],...Object.entries(MOODS)]);
+  $('#fFav').checked = st.fav; $('#sort').value = st.sort;
+}
+function renderActs(){
+  renderFilters();
+  const q = st.q.trim();
+  let list = ACTS.filter(a => (st.age==='all'||a.ages.includes(st.age)) && (st.skill==='all'||a.s===st.skill) && (st.time==='all'||a.min<=+st.time) && (st.mood==='all'||a.mood===st.mood) && (!st.fav||S.fav.includes(a.id)) && (!q||(a.t+a.d+a.tools.join(' ')+SERIES[a.s].label).includes(q)));
+  if (st.sort==='short') list = list.slice().sort((x,y)=>x.min-y.min);
+  if (st.sort==='az') list = list.slice().sort((x,y)=>x.t.localeCompare(y.t,'ar'));
+  $('#resCount').textContent = toAr(list.length) + ' نشاط';
+  $('#actGrid').innerHTML = list.length ? list.map(actCard).join('') : `<div class="card empty" style="grid-column:1/-1">${ILL.tree(0).replace('<svg ','<svg style="max-width:160px;margin:auto" ')}<p style="margin-top:10px">مفيش أنشطة بالاختيار ده. جرّبي تغيّري الفلاتر.</p></div>`;
+}
+$('#filters').addEventListener('click', e => { const b=e.target.closest('[data-k]'); if(!b) return; st[b.dataset.k]=b.dataset.v; renderActs(); });
+$('#q').addEventListener('input', e => { st.q=e.target.value; renderActs(); });
+$('#fFav').addEventListener('change', e => { st.fav=e.target.checked; renderActs(); });
+$('#sort').addEventListener('change', e => { st.sort=e.target.value; renderActs(); });
+$('#clearF').addEventListener('click', () => { Object.assign(st,{age:'all',skill:'all',time:'all',mood:'all',q:'',fav:false,sort:'def'}); $('#q').value=''; renderActs(); });
+$('#fToggle').addEventListener('click', () => { const o=$('#filters').classList.toggle('open'); $('#fToggle').setAttribute('aria-expanded',o); });
+
+/* ---------- detail ---------- */
+let timerInt=null;
+function renderDetail(id){
+  const a = ACTS.find(x=>x.id===id) || ACTS[0], S2 = SERIES[a.s];
+  const related = ACTS.filter(x=>x.s===a.s&&x.id!==a.id).concat(ACTS.filter(x=>x.s!==a.s&&x.ages.some(g=>a.ages.includes(g)))).slice(0,3);
+  const vid = VIDEOS.find(v=>v.a===a.id), isFav = S.fav.includes(a.id), isDone = !!S.done[a.id];
+  $('#detail').innerHTML = `<div class="crumb"><a href="#home">الرئيسية</a> ‹ <a href="#activities">الأنشطة</a> ‹ <a href="#activities-skill-${a.s}">${S2.label}</a></div>
+  <div class="detail-hero ${S2.cls}">
+    <div style="display:flex;flex-direction:column;gap:14px"><span class="chip" style="align-self:flex-start;color:var(--ink)">${S2.label}</span>
+      <h1 class="ttl">${esc(a.t)}</h1><p style="font-size:19px">${esc(a.d)}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;color:var(--ink)"><span class="chip">${ageText(a)}</span><span class="chip">${mins(a.min)}</span><span class="chip">${MOODS[a.mood]||''}</span></div>
+      <div class="dactions" style="margin-top:4px">
+        <button class="btn btn-sm btn-ghost" data-fav="${a.id}" aria-pressed="${isFav}" type="button">♥ المفضّلة</button>
+        <button class="btn btn-sm btn-ghost" id="printB" type="button">اطبعي النشاط</button>
+        <button class="btn btn-sm btn-ghost" id="shareB" type="button">انسخي اللينك</button></div></div>
+    <div class="ill">${ILL[SER_ILL[a.s]]()}</div></div>
+  <div class="dgrid">
+    <aside style="display:flex;flex-direction:column;gap:20px">
+      <div class="card tools" style="padding:26px"><h2 class="ttl" style="font-size:24px;margin-bottom:6px">هتحتاجي إيه؟</h2>
+        ${a.tools.map((t,i)=>`<label><input type="checkbox" data-tool="${i}"><span>${esc(t)}</span></label>`).join('')}
+        <p class="muted" style="font-size:15px;margin-top:6px" id="toolMsg">علّمي على اللي جهّزتيه</p></div>
+      <div class="card timer" style="padding:22px 26px">
+        <div class="ring"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#e9dfcb" stroke-width="10"/><circle id="tRing" cx="55" cy="55" r="46" fill="none" stroke="#f5b83d" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg><b id="tTxt"></b></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><b class="ttl" style="font-size:20px">مؤقّت النشاط</b><div style="display:flex;gap:8px"><button class="btn btn-green btn-sm" id="tGo" type="button">ابدئي</button><button class="btn btn-ghost btn-sm" id="tReset" type="button">من الأول</button></div></div></div>
+      <div class="card" style="padding:26px;background:var(--green-soft)"><h2 class="ttl" style="font-size:22px">النشاط ده بينمّي</h2><p>${esc(a.skills)}</p></div>
+      ${a.safe!=='—'?`<div class="card" style="padding:22px 26px;background:var(--clay-soft);font-size:16px"><b>للأمان:</b> ${esc(a.safe)}</div>`:''}
+    </aside>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card" style="padding:30px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 class="ttl" style="font-size:30px">الخطوات</h2><span class="muted" style="font-weight:800" id="stMsg"></span></div>
+        <div class="progress"><i id="stBar" style="width:0%"></i></div>
+        <div class="steps-list">${a.steps.map((s,i)=>`<label><input type="checkbox" data-step="${i}" class="sr"><span class="n">${toAr(i+1)}</span><p>${esc(s)}</p></label>`).join('')}</div>
+      </div>
+      <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <div class="card" style="padding:24px 26px"><b class="ttl" style="font-size:21px">نسخة أسهل</b><p class="muted">${esc(a.easy)}</p></div>
+        <div class="card" style="padding:24px 26px"><b class="ttl" style="font-size:21px">نسخة أصعب</b><p class="muted">${esc(a.hard)}</p></div></div>
+      ${vid?`<div class="card" style="padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="vid" style="width:220px">${vidCard(vid).replace(/<b[\s\S]*<\/b>/,'')}</div><div><b class="ttl" style="font-size:21px">فيديو النشاط</b><p class="muted">اتفرّجوا عليه سوا قبل ما تبدأوا (${vid.dur}).</p></div></div>`:''}
+      <div class="card" style="background:var(--green);color:#fff;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+        <div><b class="ttl" style="font-size:26px" id="doneT">${isDone?'برافو! البذرة دي اتزرعت ✓':'عملتوها؟'}</b><p style="color:var(--green-soft)">علّمي إنكم خلّصتوه، وشجرة ${esc(S.child.name||'طفلك')} هتكبر ورقة.</p></div>
+        <button class="btn btn-sun" id="doneB" type="button">${isDone?'افتحي الشجرة':'خلّصنا النشاط 🌱'}</button></div>
+    </div>
+  </div>
+  <h2 class="ttl" style="font-size:32px;margin:48px 0 18px">أنشطة شبهها</h2>
+  <div class="grid g3">${related.map(actCard).join('')}</div>`;
+  const boxes=$$('[data-tool]'); boxes.forEach(b=>b.addEventListener('change',()=>{const n=boxes.filter(x=>x.checked).length;$('#toolMsg').textContent=n===boxes.length?'كله جاهز. يلا نبدأ!':`جهّزتي ${toAr(n)} من ${toAr(boxes.length)}`;}));
+  const sts=$$('[data-step]'); const upd=()=>{const n=sts.filter(x=>x.checked).length;$('#stBar').style.width=(n/sts.length*100)+'%';$('#stMsg').textContent=`${toAr(n)} من ${toAr(sts.length)}`;}; sts.forEach(s=>{s.style.position='absolute';s.style.opacity='0';s.addEventListener('change',upd)}); upd();
+  $('#doneB').addEventListener('click',()=>{ if(S.done[a.id]){location.hash='mytree';return;} S.done[a.id]=Date.now(); save(); $('#doneT').textContent='برافو! البذرة دي اتزرعت ✓'; $('#doneB').textContent='افتحي الشجرة'; toast(`ورقة جديدة في شجرة ${S.child.name||'طفلك'}! 🌱`); });
+  $('#printB').addEventListener('click',()=>{ try{ window.print(); }catch(e){ toast('الطباعة مش متاحة هنا'); } });
+  $('#shareB').addEventListener('click',()=>{ const u=location.href; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('اتنسخ اللينك')).catch(()=>toast(u)); });
+  /* timer */
+  clearInterval(timerInt); let total=a.min*60, left=total, running=false;
+  const draw=()=>{ $('#tTxt').textContent=toAr(String(Math.floor(left/60)).padStart(2,'0'))+':'+toAr(String(left%60).padStart(2,'0')); $('#tRing').setAttribute('stroke-dashoffset',(289*(1-left/total)).toFixed(1)); };
+  draw();
+  $('#tGo').addEventListener('click',()=>{ running=!running; $('#tGo').textContent=running?'وقّفي':'كمّلي';
+    clearInterval(timerInt); if(running) timerInt=setInterval(()=>{ left=Math.max(0,left-1); draw(); if(!left){clearInterval(timerInt);running=false;$('#tGo').textContent='ابدئي';toast('الوقت خلص! برافو عليكم');} },1000); });
+  $('#tReset').addEventListener('click',()=>{ clearInterval(timerInt); running=false; left=total; $('#tGo').textContent='ابدئي'; draw(); });
+}
+
+/* ---------- my tree ---------- */
+const BADGES = [
+  ['first','أول بذرة','خلّصتوا أول نشاط',s=>Object.keys(s.done).length>=1,'var(--sun)'],
+  ['five','٥ بذور','٥ أنشطة خلصانة',s=>Object.keys(s.done).length>=5,'var(--leaf)'],
+  ['ten','شجرة صغيرة','١٠ أنشطة خلصانة',s=>Object.keys(s.done).length>=10,'var(--green)'],
+  ['all','مستكشف','جرّبتوا كل المهارات',s=>new Set(Object.keys(s.done).map(id=>(ACTS.find(a=>a.id===id)||{}).s)).size>=6,'var(--sky)'],
+  ['week','بطل الأسبوع','خلّصتوا تحدّي الأسبوع',s=>(s.week||[]).filter(Boolean).length>=7,'var(--clay)'],
+  ['fav','ليه مفضّلات','حفظتوا ٣ أنشطة',s=>s.fav.length>=3,'var(--sun)']];
+function renderTree(){
+  const n = Object.keys(S.done).length, nm = S.child.name;
+  $('#treeTitle').textContent = nm ? `شجرة ${nm}` : 'شجرة طفلك';
+  $('#treeIll').innerHTML = ILL.tree(Math.min(n,30));
+  $('#cName').value = nm; $('#cAge').value = S.child.age;
+  $('#treeStats').innerHTML = [[toAr(n),'ورقة'],[toAr(S.fav.length),'مفضّلة'],[toAr(BADGES.filter(b=>b[3](S)).length),'شارة']].map(([v,l])=>`<div class="card" style="padding:12px 20px;background:var(--cream)"><b class="ttl" style="font-size:28px;color:var(--green)">${v}</b> <span class="muted" style="font-weight:700">${l}</span></div>`).join('');
+  const goal = n<5?5:n<10?10:30; $('#treeBar').style.width = Math.min(100,n/goal*100)+'%';
+  $('#treeNext').textContent = n>=30 ? 'شجرة كاملة! إنتوا أبطال.' : `فاضل ${toAr(goal-n)} ${goal-n<=10&&goal-n>2?'أنشطة':'نشاط'} للهدف الجاي (${toAr(goal)}).`;
+  $('#badges').innerHTML = BADGES.map(([k,t,d,f,c])=>`<div class="badge ${f(S)?'on':''}"><div class="b" style="background:${c}"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff8ec"><path d="M12 2l2.9 6.3 6.8.7-5.1 4.6 1.5 6.7L12 17l-6.1 3.3 1.5-6.7L2.3 9l6.8-.7z"/></svg></div><b class="ttl" style="font-size:18px">${t}</b><span class="muted" style="font-size:14px">${d}</span></div>`).join('');
+  const favs = ACTS.filter(a=>S.fav.includes(a.id)), dones = ACTS.filter(a=>S.done[a.id]);
+  $('#favGrid').innerHTML = favs.length ? favs.map(actCard).join('') : `<div class="card empty" style="grid-column:1/-1">لسه مفيش مفضّلة. دوسي على القلب في أي نشاط.</div>`;
+  $('#doneGrid').innerHTML = dones.length ? dones.map(actCard).join('') : `<div class="card empty" style="grid-column:1/-1">لسه مفيش أنشطة خلصانة. <a href="#activity-${today.id}">ابدأوا بنشاط النهارده</a>.</div>`;
+  $('#homeTree').innerHTML = ILL.tree(Math.max(18, Math.min(n,30)));
+}
+$('#childForm').addEventListener('submit', e => { e.preventDefault(); S.child = {name:$('#cName').value.trim(), age:$('#cAge').value}; save(); renderTree(); toast('اتحفظ'); });
+
+/* ---------- challenge ---------- */
+const seedSvg = on => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 52c0-8 10-12 22-12s22 4 22 12z" fill="#b04824"/>${on?'<path d="M30 40V26" stroke="#2b7246" stroke-width="4" stroke-linecap="round"/><path d="M29 31c-8 1-14-4-15-13 8-1 14 4 15 13z" fill="#6fb35a"/><path d="M31 27c1-10 9-16 19-15 0 10-8 16-19 15z" fill="#2b7246"/>':'<ellipse cx="30" cy="40" rx="6" ry="4" fill="#7a3015"/>'}</svg>`;
+function renderWeek(){
+  $('#days').innerHTML = WEEK.map(([d,t],i)=>`<button class="day" data-day="${i}" aria-pressed="${!!S.week[i]}">${seedSvg(S.week[i])}<b>${d}</b><span>${t}</span></button>`).join('');
+  const n=S.week.filter(Boolean).length; $('#chLabel').textContent=`${toAr(n)} من ٧`+(n===7?'، برافو! خلّصتوا التحدي':''); $('#chBar').style.width=(n/7*100)+'%';
+}
+$('#days').addEventListener('click', e => { const b=e.target.closest('[data-day]'); if(!b) return; const i=+b.dataset.day; S.week[i]=!S.week[i]; save(); renderWeek(); if(S.week[i]) toast('ورقة جديدة!'); });
+$('#chReset').addEventListener('click', () => { S.week=[]; save(); renderWeek(); });
+
+/* ---------- plans ---------- */
+const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:4px"><path d="M5 12l5 5 9-10"/></svg>';
+let bill='m';
+function renderPlans(){
+  const li = (arr,c) => arr.map(x=>`<li><span style="color:${c}">${CHECK}</span><span>${x}</span></li>`).join('');
+  const m = bill==='m';
+  $('#plansGrid').innerHTML = `
+  <div class="card plan"><b class="ttl" style="font-size:26px">مجاني</b><p class="muted">باب الدخول لغرس</p><div class="price"><span class="ttl">ببلاش</span></div>
+    <ul>${li(['نشاط كل يوم على قناة الواتساب','مكتبة الأنشطة كاملة على الموقع','الفيديوهات وتحدّي الأسبوع','شجرة طفلك والمفضّلة','٤ أوراق طباعة مجانية'],'var(--green)')}</ul>
+    <a class="btn btn-ghost" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس">تابعي القناة</a></div>
+  <div class="card plan featured"><span class="chip flag" style="background:var(--sun)">الأكتر طلبًا</span><b class="ttl" style="font-size:26px">باقة الشهر</b><p style="color:var(--green-soft)">شهر كامل جاهز لطفلك</p>
+    <div class="price"><span class="ttl">${m?'١٤٩':'١٬٤٩٠'}</span> جنيه / ${m?'شهر':'سنة'}</div>
+    <p style="color:var(--sun-soft);font-weight:800;margin-top:-4px">${m?'عرض الإطلاق: أول شهر بـ٩٩ جنيه':'يعني حوالي ١٢٤ جنيه في الشهر'}</p>
+    <ul>${li(['٣٠ نشاط متخطّطين يوم بيوم','مرتّبين حسب سن طفلك','قايمة أدوات الشهر من أول يوم','أوراق طباعة جديدة كل شهر','تحدّي الشهر وشهادة لطفلك'],'var(--sun)')}</ul>
+    <a class="btn btn-sun" href="#plans-buy">اشتري باقة ${m?'الشهر':'السنة'}</a></div>
+  <div class="card plan"><span class="chip flag" style="background:var(--clay-soft);color:var(--clay)">للحضانات</span><b class="ttl" style="font-size:26px">باقة الفصل</b><p class="muted">لحضانة أو مدرسة</p>
+    <div class="price"><span class="ttl">٤٩٩</span> جنيه / فصل / شهر</div>
+    <ul>${li(['أنشطة جماعية لكل يوم','خطة أسبوعية للمعلمة','أوراق طباعة للفصل كله','خصم على التعاقد السنوي'],'var(--green)')}</ul>
+    <a class="btn btn-ghost" href="#nurseries">اعرفي أكتر</a></div>`;
+  $$('[data-bill]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.bill===bill));
+}
+$$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.bill;renderPlans();}));
+renderPlans();
+$('#peek').innerHTML = [['ابدئي هنا','var(--green)','#fff'],['اليوم ١','var(--green)','#fff'],['قايمة الأدوات','var(--sun)','var(--ink)'],['الشهادة','var(--clay)','#fff']].map(([t,bg,fg],i)=>`<div class="pg"><div class="hd" style="background:${bg};color:${fg}">${t}</div>${i===3?`<div style="flex:1;border:4px solid var(--sun);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center"><b class="ttl" style="font-size:18px">البطل الصغير</b><div class="ln" style="width:70%"></div></div>`:'<div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:55%"></div>'}</div>`).join('');
+$('#buySteps').innerHTML = [['اختاري الباقة وسن طفلك','شهر ولا سنة، ولأي سن.'],['ادفعي','InstaPay أو فودافون كاش على: [رقم الدفع]'],['ابعتي صورة التحويل','على واتساب غرس، ومعاها سن طفلك.'],['استلمي باقتك','لينك فيه أنشطة الشهر وأوراق الطباعة.']]
+  .map(([t,d],i)=>`<div style="background:var(--cream);border-radius:22px;padding:20px"><span class="ttl" style="display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--sun);align-items:center;justify-content:center;font-size:20px">${toAr(i+1)}</span><b style="display:block;margin-top:8px">${t}</b><p class="muted" style="font-size:15px">${d}</p></div>`).join('');
+$('#planFaq').innerHTML = faqHtml([['هو اشتراك بيتجدد لوحده؟','لأ. كل شهر بتشتري الباقة بنفسك لو حبيتي تكمّلي، ومفيش أي خصم تلقائي.'],['عندي طفلين في سنّين مختلفين؟','ابعتيلنا سن الاتنين، وباقة الطفل التاني عليها خصم ٣٠٪.'],['محتاجة طابعة؟','الأنشطة نفسها مش محتاجة طباعة. أوراق الطباعة إضافة، وممكن تطبعيها في أي مكتبة.'],['لو الباقة معجبتنيش؟','كلّمينا على الواتساب خلال ٧ أيام وقوليلنا إيه اللي معجبكيش. هدفنا إن طفلك يستمتع.']]);
+
+/* ---------- parents ---------- */
+let artFilter='all';
+function renderArticles(){
+  const cats=['all',...new Set(ARTICLES.map(artCat))];
+  $('#artCats').innerHTML = cats.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="${artFilter===c}">${c==='all'?'الكل':c}</button>`).join('');
+  $('#allArticles').innerHTML = ARTICLES.map((a,i)=>[a,i]).filter(([a])=>artFilter==='all'||artCat(a)===artFilter).map(([a,i])=>artCard(a,i)).join('');
+}
+$('#artCats').addEventListener('click', e=>{const b=e.target.closest('[data-cat]'); if(!b) return; artFilter=b.dataset.cat; renderArticles();});
+renderArticles();
+
+/* ---------- printables, store, nurseries, about ---------- */
+$('#printGrid').innerHTML = PRINTS.map(p=>`<div class="card prod"><div class="pic ${p.cls==='s-sky'?'s-science':p.cls}" style="aspect-ratio:4/3">
+  <svg width="120" height="150" viewBox="0 0 110 140" aria-hidden="true" style="transform:rotate(-4deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.15))"><rect x="8" y="8" width="94" height="124" rx="10" fill="#fff8ec"/><rect x="22" y="26" width="66" height="10" rx="5" fill="#e9dfcb"/><rect x="22" y="46" width="48" height="10" rx="5" fill="#e9dfcb"/><circle cx="34" cy="92" r="14" fill="#f5b83d"/><path d="M60 110a28 28 0 0 1 28-28a28 28 0 0 1-28 28z" fill="#6fb35a"/></svg></div>
+  <div class="body"><b class="ttl" style="font-size:21px">${p.t}</b><p class="muted" style="font-size:15px">${p.d}</p>
+  <button class="btn ${p.free?'btn-green':'btn-ghost'} btn-sm" data-print="${p.free?1:0}" style="margin-top:auto">${p.free?'حمّلي مجانًا':(p.price||'')+'، اطلبيها'}</button></div></div>`).join('');
+$('#prodGrid').innerHTML = PRODUCTS.map(p=>`<div class="card prod"><div class="pic ${p.cls}">${ILL.pack().replace('<svg ','<svg style="max-height:180px" ')}</div>
+  <div class="body"><b class="ttl" style="font-size:22px">${p.t}</b><p class="muted">${p.d}</p><span style="font-weight:800;margin-top:auto">${p.p}</span></div></div>`).join('');
+$('#nFeatures').innerHTML = [['خطة شهرية جاهزة','نشاط جماعي لكل يوم، مقسّم حسب السن، ومعاه الأهداف والمهارات.'],['توفير وقت المعلمة','كل اللي محتاجاه في صفحة واحدة: الأدوات والخطوات وإدارة المجموعة.'],['أوراق للفصل كله','كروت وجداول وشهادات بشعار حضانتك.'],['تقرير للأهل','ورقة أسبوعية للأهل فيها اللي اتعلّمه طفلهم ونشاط يكمّلوه في البيت.'],['تدريب للمعلمات','جلسة أونلاين في أول الاشتراك عن التعلّم باللعب.'],['سعر مرن','حسب عدد الفصول، وخصم على التعاقد السنوي.']]
+  .map(([t,d],i)=>`<div class="card" style="padding:26px"><span class="ttl" style="display:inline-flex;width:46px;height:46px;border-radius:14px;background:${['var(--sun-soft)','var(--green-soft)','var(--sky-soft)','var(--clay-soft)','var(--sun-soft)','var(--green-soft)'][i]};align-items:center;justify-content:center;font-size:22px">${toAr(i+1)}</span><h3 class="ttl" style="font-size:22px;margin-top:10px">${t}</h3><p class="muted">${d}</p></div>`).join('');
+$('#nForm').addEventListener('submit', e=>{ e.preventDefault();
+  const msg=`أهلًا غرس، أنا من حضانة: ${$('#nName').value}\nالمنطقة: ${$('#nArea').value}\nعدد الفصول: ${$('#nClasses').value}\nالأعمار: ${$('#nAges').value}\n${$('#nMsg').value}`;
+  $('#nOut').innerHTML = `<div style="background:var(--green-soft);border-radius:18px;padding:18px;margin-top:16px"><b>الرسالة جاهزة:</b><pre style="white-space:pre-wrap;font:inherit;margin:8px 0">${esc(msg)}</pre><button class="btn btn-green btn-sm" type="button" id="nCopy">انسخي الرسالة</button> <span class="muted">وابعتيها على واتساب غرس: [رقم الواتساب]</span></div>`;
+  $('#nCopy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(()=>toast('اتنسخت')).catch(()=>toast('انسخيها يدوي من فوق'));});
+});
+$('#values').innerHTML = [['اللعب الأول','الطفل بيتعلّم وهو بيلعب ويتحرك، مش وهو قاعد يسمع.','var(--sun-soft)'],['البساطة','أي نشاط بأدوات البيت، وفي أقل من ١٠ دقايق تحضير.','var(--green-soft)'],['القيمة قبل المعلومة','الصدق والتعاون والصبر قبل الحروف والأرقام.','var(--clay-soft)'],['الأمان والاحترام','كل نشاط آمن لسنّه، وخصوصية الأطفال خط أحمر.','var(--sky-soft)'],['الأهل شركاء','إحنا هنا نساعدكم، مش نحكم عليكم.','var(--sun-soft)'],['عربي ومن بيئتنا','أنشطة وحكايات من حياتنا، بلغة طفلك.','var(--green-soft)']]
+  .map(([t,d,c])=>`<div class="card" style="padding:26px;background:${c}"><h3 class="ttl" style="font-size:22px">${t}</h3><p>${d}</p></div>`).join('');
+
+/* ---------- modal, search, misc clicks ---------- */
 const modal=$('#modal'); let lastFocus=null;
 function openArticle(i){ const a=ARTICLES[i]; lastFocus=document.activeElement;
-  $('#mBody').innerHTML=`<span style="color:var(--green);font-weight:700">${a.k}</span><h2 class="ttl" id="mTitle" style="font-size:clamp(26px,4vw,36px);margin:8px 0 18px">${esc(a.t)}</h2><div class="prose">${a.body}</div>`;
+  $('#mBody').innerHTML=`<span style="color:var(--green);font-weight:800">${a.k}</span><h2 class="ttl" id="mTitle" style="font-size:clamp(26px,4vw,36px);margin:8px 0 18px">${esc(a.t)}</h2><div class="prose">${a.body}</div>`;
   modal.classList.add('open'); $('#mClose').focus(); }
 function closeModal(){ modal.classList.remove('open'); if(lastFocus) lastFocus.focus(); }
-document.addEventListener('click', e => {
+$('#mClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+document.addEventListener('click', e=>{
   const art=e.target.closest('[data-art]'); if(art) openArticle(+art.dataset.art);
   const t=e.target.closest('[data-toast]'); if(t){ if(t.tagName==='A') e.preventDefault(); toast(t.dataset.toast); }
-  const p=e.target.closest('[data-print]'); if(p) toast(p.dataset.print==='1'?'الملف هيبقى متاح للتحميل هنا قريب':'الباقات المدفوعة هتنزل مع فتح المتجر');
+  const p=e.target.closest('[data-print]'); if(p) toast(p.dataset.print==='1'?'الملف هيبقى متاح للتحميل هنا قريب':'هتتطلب على واتساب غرس');
 });
-$('#mClose').addEventListener('click', closeModal);
-modal.addEventListener('click', e => { if(e.target===modal) closeModal(); });
-modal.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
-let tt; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2600); }
-document.querySelectorAll('form.join').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.reset(); toast('تمام! هنبعتلك على الواتساب قريب'); }));
+const IDX = ACTS.map(a=>({t:a.t,sub:SERIES[a.s].label+'، '+mins(a.min),h:'#activity-'+a.id,c:getComputedStyle(document.documentElement).getPropertyValue('--green'),k:a.t+a.d+a.tools.join(' ')+SERIES[a.s].label,col:{motor:'#2b7246',values:'#b04824',science:'#4f9fcf',art:'#f5b83d',letters:'#6fb35a',life:'#fbe7dd'}[a.s]}))
+  .concat(ARTICLES.map((a,i)=>({t:a.t,sub:'مقال، '+a.k,h:'#parents',art:i,k:a.t+a.x,col:'#22301f'})))
+  .concat([['الباقات والأسعار','#plans'],['تحدّي الأسبوع','#challenge'],['للحضانات','#nurseries'],['أوراق للطباعة','#printables'],['شجرة طفلي','#mytree']].map(([t,h])=>({t,sub:'صفحة',h,k:t,col:'#e9dfcb'})));
+let sel=0, sItems=[];
+function sRender(){ const q=$('#sq').value.trim(); sItems=(q?IDX.filter(x=>x.k.includes(q)):IDX.slice(0,8)).slice(0,10); sel=0;
+  $('#sres').innerHTML = sItems.length ? sItems.map((x,i)=>`<a href="${x.h}" ${x.art!==undefined?`data-art="${x.art}"`:''} class="${i===sel?'sel':''}"><span class="dot" style="background:${x.col}"></span><span><b>${esc(x.t)}</b><br><span class="muted" style="font-size:14px">${esc(x.sub)}</span></span></a>`).join('') : '<p class="muted" style="padding:12px">مفيش نتايج. جرّبي كلمة تانية.</p>'; }
+const sbox=$('#sbox');
+function openSearch(){ sbox.classList.add('open'); $('#sq').value=''; sRender(); setTimeout(()=>$('#sq').focus(),30); }
+function closeSearch(){ sbox.classList.remove('open'); }
+$('#searchBtn').addEventListener('click', openSearch);
+$('#sq').addEventListener('input', sRender);
+sbox.addEventListener('click', e=>{ if(e.target===sbox||e.target.closest('a')) closeSearch(); });
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); openSearch(); }
+  if(e.key==='Escape'){ closeSearch(); closeModal(); openDrawer(false); }
+  if(sbox.classList.contains('open')&&sItems.length){
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); sel=(sel+(e.key==='ArrowDown'?1:-1)+sItems.length)%sItems.length; $$('#sres a').forEach((a,i)=>a.classList.toggle('sel',i===sel)); }
+    if(e.key==='Enter'){ e.preventDefault(); const a=$$('#sres a')[sel]; if(a) a.click(); }
+  }
+});
 
-/* menu */
-$('#menuBtn').addEventListener('click', () => { const o=$('#nav').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded',o); });
+/* ---------- reveal ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{threshold:.12}) : null;
+$$('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
 
-/* router */
-const PAGES=['home','activities','activity','videos','challenge','parents','printables','plans','store','about'];
+/* ---------- router ---------- */
+const PAGES=['home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','about'];
+let curPage='home';
 function route(){
   let h = decodeURIComponent(location.hash.slice(1)) || 'home';
-  let page = h, arg = '', anchor = null;
+  let page=h, arg='', anchor=null;
+  if (h==='today') { location.replace('#activity-'+today.id); return; }
   if (h.startsWith('activity-')) { page='activity'; arg=h.slice(9); }
-  else if (h.startsWith('activities-age-')) { page='activities'; st.age=h.slice(15); st.skill='all'; }
-  else if (h.startsWith('activities-skill-')) { page='activities'; st.skill=h.slice(17); st.age='all'; }
-  else if (h==='activities') { st.age='all'; st.skill='all'; }
-  else if (!PAGES.includes(h)) { anchor = document.getElementById(h); const pg = anchor && anchor.closest('.page'); page = pg ? pg.id.slice(2) : 'home'; }
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  else if (h.startsWith('activities-age-')) { page='activities'; Object.assign(st,{age:h.slice(15),skill:'all'}); }
+  else if (h.startsWith('activities-skill-')) { page='activities'; Object.assign(st,{skill:h.slice(17),age:'all'}); }
+  else if (!PAGES.includes(h)) { anchor=document.getElementById(h); const pg=anchor&&anchor.closest('.page'); page=pg?pg.id.slice(2):'home'; }
+  curPage=page;
+  $$('.page').forEach(p=>p.classList.remove('on'));
   document.getElementById('p-'+page).classList.add('on');
-  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active', a.dataset.r===page || (page==='activity'&&a.dataset.r==='activities')));
-  $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false');
-  if(page==='activities'){ st.q=''; $('#q').value=''; renderActs(); }
+  $$('.nav a').forEach(a=>a.classList.toggle('active', a.dataset.r===page || (page==='activity'&&a.dataset.r==='activities')));
+  openDrawer(false);
+  if(page!=='activity') clearInterval(timerInt);
+  if(page==='activities') renderActs();
   if(page==='activity') renderDetail(arg);
+  if(page==='mytree'||page==='home') renderTree();
   if(page==='challenge') renderWeek();
+  document.title = page==='home' ? 'غرس | كل يوم بذرة' : ((document.querySelector('#p-'+page+' h1')||{}).textContent||'غرس') + ' | غرس';
   if(anchor) anchor.scrollIntoView(); else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
 route();
-})();
+
+}
 </script>
 </body>
 </html>
