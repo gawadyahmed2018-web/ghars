@@ -342,6 +342,64 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
 
+/* my plan */
+.mn-gate{padding:40px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:760px;margin:10px auto}
+.mn-gate h1{font-size:clamp(30px,5vw,46px)}
+.row-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.mn-hero{display:flex;gap:18px;align-items:center;background:var(--green);color:var(--cream);border-radius:32px;padding:26px 30px;position:relative;overflow:hidden}
+.mn-hero .face{width:84px;height:84px;flex:none}
+.mn-hero h1{font-size:clamp(26px,4vw,40px)}
+.mn-hero .theme{font-size:44px;position:absolute;inset-inline-end:28px;top:50%;transform:translateY(-50%);opacity:.95}
+.mn-hero .chips .chip{background:rgba(255,248,236,.15);color:var(--cream);border-color:transparent}
+.mn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.mn-stat{background:#fff;border-radius:22px;padding:16px 18px}
+.mn-stat b{display:block;font-family:var(--display);font-size:30px;line-height:1.1}
+.mn-stat span{color:var(--muted);font-weight:700;font-size:14px}
+.mn-bar{height:8px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.mn-bar i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+.mn-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.mn-col{display:flex;flex-direction:column;gap:18px}
+.mn-box{padding:22px 24px}
+.mn-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mn-head h2,.mn-h2{font-size:24px;margin-bottom:10px}
+.mn-today{padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 210px}
+.mn-today .tx{padding:24px 26px;display:flex;flex-direction:column;gap:8px}
+.mn-today .ill{background:var(--sun-soft);display:flex;align-items:center;justify-content:center}
+.mn-today .ill svg{width:100%;height:auto}
+.mn-week{margin-bottom:14px}
+.mn-week h3{font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.mn-week h3 .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--cream);font-weight:800}
+.mn-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mn-day{position:relative;background:var(--cream);border:2px solid transparent;border-radius:16px;padding:9px 10px 10px;min-height:96px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);font-size:13px;transition:transform .15s}
+.mn-day:hover{transform:translateY(-2px)}
+.mn-day .d{font-size:11.5px;color:var(--muted);font-weight:800}
+.mn-day b{font-size:13.5px;line-height:1.3}
+.mn-day .sk{width:10px;height:10px;border-radius:50%;position:absolute;top:11px;inset-inline-end:10px}
+.mn-day.today{border-color:var(--sun);background:var(--sun-soft)}
+.mn-day.done{background:var(--green-soft);padding-bottom:34px}
+.mn-day.done::after{content:'✓';position:absolute;bottom:8px;inset-inline-end:10px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.mn-day.past:not(.done){opacity:.75}
+.mn-day.future{opacity:.85}
+.mn-day.wk{background:var(--clay-soft)}
+.mn-file{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.mn-file:last-child{border:0}
+.mn-file .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:12px}
+.mn-file b{display:block;font-size:15px}.mn-file small{color:var(--muted)}
+.mn-file .btn{margin-inline-start:auto}
+.mn-rep{display:grid;gap:10px}
+.mn-rep .r{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.mn-rep .r .mn-bar{margin:0;height:12px}
+.mn-note{background:var(--cream);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px}
+.mn-challenge{background:var(--clay-soft)}
+.mn-month{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.mn-month:last-child{border:0}
+.mn-month .ic{font-size:26px;width:44px;text-align:center}
+.mn-month b{display:block}.mn-month small{color:var(--muted)}
+.mn-sub .co-line{font-size:15px}
+.mn-sub .btns{display:grid;gap:8px;margin-top:12px}
+.mn-cancel{background:var(--cream);border-radius:16px;padding:14px;margin-top:10px;display:grid;gap:8px}
+@media (max-width:980px){.mn-grid{grid-template-columns:1fr}.mn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.mn-days{grid-template-columns:repeat(3,minmax(0,1fr))}.mn-today{grid-template-columns:1fr}.mn-today .ill{height:150px;order:-1}.mn-hero .theme{display:none}.mn-hero{padding:20px}.mn-hero .face{width:64px;height:64px}}
+
 /* checkout */
 [hidden]{display:none!important}
 .demo-bar{background:var(--sun-soft);border:2px dashed var(--sun);border-radius:18px;padding:12px 18px;margin:14px 0 18px;font-size:15px}
@@ -771,6 +829,38 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- MY PLAN -->
+<section class="page" id="p-mine">
+  <div class="wrap">
+    <div class="crumb"><a href="#home">الرئيسية</a> ‹ باقتي</div>
+    <div class="card mn-gate" id="mineGate">
+      <span class="eyebrow">للمشتركين</span>
+      <h1 class="ttl">باقتي: كل الشهر في مكان واحد</h1>
+      <p class="muted">خطة يوم بيوم على سن طفلك، وأوراق الطباعة، وتحدّي الشهر، وتقرير بيوريكي طفلك اتقدّم في إيه.</p>
+      <div class="row-btns"><a class="btn btn-green" href="#checkout" data-plan="m">اشتركي بـ٩٩ جنيه أول شهر</a><button class="btn btn-ghost" id="mineDemoBtn" type="button">شوفي شكلها (عرض تجريبي)</button></div>
+    </div>
+    <div id="mineDash" hidden>
+      <div class="demo-bar" id="mineDemoBar">🧪 <b>عرض تجريبي:</b> بنعرض باقة يناير ٢٠٢٧ كأن النهارده <b id="mineToday"></b>. مع الإطلاق كل ده هيبقى على حساب الأم الحقيقي.</div>
+      <div class="mn-hero" id="mnHero"></div>
+      <div class="mn-stats" id="mnStats"></div>
+      <div class="mn-grid">
+        <div class="mn-col">
+          <div class="card mn-today" id="mnToday"></div>
+          <div class="card mn-box"><div class="mn-head"><h2 class="ttl">خطة الشهر</h2><span class="muted" id="mnPlanNote"></span></div><div id="mnPlan"></div></div>
+          <div class="card mn-box"><div class="mn-head"><h2 class="ttl">تقرير الشهر لحد دلوقتي</h2><span class="muted">التقرير الكامل بيوصلك آخر الشهر</span></div><div id="mnReport"></div></div>
+        </div>
+        <aside class="mn-col">
+          <div class="card mn-box"><h2 class="ttl mn-h2">ملفات الشهر</h2><div id="mnFiles"></div></div>
+          <div class="card mn-box mn-challenge" id="mnChallenge"></div>
+          <div class="card mn-box"><h2 class="ttl mn-h2">عيلة غرس</h2><div id="mnCommunity"></div></div>
+          <div class="card mn-box"><h2 class="ttl mn-h2">الشهور الجاية</h2><div id="mnMonths"></div></div>
+          <div class="card mn-box"><h2 class="ttl mn-h2">اشتراكي</h2><div id="mnSub"></div></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CHECKOUT -->
 <section class="page" id="p-checkout">
   <div class="wrap">
@@ -812,7 +902,7 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
         <div><b>٢</b>فيها لينك باقة الشهر لسن طفلك.</div>
         <div><b>٣</b>ابدئي بأول نشاط النهارده، ١٠ دقايق بس.</div>
       </div>
-      <a class="btn btn-sun" href="#today">افتحي نشاط النهارده</a>
+      <a class="btn btn-sun" href="#mine">ادخلي على باقتي</a>
     </div>
   </div>
 </section>
@@ -901,7 +991,7 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 <path d="M64 92V62" stroke="#e0f0da" stroke-width="8" stroke-linecap="round" fill="none"/>
 <path d="M62 72C46 74 31 65 28 46c17-2 32 7 34 26z" fill="#6fb35a"/>
 <path d="M65 63c3-22 20-36 44-35 0 23-17 37-44 35z" fill="#e0f0da"/>
-<path d="M20 104c0-12 19.7-20 44-20s44 8 44 20c0 6-8 10-18 10H38c-10 0-18-4-18-10z" fill="#b04824"/></g></svg></a><p style="margin-top:14px;max-width:340px">كل يوم بذرة. أنشطة وألعاب ومهارات وحكايات لأطفال من ٣ لـ٧ سنين، بأدوات من البيت.</p>
+<path d="M20 104c0-12 19.7-20 44-20s44 8 44 20c0 6-8 10-18 10H38c-10 0-18-4-18-10z" fill="#b04824"/></g></svg></a><p style="margin-top:14px;max-width:340px">كل يوم بذرة. أنشطة وألعاب ومهارات وحكايات لأطفال من سنتين إلى ٥ سنين، بأدوات من البيت.</p>
         <a class="btn btn-sun btn-sm" style="margin-top:16px" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس">تابعي قناة الواتساب</a></div>
       <div><b>استكشفي</b><ul><li><a href="#activities">الأنشطة</a></li><li><a href="#videos">الفيديوهات</a></li><li><a href="#challenge">تحدّي الأسبوع</a></li><li><a href="#printables">للطباعة</a></li><li><a href="#mytree">شجرة طفلي</a></li></ul></div>
       <div><b>غرس</b><ul><li><a href="#about">عن غرس</a></li><li><a href="#plans">الباقات والأسعار</a></li><li><a href="#nurseries">للحضانات</a></li><li><a href="#parents">ركن الأهل</a></li><li><a href="#store">المتجر</a></li></ul></div>
@@ -2048,7 +2138,7 @@ const play = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l1
 const SER_ILL = {motor:'motor', values:'values', science:'science', art:'art', letters:'letters', life:'life'};
 
 /* ---------- nav ---------- */
-const NAV = [['activities','الأنشطة'],['videos','الفيديوهات'],['challenge','تحدّي الأسبوع'],['plans','الباقات'],['parents','ركن الأهل'],['nurseries','للحضانات']];
+const NAV = [['activities','الأنشطة'],['videos','الفيديوهات'],['challenge','تحدّي الأسبوع'],['plans','الباقات'],['mine','باقتي'],['parents','ركن الأهل'],['nurseries','للحضانات']];
 $('#nav').innerHTML = NAV.map(([k,l]) => `<a href="#${k}" data-r="${k}">${l}</a>`).join('');
 $('#drawerPanel').innerHTML = `<div style="margin-bottom:12px">${document.querySelector('.logo').innerHTML}</div>` +
   [['home','الرئيسية'],...NAV,['mytree','شجرة طفلي'],['printables','للطباعة'],['store','المتجر'],['about','عن غرس']].map(([k,l]) => `<a href="#${k}">${l}</a>`).join('') +
@@ -2471,6 +2561,68 @@ $('#buySteps').innerHTML = [['اختاري الباقة وسن طفلك','شهر
 $('#planFaq').innerHTML = faqHtml([['هو اشتراك بيتجدد لوحده؟','لأ. كل شهر بتشتري الباقة بنفسك لو حبيتي تكمّلي، ومفيش أي خصم تلقائي.'],['عندي طفلين في سنّين مختلفين؟','ابعتيلنا سن الاتنين، وباقة الطفل التاني عليها خصم ٣٠٪.'],['محتاجة طابعة؟','الأنشطة نفسها مش محتاجة طباعة. أوراق الطباعة إضافة، وممكن تطبعيها في أي مكتبة.'],['لو الباقة معجبتنيش؟','كلّمينا على الواتساب خلال ٧ أيام وقوليلنا إيه اللي معجبكيش. هدفنا إن طفلك يستمتع.']]);
 
 
+
+/* ---------- my plan (subscriber area) ---------- */
+const MONTH = {key:'2027-01', name:'يناير ٢٠٢٧', theme:'أنا وجسمي', icon:'🙋', cert:'جسمي القوي', next:{name:'فبراير', theme:'رمضان في بيتنا', icon:'🌙', ready:'٢٠ يناير'},
+  weeks:[{skills:['motor','values'], label:'حركة وقيم', fam:'لعبة «مين في العيلة؟» يوم الجمعة'},{skills:['science','art'], label:'علوم وفن', fam:'بصمات إيد العيلة كلها على ورقة واحدة'},{skills:['letters','life'], label:'حروف ومهارات حياتية', fam:'كل واحد يغسل إيده ويعلّم التاني'},{skills:['motor','science','values','art','letters','life'], label:'أسبوع التحدّي', fam:'تحدّي «جسمي القوي» والشهادة 🏅'}]};
+const DEMO_TODAY = '2027-01-12';
+const WD = ['الأحد','الاتنين','التلات','الأربع','الخميس'];
+const SK_COL = {motor:'#6fb35a', values:'#b04824', science:'#4f9fcf', art:'#f5b83d', letters:'#2b7246', life:'#c98d62'};
+const stageOf = y => y <= 2 ? '٢–٣' : y === 3 ? '٣–٤' : '٤–٥';
+function buildPlan(age){
+  const pool = ACTS.filter(x => x.y.includes(age)), used = new Set(), weeks = [];
+  MONTH.weeks.forEach((w, wi) => {
+    const days = [];
+    for (let d = 0; d < 5; d++) {
+      const sk = w.skills.at(d % w.skills.length);
+      let a = pool.find(x => x.s === sk && !used.has(x.id)) || pool.find(x => !used.has(x.id)) || pool.at((wi * 5 + d) % pool.length);
+      used.add(a.id);
+      const date = new Date(Date.UTC(2027, 0, 3 + wi * 7 + d));
+      days.push({a, date: date.toISOString().slice(0, 10), day: date.getUTCDate(), wd: WD.at(d)});
+    }
+    weeks.push({...w, days});
+  });
+  return weeks;
+}
+function mineView(){
+  const show = !!S.order || !!S.demoSub;
+  $('#mineGate').hidden = show; $('#mineDash').hidden = !show;
+  if (!show) return;
+  const age = Math.min(5, Math.max(2, S.child.age || 3)), nm = kidName(), plan = buildPlan(age);
+  const all = plan.flatMap(w => w.days), today = all.find(d => d.date === DEMO_TODAY) || all.at(0);
+  const isDone = d => !!S.done[d.a.id], doneN = all.filter(isDone).length;
+  let streak = 0; for (const d of all.filter(d => d.date <= DEMO_TODAY).reverse()) { if (isDone(d)) streak++; else if (d.date < DEMO_TODAY) break; }
+  const bySk = {}; all.filter(isDone).forEach(d => { bySk[d.a.s] = (bySk[d.a.s] || 0) + 1; });
+  const top = Object.entries(bySk).sort((p, q) => q[1] - p[1]).at(0);
+  $('#mineDemoBar').hidden = !!S.order && !S.order.demo && !S.demoSub;
+  $('#mineToday').textContent = `${today.wd} ${toAr(today.day)} يناير`;
+  $('#mnHero').innerHTML = `${kidFace(S.child.g)}<div><span style="font-weight:800;color:var(--sun)">باقة ${MONTH.name}</span><h1 class="ttl">${MONTH.theme}</h1><div class="chips" style="margin-top:8px"><span class="chip">${esc(nm)}</span><span class="chip">مرحلة ${stageOf(age)} سنين</span><span class="chip">٢٠ نشاط</span></div></div><span class="theme">${MONTH.icon}</span>`;
+  const left = Math.round((Date.UTC(2027, 1, 1) - Date.parse(DEMO_TODAY)) / 864e5);
+  $('#mnStats').innerHTML = [[`${toAr(doneN)}/٢٠`, 'أنشطة الشهر', doneN / 20], [toAr(streak), 'أيام ورا بعض', null], [top ? SERIES[top[0]].label : '—', 'أكتر مهارة اشتغلتوا عليها', null], [toAr(left), `يوم على باقة ${MONTH.next.name}`, null]]
+    .map(([v, l, p]) => `<div class="mn-stat"><b>${v}</b><span>${l}</span>${p !== null ? `<div class="mn-bar"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</div>`).join('');
+  const ta = today.a;
+  $('#mnToday').innerHTML = `<div class="tx"><span class="eyebrow">نشاط النهارده لـ${esc(nm)}، ${today.wd} ${toAr(today.day)} يناير</span><h2 class="ttl" style="font-size:32px">${esc(ta.t)}</h2><p class="muted">${esc(ta.d)}</p><div class="chips"><span class="chip">${mins(ta.min)}</span><span class="chip">${SERIES[ta.s].label}</span><span class="chip">${PLACES[ta.place]}</span></div><div class="row-btns" style="justify-content:flex-start;margin-top:6px"><a class="btn btn-green" href="#activity-${ta.id}">يلا نبدأ</a><button class="btn btn-ghost" type="button" data-mn-done="${ta.id}">${S.done[ta.id] ? 'اتعمل ✓' : 'علّمي إنه اتعمل'}</button></div></div><div class="ill">${ILL[SER_ILL[ta.s]]()}</div>`;
+  $('#mnPlanNote').textContent = 'من الأحد للخميس نشاط، والويك إند لعبة عيلة';
+  $('#mnPlan').innerHTML = plan.map((w, wi) => `<div class="mn-week"><h3>الأسبوع ${toAr(wi + 1)} <span class="tag">${w.label}</span></h3><div class="mn-days">${w.days.map(d => `<a class="mn-day ${isDone(d) ? 'done' : ''} ${d.date === DEMO_TODAY ? 'today' : d.date < DEMO_TODAY ? 'past' : 'future'}" href="#activity-${d.a.id}" title="${esc(d.a.t)}"><span class="sk" style="background:${SK_COL[d.a.s]}"></span><span class="d">${d.wd} ${toAr(d.day)}</span><b>${esc(d.a.t)}</b></a>`).join('')}<div class="mn-day wk"><span class="d">الجمعة والسبت</span><b>${w.fam}</b></div></div></div>`).join('');
+  $('#mnReport').innerHTML = `<div class="mn-rep">${Object.keys(SERIES).map(k => { const tot = all.filter(d => d.a.s === k).length, n = bySk[k] || 0; return tot ? `<div class="r"><span>${SERIES[k].label}</span><div class="mn-bar"><i style="width:${Math.round(n / tot * 100)}%;background:${SK_COL[k]}"></i></div><span>${toAr(n)}/${toAr(tot)}</span></div>` : ''; }).join('')}</div><div class="mn-note">${doneN ? `🌱 ${esc(nm)} ${G('عمل','عملت')} ${toAr(doneN)} ${doneN > 2 ? 'أنشطة' : 'نشاط'} لحد دلوقتي${top ? `، وأكتر حاجة ${G('بيحبها','بتحبها')}: ${SERIES[top[0]].label}` : ''}. كمّلي كده!` : `لسه مفيش أنشطة متعلّم عليها. ابدئي بنشاط النهارده، ١٠ دقايق بس.`}</div>`;
+  $('#mnFiles').innerHTML = [['ابدئي هنا','إزاي تستخدمي الباقة، صفحتين','PDF','var(--green-soft)'], ['أنشطة الشهر',`٢٠ نشاط لمرحلة ${stageOf(age)}`,'PDF','var(--sun-soft)'], ['قايمة أدوات الشهر','كل اللي هتحتاجيه من البيت','PDF','var(--sky-soft)'], ['أوراق الطباعة','٦ صفحات تلوين وقص','PDF','var(--clay-soft)']]
+    .map(([t, d, k, bg]) => `<div class="mn-file"><span class="ic" style="background:${bg}">${k}</span><span><b>${t}</b><small>${d}</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="التحميل هيتفعّل مع أول باقة حقيقية">تحميل</button></div>`).join('');
+  $('#mnChallenge').innerHTML = `<h2 class="ttl mn-h2">تحدّي الشهر 🏅</h2><p><b>«${MONTH.cert}»</b>: في الأسبوع الرابع، ${esc(nm)} ${G('يكمّل','تكمّل')} ٥ أنشطة ورا بعض ${G('وياخد','وتاخد')} شهادة باسمه${S.child.g === 'g' ? 'ا' : ''} وجايزة من ماما.</p><div class="row-btns" style="justify-content:flex-start;margin-top:10px"><a class="btn btn-sun btn-sm" href="#challenge">جهّزي جايزة ماما</a></div>`;
+  $('#mnCommunity').innerHTML = `<div class="mn-file"><span class="ic" style="background:var(--green-soft)">💬</span><span><b>جروب المشتركين</b><small>صور، وأسئلة، وسؤال الأسبوع</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="هنا هيتحط رابط جروب المشتركين">ادخلي</button></div><div class="mn-file"><span class="ic" style="background:var(--sun-soft)">🎥</span><span><b>لايف الأهل الشهري</b><small>الخميس ٢٨ يناير، ٩ بالليل</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="هنفكّرك قبلها بيوم">فكّريني</button></div>`;
+  $('#mnMonths').innerHTML = [[MONTH.next.icon, `${MONTH.next.name}: ${MONTH.next.theme}`, `بتوصلك يوم ${MONTH.next.ready}`], ['💐', 'مارس: عيلتي', 'عيد الفطر وعيد الأم'], ['🌷', 'أبريل: الربيع والزرع', 'تجارب برّه البيت']]
+    .map(([i, t, s]) => `<div class="mn-month"><span class="ic">${i}</span><span><b>${t}</b><small>${s}</small></span></div>`).join('');
+  const o = S.order || {plan:'m', at:Date.parse('2027-01-01'), id:'GH-DEMO'};
+  const yearly = o.plan === 'y';
+  $('#mnSub').innerHTML = `<div class="mn-sub"><div class="co-line"><span>الباقة</span><b>${yearly ? 'باقة السنة' : 'باقة الشهر'}</b></div><div class="co-line"><span>رقم الطلب</span><b>${esc(o.id)}</b></div><div class="co-line"><span>${yearly ? 'بتنتهي في' : 'الباقة الجاية'}</span><b>${yearly ? '٣١ ديسمبر ٢٠٢٧' : '١ فبراير، ١٤٩ جنيه'}</b></div><div class="co-line"><span>الدفع</span><b>عن طريق Paymob</b></div>
+    <div class="btns">${yearly ? '' : '<a class="btn btn-sun" href="#checkout" data-plan="y">حوّلي للسنوي ووفّري شهرين</a>'}<button class="btn btn-ghost" type="button" data-toast="هنضيف الطفل التاني بخصم ٣٠٪ من صفحة الدفع">ضيفي طفل تاني (خصم ٣٠٪)</button><button class="btn btn-ghost" type="button" id="mnCancelBtn">إيقاف أو إلغاء</button></div>
+    <div class="mn-cancel" id="mnCancel" hidden><b>قبل ما تمشي 💚</b><span class="muted">ممكن توقفي الاشتراك شهر وترجعي بعده، وشجرة ${esc(nm)} هتفضل زي ما هي.</span><button class="btn btn-green btn-sm" type="button" data-toast="اتوقّف شهر، وهنفكّرك قبل ما يرجع">وقّفي شهر بس</button><button class="btn btn-ghost btn-sm" type="button" data-toast="اتلغى التجديد. باقتك شغالة لآخر الشهر">ألغي التجديد</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#mineDemoBtn')) { S.demoSub = 1; save(); mineView(); scrollTo(0, 0); return; }
+  if (e.target.closest('#mnCancelBtn')) { $('#mnCancel').hidden = !$('#mnCancel').hidden; return; }
+  const b = e.target.closest('[data-mn-done]'); if (b) { const id = b.dataset.mnDone; if (S.done[id]) delete S.done[id]; else S.done[id] = Date.now(); save(); mineView(); toast(S.done[id] ? 'ورقة جديدة في الشجرة 🌱' : 'اتشال'); }
+});
+
 /* ---------- checkout (Paymob) ---------- */
 /* mode 'demo' = simulated; 'live' = calls PAY.endpoint (server creates the Paymob intention) then redirects to Paymob Unified Checkout */
 const PAY = {mode:'demo', endpoint:'', publicKey:''};
@@ -2517,6 +2669,7 @@ function coSuccess(o){
   $('#coForm').hidden = true; $('#coDone').hidden = false; scrollTo(0,0);
   $('#coDoneTxt').textContent = `${o.demo?'(دفع تجريبي) ':''}اشتركتي في ${CO_PLANS[o.plan].name} لسن ${toAr(o.age)} سنين${o.second?' ومعاها الطفل التاني':''}.`;
   $('#coOrder').textContent = `رقم الطلب: ${o.id}`;
+  S.demoSub = 0; save();
 }
 /* return from Paymob: ?success=true&id=... (verified on the server by the webhook) */
 (() => { const q = new URLSearchParams(location.search); if (q.has('success') && q.has('id')) { setTimeout(()=>{ location.hash='checkout'; if(q.get('success')==='true') coSuccess({id:'GH-'+q.get('id'), plan:co.plan, age:S.child.age||3, second:false}); else $('#coErr').textContent='الدفع ماتمّش. جرّبي تاني أو اختاري طريقة دفع تانية.'; }, 50); } })();
@@ -2587,7 +2740,7 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.fo
 $$('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
 
 /* ---------- router ---------- */
-const PAGES=['checkout','home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','about'];
+const PAGES=['mine','checkout','home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','about'];
 let curPage='home';
 function route(){
   let h = decodeURIComponent(location.hash.slice(1)) || 'home';
@@ -2608,6 +2761,7 @@ function route(){
   if(page==='activity') renderDetail(arg);
   if(page==='mytree'||page==='home') renderTree();
   if(page==='challenge') renderWeek();
+  if(page==='mine') mineView();
   if(page==='checkout'){ $('#coForm').hidden=false; $('#coDone').hidden=true; renderCheckout(); }
   document.title = page==='home' ? 'غرس | كل يوم بذرة' : ((document.querySelector('#p-'+page+' h1')||{}).textContent||'غرس') + ' | غرس';
   if(anchor) anchor.scrollIntoView(); else window.scrollTo(0,0);
