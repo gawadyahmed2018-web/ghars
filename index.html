@@ -219,7 +219,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .billing{display:inline-flex;background:var(--paper);border-radius:999px;padding:6px;gap:4px;box-shadow:var(--shadow-s)}
 .billing button{border:0;background:transparent;border-radius:999px;padding:10px 22px;font-weight:800;min-height:44px}
 .billing button[aria-pressed="true"]{background:var(--green);color:#fff}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:30px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:30px}
 .plan{padding:34px 30px;display:flex;flex-direction:column;gap:10px;position:relative}
 .plan.featured{background:var(--green);color:#fff;transform:translateY(-10px);box-shadow:var(--shadow)}
 .plan .price{margin:8px 0 2px;font-weight:700}
@@ -227,6 +227,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin:10px 0 22px;flex:1}
 .plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
 .plan .flag{position:absolute;top:-15px;inset-inline-end:26px}
+@media (max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.plans{grid-template-columns:1fr}.plan.featured{transform:none}}
 .peek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .peek .pg{background:var(--paper);border-radius:18px;aspect-ratio:3/4;padding:14px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:8px;font-size:13px;overflow:hidden}
@@ -341,6 +342,25 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-cap .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);font-family:var(--display);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
+
+.co-seg{display:inline-flex;background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:4px;gap:4px;align-self:flex-start}
+.co-seg button{border:0;background:none;font:800 15px Tajawal,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.co-seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.mn-kids{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.mn-kid{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px 5px 6px;font:800 15px Tajawal,sans-serif;cursor:pointer;color:var(--ink)}
+.mn-kid .face{width:34px;height:34px}
+.mn-kid[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
+.mn-add{display:grid;grid-template-columns:1fr 120px 110px auto;gap:8px;background:#fff;border-radius:20px;padding:12px;margin-bottom:14px}
+.mn-sib{border-bottom:1px dashed var(--line);padding:10px 0}
+.mn-sib:last-child{border:0}
+.mn-sib summary{cursor:pointer;font-weight:800;display:flex;gap:10px;align-items:center;list-style:none}
+.mn-sib summary::-webkit-details-marker{display:none}
+.mn-sib summary .n{width:30px;height:30px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;flex:none;font-family:var(--display)}
+.mn-sib .rl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.mn-sib .rl div{background:var(--cream);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.mn-sib ol{padding-inline-start:20px;font-size:14.5px;display:grid;gap:4px}
+.mn-day.sib{background:var(--sun-soft)}
+@media (max-width:640px){.mn-add{grid-template-columns:1fr 1fr}.mn-sib .rl{grid-template-columns:1fr}}
 
 /* my plan */
 .mn-gate{padding:40px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:760px;margin:10px auto}
@@ -840,13 +860,15 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
       <div class="row-btns"><a class="btn btn-green" href="#checkout" data-plan="m">اشتركي بـ٩٩ جنيه أول شهر</a><button class="btn btn-ghost" id="mineDemoBtn" type="button">شوفي شكلها (عرض تجريبي)</button></div>
     </div>
     <div id="mineDash" hidden>
-      <div class="demo-bar" id="mineDemoBar">🧪 <b>عرض تجريبي:</b> بنعرض باقة يناير ٢٠٢٧ كأن النهارده <b id="mineToday"></b>. مع الإطلاق كل ده هيبقى على حساب الأم الحقيقي.</div>
+      <div class="demo-bar" id="mineDemoBar">🧪 <b>عرض تجريبي:</b> بنعرض باقة يناير ٢٠٢٧ كأن النهارده <b id="mineToday"></b>. مع الإطلاق كل ده هيبقى على حساب الأم الحقيقي. <span class="co-seg" id="mnDemoType" style="vertical-align:middle;margin-inline-start:6px"><button type="button" data-demo-type="c">باقة طفل</button><button type="button" data-demo-type="f">باقة العيلة</button></span></div>
+      <div class="mn-kids" id="mnKids"></div><div id="mnAddWrap"></div>
       <div class="mn-hero" id="mnHero"></div>
       <div class="mn-stats" id="mnStats"></div>
       <div class="mn-grid">
         <div class="mn-col">
           <div class="card mn-today" id="mnToday"></div>
           <div class="card mn-box"><div class="mn-head"><h2 class="ttl">خطة الشهر</h2><span class="muted" id="mnPlanNote"></span></div><div id="mnPlan"></div></div>
+          <div class="card mn-box" id="mnSibsBox" hidden><div class="mn-head"><h2 class="ttl">أنشطة الإخوات 👫</h2><span class="muted">٤ في الشهر، الكبير مساعد ماما</span></div><div id="mnSibs"></div></div>
           <div class="card mn-box"><div class="mn-head"><h2 class="ttl">تقرير الشهر لحد دلوقتي</h2><span class="muted">التقرير الكامل بيوصلك آخر الشهر</span></div><div id="mnReport"></div></div>
         </div>
         <aside class="mn-col">
@@ -871,14 +893,14 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
         <h1 class="ttl" style="font-size:clamp(30px,5vw,44px)">خطوة واحدة وتبدئي 🌱</h1>
         <p class="muted">بيانات بسيطة، والدفع بيتم في صفحة Paymob الآمنة.</p>
         <h3 class="co-h">١. الباقة</h3>
-        <div class="co-opts" id="coPlans"></div>
-        <label class="co-check"><input type="checkbox" id="coSecond"> <span>عندي طفل تاني (خصم ٣٠٪ على باقته)</span></label>
+        <div class="co-opts" id="coTypes"></div>
+        <div class="co-seg" id="coBills" role="radiogroup" aria-label="مدة الاشتراك"><button type="button" data-co-bill="m">شهري</button><button type="button" data-co-bill="y">سنوي (شهرين هدية)</button></div>
         <h3 class="co-h">٢. بياناتك</h3>
         <div class="form-grid">
           <div><label for="coName">اسمك</label><input id="coName" class="input" autocomplete="name" required></div>
           <div><label for="coPhone">رقم الموبايل</label><input id="coPhone" class="input" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required></div>
           <div><label for="coEmail">الإيميل (بيوصلك عليه الإيصال)</label><input id="coEmail" class="input" type="email" autocomplete="email" required></div>
-          <div><label for="coAge">سن طفلك</label><select id="coAge" class="input"><option value="2">سنتين</option><option value="3">٣ سنين</option><option value="4">٤ سنين</option><option value="5">٥ سنين</option></select></div>
+          <div><label for="coAge" id="coAgeLbl">سن طفلك</label><select id="coAge" class="input"><option value="2">سنتين</option><option value="3">٣ سنين</option><option value="4">٤ سنين</option><option value="5">٥ سنين</option></select></div>
         </div>
         <h3 class="co-h">٣. طريقة الدفع</h3>
         <div class="co-opts" id="coMethods"></div>
@@ -1943,6 +1965,73 @@ const SOLO = {
  shadowstory:'يحكي لنفسه حكاية بالكشاف تحت البطانية.',
  backletters:'يرسم حروف على كف عروسته.',
 };
+
+/* Siblings curriculum: 4 activities a month that two kids (different ages) do together.
+   big = role of the older child, small = role of the younger. */
+const SIB_YEAR = [
+ {m:'يناير', theme:'أنا وجسمي', acts:[
+  {id:'sib-mirror', t:'مرايتي الصغيرة', d:'الكبير يعمل حركة، والصغير يقلّدها زي المراية.', min:10,
+   tools:['مكان فاضي في الصالة'],
+   big:'هو «القائد»: يختار حركة سهلة ويعملها بالراحة علشان أخوه يلحقه.',
+   small:'هو «المراية»: يقلّد الحركة، ولو عرف يسمّي الجزء اللي اتحرك (إيد، رجل، راس) يبقى بطل.',
+   steps:['يقفوا قصاد بعض.','الكبير يرفع إيده أو يلمس راسه بالراحة، والصغير يقلّد.','بعد ٥ حركات يبدّلوا: الصغير يبقى القائد.','آخر جولة: حركة مضحكة، والكل يضحك.'],
+   gap:'لو الفرق سنة واحدة: يبدّلوا الأدوار كل حركة. لو الفرق كبير: الكبير يفضل القائد معظم الوقت.', safe:'—'},
+  {id:'sib-trace', t:'نرسم بعض', d:'كل واحد ينام على ورقة كبيرة، والتاني يرسم حدود جسمه.', min:15,
+   tools:['ورق كبير أو كرتون','قلم ماركر','ألوان'],
+   big:'يرسم حدود جسم الصغير بالماركر، ويكتب أسامي أجزاء الجسم.',
+   small:'يلوّن رسمة أخوه ويحط عينين وبُق.',
+   steps:['الصغير ينام على الورقة، والكبير يرسم حواليه بالراحة.','يبدّلوا لو الورقة كفاية، أو ماما ترسم الكبير.','يلوّنوا الرسمتين.','يعلّقوهم جنب بعض: «إحنا الاتنين».'],
+   gap:'لو الصغير أقل من ٣: ماما ترسم معاه، والكبير يلوّن.', safe:'الماركر بعيد عن الوش.'},
+  {id:'sib-doctor', t:'الدكتور الصغير', d:'الكبير دكتور، والصغير عيّان بيتكشف عليه.', min:10,
+   tools:['معلقة (سماعة)','ورق (روشتة)','شريط لاصق (بلاستر)'],
+   big:'الدكتور: يكشف ويسأل «بيوجعك فين؟» ويكتب أو يرسم الروشتة.',
+   small:'العيّان: يشاور على المكان اللي «بيوجعه» ويقول اسمه.',
+   steps:['اعملوا عيادة بكرسيين.','الصغير يدخل ويقول «بطني بتوجعني».','الكبير يكشف بالمعلقة، ويحط بلاستر.','يبدّلوا، والعروسة تبقى عيّانة كمان.'],
+   gap:'مع سنتين: يكفي الصغير يشاور على الجزء وإنتِ تقولي اسمه.', safe:'—'},
+  {id:'sib-wash', t:'سباق الإيد النضيفة', d:'الكبير يعلّم الصغير يغسل إيده بأغنية، ويعملوا جدول نجوم.', min:10,
+   tools:['حوض وصابون','ورقة وألوان للجدول'],
+   big:'المعلّم: يغسل إيده خطوة خطوة ويغنّي، ويحط نجمة لأخوه في الجدول.',
+   small:'يقلّد الخطوات، ويلزق النجمة بنفسه.',
+   steps:['اتفقوا على أغنية قصيرة مدتها ٢٠ ثانية.','الكبير يوري: صابون، بين الصوابع، ضهر الإيد، نشطف.','الصغير يقلّد والكل يغنّي.','جدول الأسبوع: نجمة لكل مرة غسلوا فيها لوحدهم.'],
+   gap:'—', safe:'مية دافية مش سخنة.'},
+ ]},
+ {m:'فبراير', theme:'رمضان في بيتنا', acts:[
+  {id:'sib-lantern', t:'فانوس الإخوات', d:'فانوس واحد يعملوه سوا من كوباية وورق ملوّن.', min:15,
+   tools:['كوباية ورق','ورق ملوّن','لاصق','مقص أطفال','كشاف صغير أو شمعة LED'],
+   big:'يقص الشبابيك والأشكال بمقص الأطفال.',
+   small:'يلزق الأشكال ويختار الألوان.',
+   steps:['الكبير يقص مربعات ونجوم.','الصغير يلزقهم على الكوباية.','يحطوا الكشاف جوّه ويطفّوا النور.','يغنّوا «وحوي يا وحوي» سوا.'],
+   gap:'مع سنتين: ماما تحط اللاصق والصغير يدوس على الشكل.', safe:'شمعة LED بس، مافيش نار.'},
+  {id:'sib-goodbox', t:'صندوق الخير', d:'كل واحد يختار لعبة أو هدوم يهديها، ويزيّنوا الصندوق سوا.', min:15,
+   tools:['كرتونة','ألوان','لعب وهدوم مش مستخدمة'],
+   big:'يكتب كارت «من الإخوات» ويشرح لأخوه ليه بنهادي.',
+   small:'يختار حاجة واحدة بنفسه ويحطها في الصندوق.',
+   steps:['اتكلموا: مين ممكن يفرح بالحاجات دي؟','كل واحد يختار حاجة.','زيّنوا الصندوق.','سلّموه سوا لحد محتاج أو لجمعية.'],
+   gap:'—', safe:'—'},
+  {id:'sib-cannon', t:'مدفع الإفطار', d:'لعبة عدّ تنازلي قبل الأذان: مين يجهّز الحاجة أسرع.', min:10,
+   tools:['حاجات سهلة: تمر، فوط، كوبايات بلاستيك'],
+   big:'يعدّ من ١٠ لـ١ بصوت عالي ويوزّع المهام.',
+   small:'يجيب الحاجة المطلوبة ويحطها على السفرة.',
+   steps:['قبل الأذان بربع ساعة: «المدفع جاي!».','الكبير يقول «هات التمر!» ويعدّ.','الصغير يجري يجيبه.','عند «بوووم!» الكل يقعد على السفرة.'],
+   gap:'—', safe:'من غير جري جنب الأكل السخن.'},
+  {id:'sib-iftar', t:'سفرة الفطار', d:'الإخوات مسؤولين عن ترتيب سفرة يوم كامل.', min:15,
+   tools:['أطباق بلاستيك','معالق','فوط','كوبايات'],
+   big:'يعدّ كام واحد هياكل ويحط الأطباق.',
+   small:'يحط المعالق والفوط جنب كل طبق.',
+   steps:['عدّوا العيلة.','الكبير يرص الأطباق.','الصغير يحط المعلقة والفوطة.','العيلة كلها تشكرهم قبل الأكل.'],
+   gap:'—', safe:'من غير سكاكين أو إزاز.'},
+ ]},
+ {m:'مارس', theme:'عيلتي', titles:['كارت ماما من الاتنين','شجرة العيلة','مين في الصورة؟','عرض مسرحي للعيلة']},
+ {m:'أبريل', theme:'الربيع والزرع', titles:['نزرع سوا ونسقي لبعض','صيد الحشرات بالعدسة','لوحة الورد','نزهة في البلكونة']},
+ {m:'مايو', theme:'الحيوانات حوالينا', titles:['حديقة حيوانات البيت','بيض شم النسيم','مين صوته كده؟','بيت العصفورة']},
+ {m:'يونيو', theme:'المية والبحر', titles:['محطة غسيل العرايس','نقل المية بالإسفنج','مراكب ورق','رسم بالمية على البلاط']},
+ {m:'يوليو', theme:'مطبخنا الصغير', titles:['شيف ومساعد','سلطة الألوان','عجينة الإخوات','كوكتيل فواكه']},
+ {m:'أغسطس', theme:'المواصلات والسفر', titles:['قطر الكراتين','إشارة المرور','خريطة الكنز','شنطة السفر']},
+ {m:'سبتمبر', theme:'رايح الحضانة', titles:['مدرسة البيت','الطابور الصباحي','شنطتي وشنطتك','حروف أسامينا']},
+ {m:'أكتوبر', theme:'بلدي مصر', titles:['الهرم بالمكعبات','النيل والمركب','ألعاب زمان','علم مصر بالبصمات']},
+ {m:'نوفمبر', theme:'الطقس والمطر', titles:['مذيع النشرة والمصوّر','سحابة في كوباية','الطيارة الورق','كبسولة المطر']},
+ {m:'ديسمبر', theme:'الشتا والنجوم', titles:['خيمة البطانية','حكاية الكشاف','سما في علبة','كتاب الإخوات']},
+];
 </script>
 <script>
 {
@@ -2542,11 +2631,16 @@ function renderPlans(){
   <div class="card plan"><b class="ttl" style="font-size:26px">مجاني</b><p class="muted">باب الدخول لغرس</p><div class="price"><span class="ttl">ببلاش</span></div>
     <ul>${li(['نشاط كل يوم على قناة الواتساب','مكتبة الأنشطة كاملة على الموقع','الفيديوهات وتحدّي الأسبوع','شجرة طفلك والمفضّلة','٤ أوراق طباعة مجانية'],'var(--green)')}</ul>
     <a class="btn btn-ghost" href="#" data-toast="هنا هيتحط رابط قناة واتساب غرس">تابعي القناة</a></div>
-  <div class="card plan featured"><span class="chip flag" style="background:var(--sun)">الأكتر طلبًا</span><b class="ttl" style="font-size:26px">باقة الشهر</b><p style="color:var(--green-soft)">شهر كامل جاهز لطفلك</p>
+  <div class="card plan featured"><span class="chip flag" style="background:var(--sun)">الأكتر طلبًا</span><b class="ttl" style="font-size:26px">باقة طفل</b><p style="color:var(--green-soft)">شهر كامل جاهز لطفلك</p>
     <div class="price"><span class="ttl">${m?'١٤٩':'١٬٤٩٠'}</span> جنيه / ${m?'شهر':'سنة'}</div>
     <p style="color:var(--sun-soft);font-weight:800;margin-top:-4px">${m?'عرض الإطلاق: أول شهر بـ٩٩ جنيه':'يعني حوالي ١٢٤ جنيه في الشهر'}</p>
     <ul>${li(['٣٠ نشاط متخطّطين يوم بيوم','مرتّبين حسب سن طفلك','قايمة أدوات الشهر من أول يوم','أوراق طباعة جديدة كل شهر','تحدّي الشهر وشهادة لطفلك'],'var(--sun)')}</ul>
     <a class="btn btn-sun" href="#checkout" data-plan="${m?'m':'y'}">اشتري باقة ${m?'الشهر':'السنة'}</a></div>
+  <div class="card plan"><span class="chip flag" style="background:var(--sky-soft);color:var(--ink)">للإخوات</span><b class="ttl" style="font-size:26px">باقة العيلة</b><p class="muted">لحد ٣ أطفال في البيت</p>
+    <div class="price"><span class="ttl">${m?'١٩٩':'١٬٩٩٠'}</span> جنيه / ${m?'شهر':'سنة'}</div>
+    <p style="color:var(--green);font-weight:800;margin-top:-4px">${m?'عرض الإطلاق: أول شهر بـ١٤٩ جنيه':'يعني حوالي ١٦٦ جنيه في الشهر'}</p>
+    <ul>${li(['كل اللي في باقة الطفل','نفس النشاط بنسخة لكل سن','٤ أنشطة إخوات كل شهر','شجرة وتقرير وشهادة لكل طفل باسمه','حكايات عن المشاركة والغيرة'],'var(--green)')}</ul>
+    <a class="btn btn-green" href="#checkout" data-plan="f${m?'m':'y'}">اشتري باقة العيلة</a></div>
   <div class="card plan"><span class="chip flag" style="background:var(--clay-soft);color:var(--clay)">للحضانات</span><b class="ttl" style="font-size:26px">باقة الفصل</b><p class="muted">لحضانة أو مدرسة</p>
     <div class="price"><span class="ttl">٤٩٩</span> جنيه / فصل / شهر</div>
     <ul>${li(['أنشطة جماعية لكل يوم','خطة أسبوعية للمعلمة','أوراق طباعة للفصل كله','خصم على التعاقد السنوي'],'var(--green)')}</ul>
@@ -2558,7 +2652,7 @@ renderPlans();
 $('#peek').innerHTML = [['ابدئي هنا','var(--green)','#fff'],['اليوم ١','var(--green)','#fff'],['قايمة الأدوات','var(--sun)','var(--ink)'],['الشهادة','var(--clay)','#fff']].map(([t,bg,fg],i)=>`<div class="pg"><div class="hd" style="background:${bg};color:${fg}">${t}</div>${i===3?`<div style="flex:1;border:4px solid var(--sun);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center"><b class="ttl" style="font-size:18px">البطل الصغير</b><div class="ln" style="width:70%"></div></div>`:'<div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:55%"></div>'}</div>`).join('');
 $('#buySteps').innerHTML = [['اختاري الباقة وسن طفلك','شهر ولا سنة، ولأي سن.'],['ادفعي أونلاين','بالكارت أو المحفظة أو فوري، عن طريق Paymob.'],['هتوصلك رسالة تأكيد','على الإيميل والواتساب في نفس اللحظة.'],['استلمي باقتك','لينك فيه أنشطة الشهر وأوراق الطباعة.']]
   .map(([t,d],i)=>`<div style="background:var(--cream);border-radius:22px;padding:20px"><span class="ttl" style="display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--sun);align-items:center;justify-content:center;font-size:20px">${toAr(i+1)}</span><b style="display:block;margin-top:8px">${t}</b><p class="muted" style="font-size:15px">${d}</p></div>`).join('');
-$('#planFaq').innerHTML = faqHtml([['هو اشتراك بيتجدد لوحده؟','لأ. كل شهر بتشتري الباقة بنفسك لو حبيتي تكمّلي، ومفيش أي خصم تلقائي.'],['عندي طفلين في سنّين مختلفين؟','ابعتيلنا سن الاتنين، وباقة الطفل التاني عليها خصم ٣٠٪.'],['محتاجة طابعة؟','الأنشطة نفسها مش محتاجة طباعة. أوراق الطباعة إضافة، وممكن تطبعيها في أي مكتبة.'],['لو الباقة معجبتنيش؟','كلّمينا على الواتساب خلال ٧ أيام وقوليلنا إيه اللي معجبكيش. هدفنا إن طفلك يستمتع.']]);
+$('#planFaq').innerHTML = faqHtml([['هو اشتراك بيتجدد لوحده؟','لأ. كل شهر بتشتري الباقة بنفسك لو حبيتي تكمّلي، ومفيش أي خصم تلقائي.'],['عندي أكتر من طفل؟','اختاري «باقة العيلة» بـ١٩٩ في الشهر لحد ٣ أطفال: نفس النشاط بنسخة لكل سن، و٤ أنشطة إخوات كل شهر، وشجرة وشهادة لكل طفل باسمه.'],['محتاجة طابعة؟','الأنشطة نفسها مش محتاجة طباعة. أوراق الطباعة إضافة، وممكن تطبعيها في أي مكتبة.'],['لو الباقة معجبتنيش؟','كلّمينا على الواتساب خلال ٧ أيام وقوليلنا إيه اللي معجبكيش. هدفنا إن طفلك يستمتع.']]);
 
 
 
@@ -2584,73 +2678,107 @@ function buildPlan(age){
   });
   return weeks;
 }
+function mineKids(isFam){
+  const kids = [Object.assign({}, S.child, {name: S.child.name || 'طفلك', age: Math.min(5, Math.max(2, S.child.age || 3))})].concat((S.kids || []).map(k => Object.assign({}, k)));
+  if (isFam && kids.length < 2 && S.demoSub) kids.push({name: kids[0].age <= 3 ? 'مريم' : 'آدم', age: kids[0].age <= 3 ? 5 : 2, g: kids[0].age <= 3 ? 'g' : 'b', demo: true});
+  return kids;
+}
+const doneMapOf = i => i === 0 ? S.done : (((S.kd = S.kd || {})[i]) || (S.kd[i] = {}));
 function mineView(){
   const show = !!S.order || !!S.demoSub;
   $('#mineGate').hidden = show; $('#mineDash').hidden = !show;
   if (!show) return;
-  const age = Math.min(5, Math.max(2, S.child.age || 3)), nm = kidName(), plan = buildPlan(age);
+  const isFam = S.demoSub ? S.demoType === 'f' : (S.order && S.order.plan && S.order.plan[0] === 'f');
+  const kids = mineKids(isFam), idx = Math.min(S.kidIdx || 0, kids.length - 1), kid = kids[idx];
+  const age = kid.age, nm = kid.name, Gk = (b, g) => kid.g === 'g' ? g : b, DM = doneMapOf(idx);
+  const plan = buildPlan(age);
   const all = plan.flatMap(w => w.days), today = all.find(d => d.date === DEMO_TODAY) || all.at(0);
-  const isDone = d => !!S.done[d.a.id], doneN = all.filter(isDone).length;
+  const isDone = d => !!DM[d.a.id], doneN = all.filter(isDone).length;
   let streak = 0; for (const d of all.filter(d => d.date <= DEMO_TODAY).reverse()) { if (isDone(d)) streak++; else if (d.date < DEMO_TODAY) break; }
   const bySk = {}; all.filter(isDone).forEach(d => { bySk[d.a.s] = (bySk[d.a.s] || 0) + 1; });
   const top = Object.entries(bySk).sort((p, q) => q[1] - p[1]).at(0);
-  $('#mineDemoBar').hidden = !!S.order && !S.order.demo && !S.demoSub;
+  $('#mineDemoBar').hidden = !S.demoSub && !(S.order && S.order.demo);
+  $('#mnDemoType').hidden = !S.demoSub;
+  $$('[data-demo-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.demoType === (isFam ? 'f' : 'c')));
   $('#mineToday').textContent = `${today.wd} ${toAr(today.day)} يناير`;
-  $('#mnHero').innerHTML = `${kidFace(S.child.g)}<div><span style="font-weight:800;color:var(--sun)">باقة ${MONTH.name}</span><h1 class="ttl">${MONTH.theme}</h1><div class="chips" style="margin-top:8px"><span class="chip">${esc(nm)}</span><span class="chip">مرحلة ${stageOf(age)} سنين</span><span class="chip">٢٠ نشاط</span></div></div><span class="theme">${MONTH.icon}</span>`;
+  $('#mnKids').innerHTML = isFam ? kids.map((k, i) => `<button type="button" class="mn-kid" data-kid="${i}" aria-pressed="${i === idx}">${kidFace(k.g)}${esc(k.name)}، ${toAr(k.age)} ${k.age > 2 ? 'سنين' : 'سنين'}</button>`).join('') + (kids.filter(k => !k.demo).length < 3 ? `<button type="button" class="btn btn-ghost btn-sm" id="mnAddBtn">+ ضيفي طفل</button>` : '') : '';
+  $('#mnHero').innerHTML = `${kidFace(kid.g)}<div><span style="font-weight:800;color:var(--sun)">${isFam ? 'باقة العيلة، ' : ''}${MONTH.name}</span><h1 class="ttl">${MONTH.theme}</h1><div class="chips" style="margin-top:8px"><span class="chip">${esc(nm)}</span><span class="chip">مرحلة ${stageOf(age)} سنين</span><span class="chip">٢٠ نشاط${isFam ? ' + ٤ للإخوات' : ''}</span></div></div><span class="theme">${MONTH.icon}</span>`;
   const left = Math.round((Date.UTC(2027, 1, 1) - Date.parse(DEMO_TODAY)) / 864e5);
-  $('#mnStats').innerHTML = [[`${toAr(doneN)}/٢٠`, 'أنشطة الشهر', doneN / 20], [toAr(streak), 'أيام ورا بعض', null], [top ? SERIES[top[0]].label : '—', 'أكتر مهارة اشتغلتوا عليها', null], [toAr(left), `يوم على باقة ${MONTH.next.name}`, null]]
+  $('#mnStats').innerHTML = [[`${toAr(doneN)}/٢٠`, `أنشطة ${esc(nm)} الشهر ده`, doneN / 20], [toAr(streak), 'أيام ورا بعض', null], [top ? SERIES[top[0]].label : '—', 'أكتر مهارة اشتغلتوا عليها', null], [toAr(left), `يوم على باقة ${MONTH.next.name}`, null]]
     .map(([v, l, p]) => `<div class="mn-stat"><b>${v}</b><span>${l}</span>${p !== null ? `<div class="mn-bar"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</div>`).join('');
   const ta = today.a;
-  $('#mnToday').innerHTML = `<div class="tx"><span class="eyebrow">نشاط النهارده لـ${esc(nm)}، ${today.wd} ${toAr(today.day)} يناير</span><h2 class="ttl" style="font-size:32px">${esc(ta.t)}</h2><p class="muted">${esc(ta.d)}</p><div class="chips"><span class="chip">${mins(ta.min)}</span><span class="chip">${SERIES[ta.s].label}</span><span class="chip">${PLACES[ta.place]}</span></div><div class="row-btns" style="justify-content:flex-start;margin-top:6px"><a class="btn btn-green" href="#activity-${ta.id}">يلا نبدأ</a><button class="btn btn-ghost" type="button" data-mn-done="${ta.id}">${S.done[ta.id] ? 'اتعمل ✓' : 'علّمي إنه اتعمل'}</button></div></div><div class="ill">${ILL[SER_ILL[ta.s]]()}</div>`;
-  $('#mnPlanNote').textContent = 'من الأحد للخميس نشاط، والويك إند لعبة عيلة';
-  $('#mnPlan').innerHTML = plan.map((w, wi) => `<div class="mn-week"><h3>الأسبوع ${toAr(wi + 1)} <span class="tag">${w.label}</span></h3><div class="mn-days">${w.days.map(d => `<a class="mn-day ${isDone(d) ? 'done' : ''} ${d.date === DEMO_TODAY ? 'today' : d.date < DEMO_TODAY ? 'past' : 'future'}" href="#activity-${d.a.id}" title="${esc(d.a.t)}"><span class="sk" style="background:${SK_COL[d.a.s]}"></span><span class="d">${d.wd} ${toAr(d.day)}</span><b>${esc(d.a.t)}</b></a>`).join('')}<div class="mn-day wk"><span class="d">الجمعة والسبت</span><b>${w.fam}</b></div></div></div>`).join('');
-  $('#mnReport').innerHTML = `<div class="mn-rep">${Object.keys(SERIES).map(k => { const tot = all.filter(d => d.a.s === k).length, n = bySk[k] || 0; return tot ? `<div class="r"><span>${SERIES[k].label}</span><div class="mn-bar"><i style="width:${Math.round(n / tot * 100)}%;background:${SK_COL[k]}"></i></div><span>${toAr(n)}/${toAr(tot)}</span></div>` : ''; }).join('')}</div><div class="mn-note">${doneN ? `🌱 ${esc(nm)} ${G('عمل','عملت')} ${toAr(doneN)} ${doneN > 2 ? 'أنشطة' : 'نشاط'} لحد دلوقتي${top ? `، وأكتر حاجة ${G('بيحبها','بتحبها')}: ${SERIES[top[0]].label}` : ''}. كمّلي كده!` : `لسه مفيش أنشطة متعلّم عليها. ابدئي بنشاط النهارده، ١٠ دقايق بس.`}</div>`;
-  $('#mnFiles').innerHTML = [['ابدئي هنا','إزاي تستخدمي الباقة، صفحتين','PDF','var(--green-soft)'], ['أنشطة الشهر',`٢٠ نشاط لمرحلة ${stageOf(age)}`,'PDF','var(--sun-soft)'], ['قايمة أدوات الشهر','كل اللي هتحتاجيه من البيت','PDF','var(--sky-soft)'], ['أوراق الطباعة','٦ صفحات تلوين وقص','PDF','var(--clay-soft)']]
+  $('#mnToday').innerHTML = `<div class="tx"><span class="eyebrow">نشاط النهارده لـ${esc(nm)}، ${today.wd} ${toAr(today.day)} يناير</span><h2 class="ttl" style="font-size:32px">${esc(ta.t)}</h2><p class="muted">${esc(ta.d)}</p><div class="chips"><span class="chip">${mins(ta.min)}</span><span class="chip">${SERIES[ta.s].label}</span><span class="chip">${PLACES[ta.place]}</span></div><div class="row-btns" style="justify-content:flex-start;margin-top:6px"><a class="btn btn-green" href="#activity-${ta.id}">يلا نبدأ</a><button class="btn btn-ghost" type="button" data-mn-done="${ta.id}">${DM[ta.id] ? 'اتعمل ✓' : 'علّمي إنه اتعمل'}</button></div></div><div class="ill">${ILL[SER_ILL[ta.s]]()}</div>`;
+  const SIB = SIB_YEAR.at(0).acts;
+  $('#mnPlanNote').textContent = isFam ? 'من الأحد للخميس نشاط، والويك إند نشاط إخوات' : 'من الأحد للخميس نشاط، والويك إند لعبة عيلة';
+  $('#mnPlan').innerHTML = plan.map((w, wi) => `<div class="mn-week"><h3>الأسبوع ${toAr(wi + 1)} <span class="tag">${w.label}</span></h3><div class="mn-days">${w.days.map(d => `<a class="mn-day ${isDone(d) ? 'done' : ''} ${d.date === DEMO_TODAY ? 'today' : d.date < DEMO_TODAY ? 'past' : 'future'}" href="#activity-${d.a.id}" title="${esc(d.a.t)}"><span class="sk" style="background:${SK_COL[d.a.s]}"></span><span class="d">${d.wd} ${toAr(d.day)}</span><b>${esc(d.a.t)}</b></a>`).join('')}${isFam ? `<a class="mn-day wk sib" href="#" data-sib-go="${wi}"><span class="d">الجمعة والسبت 👫</span><b>${esc(SIB.at(wi).t)}</b></a>` : `<div class="mn-day wk"><span class="d">الجمعة والسبت</span><b>${w.fam}</b></div>`}</div></div>`).join('');
+  $('#mnSibsBox').hidden = !isFam;
+  if (isFam) {
+    const byAge = kids.slice().sort((p, q) => q.age - p.age), big = byAge.at(0), small = byAge.at(-1);
+    $('#mnSibs').innerHTML = SIB.map((x, i) => `<details class="mn-sib" id="sib-${i}"${i === 1 ? ' open' : ''}><summary><span class="n">${toAr(i + 1)}</span><span>${esc(x.t)} <small class="muted">(${mins(x.min)})</small></span></summary><p style="margin-top:8px">${esc(x.d)}</p><div class="rl"><div><b>${esc(big.name)} (${big.g === 'g' ? 'الكبيرة' : 'الكبير'}):</b> ${esc(x.big)}</div><div><b>${esc(small.name)} (${small.g === 'g' ? 'الصغيرة' : 'الصغير'}):</b> ${esc(x.small)}</div></div><ol>${x.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol><p class="muted" style="font-size:14px;margin-top:6px">الأدوات: ${x.tools.map(esc).join('، ')}${x.gap !== '—' ? `<br>${esc(x.gap)}` : ''}${x.safe !== '—' ? `<br>⚠️ ${esc(x.safe)}` : ''}</p></details>`).join('');
+  }
+  $('#mnReport').innerHTML = `<div class="mn-rep">${Object.keys(SERIES).map(k => { const tot = all.filter(d => d.a.s === k).length, n = bySk[k] || 0; return tot ? `<div class="r"><span>${SERIES[k].label}</span><div class="mn-bar"><i style="width:${Math.round(n / tot * 100)}%;background:${SK_COL[k]}"></i></div><span>${toAr(n)}/${toAr(tot)}</span></div>` : ''; }).join('')}</div><div class="mn-note">${doneN ? `🌱 ${esc(nm)} ${Gk('عمل', 'عملت')} ${toAr(doneN)} ${doneN > 2 ? 'أنشطة' : 'نشاط'} لحد دلوقتي${top ? `، وأكتر حاجة ${Gk('بيحبها', 'بتحبها')}: ${SERIES[top[0]].label}` : ''}. كمّلي كده!` : `لسه مفيش أنشطة متعلّم عليها لـ${esc(nm)}. ابدئي بنشاط النهارده، ١٠ دقايق بس.`}</div>`;
+  $('#mnFiles').innerHTML = [['ابدئي هنا', 'إزاي تستخدمي الباقة، صفحتين', 'PDF', 'var(--green-soft)'], ['أنشطة الشهر', isFam ? `لمراحل ${[...new Set(kids.map(k => stageOf(k.age)))].join(' و')}` : `٢٠ نشاط لمرحلة ${stageOf(age)}`, 'PDF', 'var(--sun-soft)'], ...(isFam ? [['أنشطة الإخوات', '٤ أنشطة للاتنين سوا', 'PDF', 'var(--sky-soft)']] : []), ['قايمة أدوات الشهر', 'كل اللي هتحتاجيه من البيت', 'PDF', 'var(--sky-soft)'], ['أوراق الطباعة', '٦ صفحات تلوين وقص', 'PDF', 'var(--clay-soft)']]
     .map(([t, d, k, bg]) => `<div class="mn-file"><span class="ic" style="background:${bg}">${k}</span><span><b>${t}</b><small>${d}</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="التحميل هيتفعّل مع أول باقة حقيقية">تحميل</button></div>`).join('');
-  $('#mnChallenge').innerHTML = `<h2 class="ttl mn-h2">تحدّي الشهر 🏅</h2><p><b>«${MONTH.cert}»</b>: في الأسبوع الرابع، ${esc(nm)} ${G('يكمّل','تكمّل')} ٥ أنشطة ورا بعض ${G('وياخد','وتاخد')} شهادة باسمه${S.child.g === 'g' ? 'ا' : ''} وجايزة من ماما.</p><div class="row-btns" style="justify-content:flex-start;margin-top:10px"><a class="btn btn-sun btn-sm" href="#challenge">جهّزي جايزة ماما</a></div>`;
+  $('#mnChallenge').innerHTML = `<h2 class="ttl mn-h2">تحدّي الشهر 🏅</h2><p><b>«${MONTH.cert}»</b>: في الأسبوع الرابع، ${esc(nm)} ${Gk('يكمّل', 'تكمّل')} ٥ أنشطة ورا بعض ${Gk('وياخد', 'وتاخد')} شهادة باسم${Gk('ه', 'ها')} وجايزة من ماما.${isFam ? ' وكل طفل في البيت ليه شهادته.' : ''}</p><div class="row-btns" style="justify-content:flex-start;margin-top:10px"><a class="btn btn-sun btn-sm" href="#challenge">جهّزي جايزة ماما</a></div>`;
   $('#mnCommunity').innerHTML = `<div class="mn-file"><span class="ic" style="background:var(--green-soft)">💬</span><span><b>جروب المشتركين</b><small>صور، وأسئلة، وسؤال الأسبوع</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="هنا هيتحط رابط جروب المشتركين">ادخلي</button></div><div class="mn-file"><span class="ic" style="background:var(--sun-soft)">🎥</span><span><b>لايف الأهل الشهري</b><small>الخميس ٢٨ يناير، ٩ بالليل</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="هنفكّرك قبلها بيوم">فكّريني</button></div>`;
   $('#mnMonths').innerHTML = [[MONTH.next.icon, `${MONTH.next.name}: ${MONTH.next.theme}`, `بتوصلك يوم ${MONTH.next.ready}`], ['💐', 'مارس: عيلتي', 'عيد الفطر وعيد الأم'], ['🌷', 'أبريل: الربيع والزرع', 'تجارب برّه البيت']]
     .map(([i, t, s]) => `<div class="mn-month"><span class="ic">${i}</span><span><b>${t}</b><small>${s}</small></span></div>`).join('');
-  const o = S.order || {plan:'m', at:Date.parse('2027-01-01'), id:'GH-DEMO'};
-  const yearly = o.plan === 'y';
-  $('#mnSub').innerHTML = `<div class="mn-sub"><div class="co-line"><span>الباقة</span><b>${yearly ? 'باقة السنة' : 'باقة الشهر'}</b></div><div class="co-line"><span>رقم الطلب</span><b>${esc(o.id)}</b></div><div class="co-line"><span>${yearly ? 'بتنتهي في' : 'الباقة الجاية'}</span><b>${yearly ? '٣١ ديسمبر ٢٠٢٧' : '١ فبراير، ١٤٩ جنيه'}</b></div><div class="co-line"><span>الدفع</span><b>عن طريق Paymob</b></div>
-    <div class="btns">${yearly ? '' : '<a class="btn btn-sun" href="#checkout" data-plan="y">حوّلي للسنوي ووفّري شهرين</a>'}<button class="btn btn-ghost" type="button" data-toast="هنضيف الطفل التاني بخصم ٣٠٪ من صفحة الدفع">ضيفي طفل تاني (خصم ٣٠٪)</button><button class="btn btn-ghost" type="button" id="mnCancelBtn">إيقاف أو إلغاء</button></div>
-    <div class="mn-cancel" id="mnCancel" hidden><b>قبل ما تمشي 💚</b><span class="muted">ممكن توقفي الاشتراك شهر وترجعي بعده، وشجرة ${esc(nm)} هتفضل زي ما هي.</span><button class="btn btn-green btn-sm" type="button" data-toast="اتوقّف شهر، وهنفكّرك قبل ما يرجع">وقّفي شهر بس</button><button class="btn btn-ghost btn-sm" type="button" data-toast="اتلغى التجديد. باقتك شغالة لآخر الشهر">ألغي التجديد</button></div></div>`;
+  const o = S.order && !S.demoSub ? S.order : {plan: isFam ? 'fm' : 'm', id: 'GH-DEMO'};
+  const yearly = o.plan.slice(-1) === 'y', fam = o.plan[0] === 'f', pr = CO_PRICES[fam ? 'f' : 'c'][yearly ? 'y' : 'm'].price;
+  $('#mnSub').innerHTML = `<div class="mn-sub"><div class="co-line"><span>الباقة</span><b>${planName(o.plan)}</b></div><div class="co-line"><span>رقم الطلب</span><b>${esc(o.id)}</b></div><div class="co-line"><span>${yearly ? 'بتنتهي في' : 'الباقة الجاية'}</span><b>${yearly ? '٣١ ديسمبر ٢٠٢٧' : `١ فبراير، ${toAr(pr)} جنيه`}</b></div><div class="co-line"><span>الدفع</span><b>عن طريق Paymob</b></div>
+    <div class="btns">${yearly ? '' : `<a class="btn btn-sun" href="#checkout" data-plan="${fam ? 'fy' : 'y'}">حوّلي للسنوي ووفّري شهرين</a>`}${fam ? '' : '<a class="btn btn-ghost" href="#checkout" data-plan="fm">عندك أكتر من طفل؟ حوّلي لباقة العيلة</a>'}<button class="btn btn-ghost" type="button" id="mnCancelBtn">إيقاف أو إلغاء</button></div>
+    <div class="mn-cancel" id="mnCancel" hidden><b>قبل ما تمشي 💚</b><span class="muted">ممكن توقفي الاشتراك شهر وترجعي بعده، وشجرة ${esc(kids.at(0).name)} هتفضل زي ما هي.</span><button class="btn btn-green btn-sm" type="button" data-toast="اتوقّف شهر، وهنفكّرك قبل ما يرجع">وقّفي شهر بس</button><button class="btn btn-ghost btn-sm" type="button" data-toast="اتلغى التجديد. باقتك شغالة لآخر الشهر">ألغي التجديد</button></div></div>`;
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#mineDemoBtn')) { S.demoSub = 1; save(); mineView(); scrollTo(0, 0); return; }
   if (e.target.closest('#mnCancelBtn')) { $('#mnCancel').hidden = !$('#mnCancel').hidden; return; }
-  const b = e.target.closest('[data-mn-done]'); if (b) { const id = b.dataset.mnDone; if (S.done[id]) delete S.done[id]; else S.done[id] = Date.now(); save(); mineView(); toast(S.done[id] ? 'ورقة جديدة في الشجرة 🌱' : 'اتشال'); }
+  const dt = e.target.closest('[data-demo-type]'); if (dt) { S.demoType = dt.dataset.demoType; S.kidIdx = 0; save(); mineView(); return; }
+  const kb = e.target.closest('[data-kid]'); if (kb) { S.kidIdx = +kb.dataset.kid; save(); mineView(); return; }
+  const sg = e.target.closest('[data-sib-go]'); if (sg) { e.preventDefault(); const d = $('#sib-' + sg.dataset.sibGo); if (d) { d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'center'}); } return; }
+  if (e.target.closest('#mnAddBtn')) { $('#mnAddWrap').innerHTML = $('#mnAddWrap').innerHTML ? '' : `<form class="mn-add" id="mnAddForm"><input class="input" id="mnAddName" placeholder="اسم الطفل" maxlength="20" required><select class="input" id="mnAddAge"><option value="2">سنتين</option><option value="3">٣ سنين</option><option value="4">٤ سنين</option><option value="5">٥ سنين</option></select><select class="input" id="mnAddG"><option value="b">ولد</option><option value="g">بنت</option></select><button class="btn btn-green btn-sm" type="submit">ضيفي</button></form>`; return; }
+  const b = e.target.closest('[data-mn-done]'); if (b) { const DM = doneMapOf(Math.min(S.kidIdx || 0, mineKids(true).length - 1)); const id = b.dataset.mnDone; if (DM[id]) delete DM[id]; else DM[id] = Date.now(); save(); mineView(); toast(DM[id] ? 'ورقة جديدة في الشجرة 🌱' : 'اتشال'); }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'mnAddForm') return; e.preventDefault();
+  const name = $('#mnAddName').value.trim(); if (!name) return;
+  S.kids = (S.kids || []).concat([{name, age: +$('#mnAddAge').value, g: $('#mnAddG').value}]).slice(0, 2);
+  S.kidIdx = S.kids.length; save(); $('#mnAddWrap').innerHTML = ''; mineView(); toast(`أهلًا يا ${name} 🌱`);
 });
 
 /* ---------- checkout (Paymob) ---------- */
 /* mode 'demo' = simulated; 'live' = calls PAY.endpoint (server creates the Paymob intention) then redirects to Paymob Unified Checkout */
 const PAY = {mode:'demo', endpoint:'', publicKey:''};
-const CO_PLANS = {m:{name:'باقة الشهر', first:99, price:149, note:'عرض الإطلاق: أول شهر بـ٩٩، وبعدها ١٤٩ في الشهر'}, y:{name:'باقة السنة', first:1490, price:1490, note:'يعني حوالي ١٢٤ جنيه في الشهر، وشهرين هدية'}};
+const CO_PRICES = {c:{m:{first:99, price:149}, y:{first:1490, price:1490}}, f:{m:{first:149, price:199}, y:{first:1990, price:1990}}};
+const CO_TYPES = {c:['باقة طفل','لطفل واحد'], f:['باقة العيلة','لحد ٣ أطفال، ومعاها أنشطة الإخوات']};
 const CO_METHODS = {card:['كارت بنك','فيزا، ماستركارد، ميزة'], wallet:['محفظة موبايل','فودافون كاش، أورانج، اتصالات، وي'], kiosk:['فوري أو أمان','ادفعي كاش في أقرب منفذ بكود']};
-const co = {plan:'m', method:'card'};
-const coTotal = () => { const p = CO_PLANS[co.plan]; const base = p.first; return base + ($('#coSecond').checked ? Math.round(base*0.7) : 0); };
+const co = {type:'c', bill:'m', method:'card'};
+const planCode = () => (co.type === 'f' ? 'f' : '') + co.bill;
+const planName = code => (code && code[0] === 'f' ? 'باقة العيلة' : 'باقة طفل') + (code && code.slice(-1) === 'y' ? ' (سنوي)' : '');
+const coTotal = () => CO_PRICES[co.type][co.bill].first;
 function renderCheckout(){
   $('#payDemoBar').hidden = PAY.mode !== 'demo';
-  $('#coPlans').innerHTML = Object.entries(CO_PLANS).map(([k,p])=>`<button type="button" class="co-opt" role="radio" aria-checked="${co.plan===k}" data-co-plan="${k}"><span class="dot"></span><span><b>${p.name}</b><small>${p.note}</small></span><span class="pr">${toAr(p.first.toLocaleString('en-US')).replace(',','٬')} ج</span></button>`).join('');
-  $('#coMethods').innerHTML = Object.entries(CO_METHODS).map(([k,[n,d]])=>`<button type="button" class="co-opt" role="radio" aria-checked="${co.method===k}" data-co-method="${k}"><span class="dot"></span><span><b>${n}</b><small>${d}</small></span></button>`).join('');
-  const p = CO_PLANS[co.plan], two = $('#coSecond').checked, base = p.first, tot = coTotal();
   const f = n => toAr(n.toLocaleString('en-US')).replace(',','٬') + ' ج';
-  $('#coSum').innerHTML = `<div class="co-line"><span>${p.name}${co.plan==='m'?' (أول شهر)':''}</span><b>${f(base)}</b></div>${two?`<div class="co-line"><span>الطفل التاني (خصم ٣٠٪)</span><b>${f(Math.round(base*0.7))}</b></div>`:''}<div class="co-line total"><span>الإجمالي</span><span>${f(tot)}</span></div>`;
+  $('#coTypes').innerHTML = Object.entries(CO_TYPES).map(([k,[n,d]])=>{ const p=CO_PRICES[k][co.bill]; return `<button type="button" class="co-opt" role="radio" aria-checked="${co.type===k}" data-co-type="${k}"><span class="dot"></span><span><b>${n}</b><small>${d}</small></span><span class="pr">${f(p.first)}</span></button>`; }).join('');
+  $$('[data-co-bill]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.coBill===co.bill));
+  $('#coMethods').innerHTML = Object.entries(CO_METHODS).map(([k,[n,d]])=>`<button type="button" class="co-opt" role="radio" aria-checked="${co.method===k}" data-co-method="${k}"><span class="dot"></span><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+  const p = CO_PRICES[co.type][co.bill], tot = coTotal();
+  const note = co.bill==='m' ? `عرض الإطلاق لأول شهر، وبعدها ${f(p.price)} في الشهر` : `يعني حوالي ${f(Math.round(p.price/12))} في الشهر`;
+  $('#coSum').innerHTML = `<div class="co-line"><span>${planName(planCode())}${co.bill==='m'?' (أول شهر)':''}</span><b>${f(tot)}</b></div><div class="co-line" style="font-size:14px;color:var(--muted)"><span>${note}</span></div><div class="co-line total"><span>الإجمالي</span><span>${f(tot)}</span></div>`;
+  $('#coAgeLbl').textContent = co.type==='f' ? 'سن الطفل الأول (وتضيفي إخواته في باقتي)' : 'سن طفلك';
   $('#coPay').textContent = `ادفعي ${f(tot)}`;
   if (S.child.age && !$('#coAge').dataset.touched) $('#coAge').value = String(Math.min(5, Math.max(2, S.child.age)));
 }
-$('#coPlans').addEventListener('click', e => { const b=e.target.closest('[data-co-plan]'); if(b){ co.plan=b.dataset.coPlan; renderCheckout(); } });
+$('#coTypes').addEventListener('click', e => { const b=e.target.closest('[data-co-type]'); if(b){ co.type=b.dataset.coType; renderCheckout(); } });
+$('#coBills').addEventListener('click', e => { const b=e.target.closest('[data-co-bill]'); if(b){ co.bill=b.dataset.coBill; renderCheckout(); } });
 $('#coMethods').addEventListener('click', e => { const b=e.target.closest('[data-co-method]'); if(b){ co.method=b.dataset.coMethod; renderCheckout(); } });
-$('#coSecond').addEventListener('change', renderCheckout);
 $('#coAge').addEventListener('change', e => { e.target.dataset.touched = 1; });
-document.addEventListener('click', e => { const b=e.target.closest('[data-plan]'); if(b) co.plan=b.dataset.plan; });
+document.addEventListener('click', e => { const b=e.target.closest('[data-plan]'); if(b){ const v=b.dataset.plan; co.type = v[0]==='f' ? 'f' : 'c'; co.bill = v.slice(-1)==='y' ? 'y' : 'm'; } });
 $('#payForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name=$('#coName').value.trim(), phone=$('#coPhone').value.replace(/\s|-/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)), email=$('#coEmail').value.trim();
   const err = !name ? 'اكتبي اسمك.' : !/^01[0125]\d{8}$/.test(phone) ? 'رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ01.' : !/^\S+@\S+\.\S+$/.test(email) ? 'اكتبي إيميل صحيح علشان يوصلك الإيصال.' : '';
   $('#coErr').textContent = err; if (err) return;
-  const order = {plan:co.plan, method:co.method, second:$('#coSecond').checked, age:+$('#coAge').value, name, phone, email, amount:coTotal()};
+  const order = {plan:planCode(), method:co.method, age:+$('#coAge').value, name, phone, email, amount:coTotal()};
   $('#coBusy').classList.add('on'); $('#coPay').disabled = true;
   try {
     if (PAY.mode === 'live' && PAY.endpoint) {
@@ -2667,12 +2795,12 @@ $('#payForm').addEventListener('submit', async e => {
 function coSuccess(o){
   S.order = {id:o.id, plan:o.plan, at:Date.now(), demo:!!o.demo}; save();
   $('#coForm').hidden = true; $('#coDone').hidden = false; scrollTo(0,0);
-  $('#coDoneTxt').textContent = `${o.demo?'(دفع تجريبي) ':''}اشتركتي في ${CO_PLANS[o.plan].name} لسن ${toAr(o.age)} سنين${o.second?' ومعاها الطفل التاني':''}.`;
+  $('#coDoneTxt').textContent = `${o.demo?'(دفع تجريبي) ':''}اشتركتي في ${planName(o.plan)}${o.plan[0]==='f'?'، وتقدري تضيفي إخوات طفلك من «باقتي»':` لسن ${toAr(o.age)} سنين`}.`;
   $('#coOrder').textContent = `رقم الطلب: ${o.id}`;
   S.demoSub = 0; save();
 }
 /* return from Paymob: ?success=true&id=... (verified on the server by the webhook) */
-(() => { const q = new URLSearchParams(location.search); if (q.has('success') && q.has('id')) { setTimeout(()=>{ location.hash='checkout'; if(q.get('success')==='true') coSuccess({id:'GH-'+q.get('id'), plan:co.plan, age:S.child.age||3, second:false}); else $('#coErr').textContent='الدفع ماتمّش. جرّبي تاني أو اختاري طريقة دفع تانية.'; }, 50); } })();
+(() => { const q = new URLSearchParams(location.search); if (q.has('success') && q.has('id')) { setTimeout(()=>{ location.hash='checkout'; if(q.get('success')==='true') coSuccess({id:'GH-'+q.get('id'), plan:planCode(), age:S.child.age||3}); else $('#coErr').textContent='الدفع ماتمّش. جرّبي تاني أو اختاري طريقة دفع تانية.'; }, 50); } })();
 
 /* ---------- parents ---------- */
 let artFilter='all';

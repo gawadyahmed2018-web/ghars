@@ -9,9 +9,13 @@
 //   SITE_URL               e.g. https://gawadyahmed2018-web.github.io/ghars/
 //   WEBHOOK_URL            the public URL of the paymob-webhook function
 
+// m/y = one child (monthly/yearly), fm/fy = family plan up to 3 kids.
+// "first" = what is charged now (launch offer on the first month).
 const PLANS: Record<string, { name: string; first: number }> = {
-  m: { name: "Ghars monthly plan (first month)", first: 99 },
-  y: { name: "Ghars yearly plan", first: 1490 },
+  m: { name: "Ghars child plan - first month", first: 99 },
+  y: { name: "Ghars child plan - yearly", first: 1490 },
+  fm: { name: "Ghars family plan - first month", first: 149 },
+  fy: { name: "Ghars family plan - yearly", first: 1990 },
 };
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -36,7 +40,6 @@ Deno.serve(async (req) => {
     if (!methodId) return json({ error: "method" }, 400);
 
     const items = [{ name: plan.name, amount: plan.first * 100, description: `age ${o.age}`, quantity: 1 }];
-    if (o.second) items.push({ name: "Second child (30% off)", amount: Math.round(plan.first * 0.7) * 100, description: "", quantity: 1 });
     const amount = items.reduce((s, i) => s + i.amount * i.quantity, 0);
 
     const [first, ...rest] = String(o.name || "Ghars").trim().split(/\s+/);
@@ -52,7 +55,7 @@ Deno.serve(async (req) => {
         apartment: "NA", floor: "NA", street: "NA", building: "NA", city: "NA", state: "NA",
       },
       special_reference: ref,
-      extras: { plan: o.plan, age: o.age, second: !!o.second },
+      extras: { plan: o.plan, age: o.age },
       notification_url: Deno.env.get("WEBHOOK_URL"),
       redirection_url: Deno.env.get("SITE_URL"),
     };
