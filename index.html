@@ -342,6 +342,42 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
 
+/* checkout */
+[hidden]{display:none!important}
+.demo-bar{background:var(--sun-soft);border:2px dashed var(--sun);border-radius:18px;padding:12px 18px;margin:14px 0 18px;font-size:15px}
+.co-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:22px;align-items:start}
+.co-main{padding:32px;display:flex;flex-direction:column;gap:12px}
+.co-h{font-family:var(--display);font-weight:800;font-size:20px;margin-top:10px}
+.co-opts{display:grid;gap:10px}
+.co-opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;background:var(--cream);text-align:start;font:inherit;color:var(--ink)}
+.co-opt[aria-checked=true]{border-color:var(--green);background:var(--green-soft)}
+.co-opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;background:#fff}
+.co-opt[aria-checked=true] .dot{border:7px solid var(--green)}
+.co-opt b{display:block}.co-opt small{color:var(--muted)}
+.co-opt .pr{margin-inline-start:auto;font-family:var(--display);font-weight:800;font-size:20px;white-space:nowrap}
+.co-check{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
+.co-check input{width:20px;height:20px;accent-color:var(--green)}
+.co-err{color:var(--clay);font-weight:700;min-height:1.4em}
+.co-pay{font-size:20px;padding:16px;width:100%}
+.co-pay[disabled]{opacity:.6}
+.co-safe{font-size:14px;color:var(--muted);text-align:center}
+.co-sum{padding:26px;position:sticky;top:96px}
+.co-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.co-line.total{font-family:var(--display);font-weight:800;font-size:22px;border:0}
+.co-get{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:15px}
+.co-get li::before{content:'✓ ';color:var(--green);font-weight:800}
+.co-done{padding:40px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;max-width:720px;margin:20px auto}
+.co-tick{width:84px;height:84px;border-radius:50%;background:var(--green);color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;animation:pop .5s}
+.co-order{background:var(--cream);border-radius:16px;padding:12px 18px;font-weight:700}
+.co-next{display:grid;gap:10px;text-align:start;width:100%}
+.co-next div{display:flex;gap:12px;align-items:center;background:var(--cream);border-radius:16px;padding:12px 16px}
+.co-next b{width:34px;height:34px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;flex:none;font-family:var(--display)}
+.co-busy{position:fixed;inset:0;background:rgba(255,248,236,.92);z-index:150;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-weight:800;font-size:20px}
+.co-busy.on{display:flex}
+.co-spin{width:56px;height:56px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--green);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.co-grid{grid-template-columns:1fr}.co-sum{position:static;order:-1}.co-main{padding:22px}}
+
 @keyframes d2-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes d2-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes d2-mv{0%,12%{transform:translate(0,0)}62%,100%{transform:translate(var(--dx),var(--dy))}}
@@ -728,10 +764,56 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
     <div class="card" style="padding:34px;margin-top:40px" id="plans-buy">
       <h2 class="ttl" style="font-size:clamp(26px,4vw,36px)">إزاي تشتري؟</h2><p class="muted" style="margin-bottom:20px">٤ خطوات، وتستلمي باقتك في نفس اليوم.</p>
       <div class="grid g4" id="buySteps"></div>
-      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn btn-green" href="#" data-toast="هنا هيتحط رابط واتساب بيزنس غرس">ابعتي على واتساب غرس</a><span class="muted">مفيش أي تجديد تلقائي، كل شهر بتشتري لو حبيتي.</span></div>
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn btn-green" href="#checkout" data-plan="m">اشتري دلوقتي</a><span class="muted">الدفع بالكارت أو المحفظة أو فوري، عن طريق Paymob.</span></div>
     </div>
     <h2 class="ttl" style="font-size:32px;margin:48px 0 16px">أسئلة عن الباقات</h2>
     <div id="planFaq"></div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="page" id="p-checkout">
+  <div class="wrap">
+    <div class="crumb"><a href="#home">الرئيسية</a> ‹ <a href="#plans">الباقات</a> ‹ الدفع</div>
+    <div class="demo-bar" id="payDemoBar">🧪 <b>وضع تجريبي:</b> مفيش أي فلوس هتتسحب. لما نربط حساب Paymob، الزرار هيوديكي لصفحة الدفع الحقيقية.</div>
+    <div class="co-grid" id="coForm">
+      <form class="card co-main" id="payForm" novalidate>
+        <h1 class="ttl" style="font-size:clamp(30px,5vw,44px)">خطوة واحدة وتبدئي 🌱</h1>
+        <p class="muted">بيانات بسيطة، والدفع بيتم في صفحة Paymob الآمنة.</p>
+        <h3 class="co-h">١. الباقة</h3>
+        <div class="co-opts" id="coPlans"></div>
+        <label class="co-check"><input type="checkbox" id="coSecond"> <span>عندي طفل تاني (خصم ٣٠٪ على باقته)</span></label>
+        <h3 class="co-h">٢. بياناتك</h3>
+        <div class="form-grid">
+          <div><label for="coName">اسمك</label><input id="coName" class="input" autocomplete="name" required></div>
+          <div><label for="coPhone">رقم الموبايل</label><input id="coPhone" class="input" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required></div>
+          <div><label for="coEmail">الإيميل (بيوصلك عليه الإيصال)</label><input id="coEmail" class="input" type="email" autocomplete="email" required></div>
+          <div><label for="coAge">سن طفلك</label><select id="coAge" class="input"><option value="2">سنتين</option><option value="3">٣ سنين</option><option value="4">٤ سنين</option><option value="5">٥ سنين</option></select></div>
+        </div>
+        <h3 class="co-h">٣. طريقة الدفع</h3>
+        <div class="co-opts" id="coMethods"></div>
+        <p class="co-err" id="coErr" role="alert"></p>
+        <button class="btn btn-green co-pay" type="submit" id="coPay">ادفعي</button>
+        <p class="co-safe">🔒 بيانات الكارت بتتكتب في صفحة Paymob بس، وإحنا مابنشوفهاش ولا بنحفظها.</p>
+      </form>
+      <aside class="card co-sum">
+        <h3 class="ttl" style="font-size:24px">ملخص الطلب</h3>
+        <div id="coSum"></div>
+        <ul class="co-get"><li>خطة الشهر يوم بيوم على سن طفلك</li><li>أوراق الطباعة والشهادة</li><li>جروب المشتركين</li><li>ضمان ٧ أيام: لو مااتبسطتيش نرجّعلك فلوسك</li></ul>
+      </aside>
+    </div>
+    <div class="card co-done" id="coDone" hidden>
+      <div class="co-tick">✓</div>
+      <h1 class="ttl" style="font-size:clamp(30px,5vw,44px)">تم الاشتراك! أهلًا بيكم في عيلة غرس 🌱</h1>
+      <p class="muted" id="coDoneTxt"></p>
+      <div class="co-order" id="coOrder"></div>
+      <div class="co-next">
+        <div><b>١</b>هتوصلك رسالة تأكيد على الإيميل والواتساب.</div>
+        <div><b>٢</b>فيها لينك باقة الشهر لسن طفلك.</div>
+        <div><b>٣</b>ابدئي بأول نشاط النهارده، ١٠ دقايق بس.</div>
+      </div>
+      <a class="btn btn-sun" href="#today">افتحي نشاط النهارده</a>
+    </div>
   </div>
 </section>
 
@@ -874,6 +956,7 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
     <div class="onb-foot"><button id="onbSkip">أتفرّج الأول</button><span>🔒 الاسم بيتحفظ على جهازك بس</span></div>
   </div>
 </div>
+<div class="co-busy" id="coBusy" role="status"><div class="co-spin"></div><span id="coBusyTxt">بنجهّز صفحة الدفع…</span></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>/* Ghars illustration kit: flat SVG people + scenes in the brand palette */
@@ -2373,7 +2456,7 @@ function renderPlans(){
     <div class="price"><span class="ttl">${m?'١٤٩':'١٬٤٩٠'}</span> جنيه / ${m?'شهر':'سنة'}</div>
     <p style="color:var(--sun-soft);font-weight:800;margin-top:-4px">${m?'عرض الإطلاق: أول شهر بـ٩٩ جنيه':'يعني حوالي ١٢٤ جنيه في الشهر'}</p>
     <ul>${li(['٣٠ نشاط متخطّطين يوم بيوم','مرتّبين حسب سن طفلك','قايمة أدوات الشهر من أول يوم','أوراق طباعة جديدة كل شهر','تحدّي الشهر وشهادة لطفلك'],'var(--sun)')}</ul>
-    <a class="btn btn-sun" href="#plans-buy">اشتري باقة ${m?'الشهر':'السنة'}</a></div>
+    <a class="btn btn-sun" href="#checkout" data-plan="${m?'m':'y'}">اشتري باقة ${m?'الشهر':'السنة'}</a></div>
   <div class="card plan"><span class="chip flag" style="background:var(--clay-soft);color:var(--clay)">للحضانات</span><b class="ttl" style="font-size:26px">باقة الفصل</b><p class="muted">لحضانة أو مدرسة</p>
     <div class="price"><span class="ttl">٤٩٩</span> جنيه / فصل / شهر</div>
     <ul>${li(['أنشطة جماعية لكل يوم','خطة أسبوعية للمعلمة','أوراق طباعة للفصل كله','خصم على التعاقد السنوي'],'var(--green)')}</ul>
@@ -2383,9 +2466,60 @@ function renderPlans(){
 $$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.bill;renderPlans();}));
 renderPlans();
 $('#peek').innerHTML = [['ابدئي هنا','var(--green)','#fff'],['اليوم ١','var(--green)','#fff'],['قايمة الأدوات','var(--sun)','var(--ink)'],['الشهادة','var(--clay)','#fff']].map(([t,bg,fg],i)=>`<div class="pg"><div class="hd" style="background:${bg};color:${fg}">${t}</div>${i===3?`<div style="flex:1;border:4px solid var(--sun);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center"><b class="ttl" style="font-size:18px">البطل الصغير</b><div class="ln" style="width:70%"></div></div>`:'<div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:55%"></div>'}</div>`).join('');
-$('#buySteps').innerHTML = [['اختاري الباقة وسن طفلك','شهر ولا سنة، ولأي سن.'],['ادفعي','InstaPay أو فودافون كاش على: [رقم الدفع]'],['ابعتي صورة التحويل','على واتساب غرس، ومعاها سن طفلك.'],['استلمي باقتك','لينك فيه أنشطة الشهر وأوراق الطباعة.']]
+$('#buySteps').innerHTML = [['اختاري الباقة وسن طفلك','شهر ولا سنة، ولأي سن.'],['ادفعي أونلاين','بالكارت أو المحفظة أو فوري، عن طريق Paymob.'],['هتوصلك رسالة تأكيد','على الإيميل والواتساب في نفس اللحظة.'],['استلمي باقتك','لينك فيه أنشطة الشهر وأوراق الطباعة.']]
   .map(([t,d],i)=>`<div style="background:var(--cream);border-radius:22px;padding:20px"><span class="ttl" style="display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--sun);align-items:center;justify-content:center;font-size:20px">${toAr(i+1)}</span><b style="display:block;margin-top:8px">${t}</b><p class="muted" style="font-size:15px">${d}</p></div>`).join('');
 $('#planFaq').innerHTML = faqHtml([['هو اشتراك بيتجدد لوحده؟','لأ. كل شهر بتشتري الباقة بنفسك لو حبيتي تكمّلي، ومفيش أي خصم تلقائي.'],['عندي طفلين في سنّين مختلفين؟','ابعتيلنا سن الاتنين، وباقة الطفل التاني عليها خصم ٣٠٪.'],['محتاجة طابعة؟','الأنشطة نفسها مش محتاجة طباعة. أوراق الطباعة إضافة، وممكن تطبعيها في أي مكتبة.'],['لو الباقة معجبتنيش؟','كلّمينا على الواتساب خلال ٧ أيام وقوليلنا إيه اللي معجبكيش. هدفنا إن طفلك يستمتع.']]);
+
+
+/* ---------- checkout (Paymob) ---------- */
+/* mode 'demo' = simulated; 'live' = calls PAY.endpoint (server creates the Paymob intention) then redirects to Paymob Unified Checkout */
+const PAY = {mode:'demo', endpoint:'', publicKey:''};
+const CO_PLANS = {m:{name:'باقة الشهر', first:99, price:149, note:'عرض الإطلاق: أول شهر بـ٩٩، وبعدها ١٤٩ في الشهر'}, y:{name:'باقة السنة', first:1490, price:1490, note:'يعني حوالي ١٢٤ جنيه في الشهر، وشهرين هدية'}};
+const CO_METHODS = {card:['كارت بنك','فيزا، ماستركارد، ميزة'], wallet:['محفظة موبايل','فودافون كاش، أورانج، اتصالات، وي'], kiosk:['فوري أو أمان','ادفعي كاش في أقرب منفذ بكود']};
+const co = {plan:'m', method:'card'};
+const coTotal = () => { const p = CO_PLANS[co.plan]; const base = p.first; return base + ($('#coSecond').checked ? Math.round(base*0.7) : 0); };
+function renderCheckout(){
+  $('#payDemoBar').hidden = PAY.mode !== 'demo';
+  $('#coPlans').innerHTML = Object.entries(CO_PLANS).map(([k,p])=>`<button type="button" class="co-opt" role="radio" aria-checked="${co.plan===k}" data-co-plan="${k}"><span class="dot"></span><span><b>${p.name}</b><small>${p.note}</small></span><span class="pr">${toAr(p.first.toLocaleString('en-US')).replace(',','٬')} ج</span></button>`).join('');
+  $('#coMethods').innerHTML = Object.entries(CO_METHODS).map(([k,[n,d]])=>`<button type="button" class="co-opt" role="radio" aria-checked="${co.method===k}" data-co-method="${k}"><span class="dot"></span><span><b>${n}</b><small>${d}</small></span></button>`).join('');
+  const p = CO_PLANS[co.plan], two = $('#coSecond').checked, base = p.first, tot = coTotal();
+  const f = n => toAr(n.toLocaleString('en-US')).replace(',','٬') + ' ج';
+  $('#coSum').innerHTML = `<div class="co-line"><span>${p.name}${co.plan==='m'?' (أول شهر)':''}</span><b>${f(base)}</b></div>${two?`<div class="co-line"><span>الطفل التاني (خصم ٣٠٪)</span><b>${f(Math.round(base*0.7))}</b></div>`:''}<div class="co-line total"><span>الإجمالي</span><span>${f(tot)}</span></div>`;
+  $('#coPay').textContent = `ادفعي ${f(tot)}`;
+  if (S.child.age && !$('#coAge').dataset.touched) $('#coAge').value = String(Math.min(5, Math.max(2, S.child.age)));
+}
+$('#coPlans').addEventListener('click', e => { const b=e.target.closest('[data-co-plan]'); if(b){ co.plan=b.dataset.coPlan; renderCheckout(); } });
+$('#coMethods').addEventListener('click', e => { const b=e.target.closest('[data-co-method]'); if(b){ co.method=b.dataset.coMethod; renderCheckout(); } });
+$('#coSecond').addEventListener('change', renderCheckout);
+$('#coAge').addEventListener('change', e => { e.target.dataset.touched = 1; });
+document.addEventListener('click', e => { const b=e.target.closest('[data-plan]'); if(b) co.plan=b.dataset.plan; });
+$('#payForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name=$('#coName').value.trim(), phone=$('#coPhone').value.replace(/\s|-/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)), email=$('#coEmail').value.trim();
+  const err = !name ? 'اكتبي اسمك.' : !/^01[0125]\d{8}$/.test(phone) ? 'رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ01.' : !/^\S+@\S+\.\S+$/.test(email) ? 'اكتبي إيميل صحيح علشان يوصلك الإيصال.' : '';
+  $('#coErr').textContent = err; if (err) return;
+  const order = {plan:co.plan, method:co.method, second:$('#coSecond').checked, age:+$('#coAge').value, name, phone, email, amount:coTotal()};
+  $('#coBusy').classList.add('on'); $('#coPay').disabled = true;
+  try {
+    if (PAY.mode === 'live' && PAY.endpoint) {
+      const r = await fetch(PAY.endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(order)});
+      const j = await r.json(); if (!r.ok || !j.client_secret) throw new Error(j.error||'pay');
+      location.href = `https://accept.paymob.com/unifiedcheckout/?publicKey=${encodeURIComponent(PAY.publicKey)}&clientSecret=${encodeURIComponent(j.client_secret)}`;
+      return;
+    }
+    await new Promise(r=>setTimeout(r,900)); $('#coBusyTxt').textContent = 'بنأكّد الدفع (تجريبي)…'; await new Promise(r=>setTimeout(r,900));
+    coSuccess(Object.assign(order,{id:'GH-'+Date.now().toString().slice(-7), demo:true}));
+  } catch(x) { $('#coErr').textContent = 'حصلت مشكلة في الاتصال بصفحة الدفع. جرّبي تاني بعد شوية.'; }
+  finally { $('#coBusy').classList.remove('on'); $('#coBusyTxt').textContent = 'بنجهّز صفحة الدفع…'; $('#coPay').disabled = false; }
+});
+function coSuccess(o){
+  S.order = {id:o.id, plan:o.plan, at:Date.now(), demo:!!o.demo}; save();
+  $('#coForm').hidden = true; $('#coDone').hidden = false; scrollTo(0,0);
+  $('#coDoneTxt').textContent = `${o.demo?'(دفع تجريبي) ':''}اشتركتي في ${CO_PLANS[o.plan].name} لسن ${toAr(o.age)} سنين${o.second?' ومعاها الطفل التاني':''}.`;
+  $('#coOrder').textContent = `رقم الطلب: ${o.id}`;
+}
+/* return from Paymob: ?success=true&id=... (verified on the server by the webhook) */
+(() => { const q = new URLSearchParams(location.search); if (q.has('success') && q.has('id')) { setTimeout(()=>{ location.hash='checkout'; if(q.get('success')==='true') coSuccess({id:'GH-'+q.get('id'), plan:co.plan, age:S.child.age||3, second:false}); else $('#coErr').textContent='الدفع ماتمّش. جرّبي تاني أو اختاري طريقة دفع تانية.'; }, 50); } })();
 
 /* ---------- parents ---------- */
 let artFilter='all';
@@ -2453,7 +2587,7 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.fo
 $$('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
 
 /* ---------- router ---------- */
-const PAGES=['home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','about'];
+const PAGES=['checkout','home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','about'];
 let curPage='home';
 function route(){
   let h = decodeURIComponent(location.hash.slice(1)) || 'home';
@@ -2474,6 +2608,7 @@ function route(){
   if(page==='activity') renderDetail(arg);
   if(page==='mytree'||page==='home') renderTree();
   if(page==='challenge') renderWeek();
+  if(page==='checkout'){ $('#coForm').hidden=false; $('#coDone').hidden=true; renderCheckout(); }
   document.title = page==='home' ? 'غرس | كل يوم بذرة' : ((document.querySelector('#p-'+page+' h1')||{}).textContent||'غرس') + ' | غرس';
   if(anchor) anchor.scrollIntoView(); else window.scrollTo(0,0);
 }
