@@ -343,6 +343,43 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
 
+/* store */
+.st-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--clay);color:#fff;border-radius:32px;padding:30px 34px;margin:16px 0}
+.st-hero h1{font-size:clamp(36px,5vw,56px);margin-top:10px}.st-hero p{color:var(--clay-soft);font-size:18px;max-width:620px}
+.st-hero-ill{width:180px;flex:none}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.st-chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:800 15px Tajawal,sans-serif;color:var(--ink);cursor:pointer}
+.st-chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.st-card{display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .3s}
+.st-card.st-hi{box-shadow:0 0 0 4px var(--sun)}
+.st-pic{position:relative}.st-pic svg{display:block;width:100%;height:auto}
+.st-tag{position:absolute;top:12px;right:12px;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px}
+.st-tag.soon{right:auto;left:12px;background:#fff}
+.st-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.st-t{font-size:18px;line-height:1.4}.st-body p{font-size:14.5px;color:var(--muted);margin:0}
+.st-in{margin:4px 0;padding-inline-start:18px;font-size:14px;display:grid;gap:2px}
+.st-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.st-meta .chip{font-size:13px}
+.st-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.st-price b{font-family:var(--display);font-size:24px}.st-price s{color:var(--muted)}
+.st-save{background:var(--green-soft);color:var(--green);font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px}
+.st-src{color:var(--muted);font-size:12.5px}.st-src a{color:var(--green);font-weight:700}
+.st-btns{margin-top:8px}
+.st-qty{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--green);border-radius:999px;padding:4px 8px}
+.st-qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--green-soft);font-size:20px;cursor:pointer;color:var(--ink)}
+.st-qty.sm button{width:26px;height:26px;font-size:16px}.st-qty.sm{gap:8px;padding:2px 6px}
+.st-cart-btn{position:fixed;bottom:22px;left:92px;z-index:41;border:0;border-radius:999px;background:var(--green);color:#fff;font:800 16px Tajawal,sans-serif;padding:13px 20px;box-shadow:0 8px 24px rgba(34,48,31,.25);cursor:pointer}
+.st-cart-btn b{background:var(--sun);color:var(--ink);border-radius:999px;padding:0 8px;margin-inline-start:4px}
+.st-cart{position:fixed;top:0;bottom:0;left:0;width:min(380px,92vw);background:var(--cream);z-index:90;box-shadow:0 0 40px rgba(0,0,0,.2);padding:22px;transform:translateX(-105%);transition:transform .3s;overflow:auto}
+.st-cart.open{transform:none}
+.st-cart-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.st-cart-h .ttl{font-size:26px}
+.st-line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.st-tot{display:flex;justify-content:space-between;font-size:19px;margin:14px 0 4px}
+.st-need{margin-top:14px;background:var(--sun-soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.st-need a{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;text-decoration:none}
+.st-need a small{color:var(--green);font-weight:800;white-space:nowrap}
+.st-need a:hover{outline:2px solid var(--sun)}
+@media (max-width:640px){.st-hero{padding:22px}.st-hero-ill{display:none}.st-cart-btn{bottom:28px;left:88px}}
+
 /* daily plan, SOS, stars */
 .mn-dayc{padding:26px}
 .dy-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -1034,13 +1071,16 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 <section class="page" id="p-store">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ المتجر</div>
-    <div class="cta" style="background:var(--clay);margin-top:20px">
-      <div><span class="eyebrow" style="background:var(--clay-soft);color:var(--clay)">قريبًا</span><h1 class="ttl" style="font-size:clamp(36px,5vw,56px);margin-top:12px">متجر غرس</h1><p style="color:var(--clay-soft);font-size:19px">صناديق أنشطة جاهزة توصل لحد باب البيت، فيها كل الأدوات والكروت.</p></div>
-      <a class="btn btn-sun" href="#" data-toast="هنعلن عن فتح المتجر على قناة الواتساب الأول">بلّغيني لما يفتح</a>
+    <div class="st-hero">
+      <div><span class="eyebrow" style="background:var(--sun);color:var(--ink)">تجريبي</span><h1 class="ttl">متجر غرس</h1><p>أدوات أنشطة غرس في مكان واحد. اخترناها آمنة لسن طفلك، ومن محلات موجودة في مصر، وكل منتج مكتوب جنبه الأنشطة اللي بيتستخدم فيها.</p></div>
+      <svg viewBox="0 0 160 120" class="st-hero-ill" aria-hidden="true"><path d="M30 46l50-20 50 20v46l-50 20-50-20z" fill="#c98d62"/><path d="M30 46l50 20 50-20M80 66v46" stroke="#22301f" stroke-opacity=".25" stroke-width="3" fill="none"/><path d="M58 36l50 20" stroke="#f5b83d" stroke-width="8"/><circle cx="80" cy="84" r="10" fill="#fff8ec"/><path d="M80 76c-3 3-3 9 0 12 3-3 3-9 0-12z" fill="#6fb35a"/></svg>
     </div>
-    <h2 class="ttl" style="font-size:32px;margin:40px 0 18px">اللي بنحضّره</h2>
-    <div class="grid g3" id="prodGrid"></div>
+    <div class="demo-bar">🧪 <b>المتجر تجريبي:</b> المنتجات والأسعار حقيقية من محلات أونلاين في مصر (ايكيا، المنار، كارفور، جوميا، نون) وقت ما بحثنا في ديسمبر ٢٠٢٦. الطلب لسه مش شغال، وأسعار البوكسات أسعار مبدئية.</div>
+    <div class="st-chips" id="stChips" role="toolbar" aria-label="الأقسام"></div>
+    <div class="st-grid" id="stGrid"></div>
   </div>
+  <button type="button" class="st-cart-btn" id="stCartBtn" hidden>🛒 السلة <b id="stCartN">٠</b></button>
+  <aside class="st-cart" id="stCart" aria-label="السلة"><div class="st-cart-h"><b class="ttl">سلتك</b><button type="button" class="modal-x" data-cart-close aria-label="اقفل" style="position:static">✕</button></div><div id="stCartBody"></div></aside>
 </section>
 
 <!-- ABOUT -->
@@ -2517,6 +2557,112 @@ function dailyClicks(e){
 }
 function dailyChange(e){ if (e.target.id === 'stRew') { S.stars[renderDaily.ctx.idx].r = +e.target.value; save(); mineView(); } }
 
+/* ---------- متجر غرس (تجريبي): منتجات حقيقية من محلات في مصر، أسعار ديسمبر ٢٠٢٦ ---------- */
+const ST_CATS = {box:'بوكسات غرس', draw:'ألوان ورسم', cut:'قص ولزق', dough:'صلصال وعجين', sci:'علوم واستكشاف', build:'بناء وتركيب'};
+const STORE = [
+  {id:'mg-crayons', c:'draw', ic:'crayon', t:'ألوان شمع «صاروخ» ١٢ لون', b:'M&G', d:'ألوان شمع تخينة سهلة المسك، بتتغسل بالمية. مناسبة للإيد الصغيرة من سنتين.', age:'من سنتين', price:159, shop:'المنار', url:'https://elmanar.com.eg/products/m-g-chenguang-12-colors-crayons-for-toddlers-non-toxic-washable-rocket-crayons-easy-grip-washable-crayon-set-for-kids-no-agmx4175'},
+  {id:'mala-crayons', c:'draw', ic:'crayon', t:'ألوان شمع MÅLA، ١٢ لون', b:'IKEA', d:'ألوان شمع مش سامة وسهلة المسك. ايكيا بتكتب إنها من ٣ سنين بسبب القطع الصغيرة.', age:'من ٣ سنين', price:129, shop:'ايكيا مصر', url:'https://www.ikea.com/eg/en/p/mala-wax-crayon-mixed-colours-00455547'},
+  {id:'mg-water', c:'draw', ic:'paint', t:'ألوان مية ١٢ لون + فرشتين', b:'M&G', d:'علبة ألوان مية للمبتدئين، فيها فرشتين وجاهزة على طول.', age:'من ٣ سنين بإشراف', price:105, shop:'المنار', url:'https://elmanar.com.eg/collections/deals/products/m-g-chenguang-water-color-paint-12colors-with-2-brushes-no-apln6586'},
+  {id:'mala-roll', c:'draw', ic:'roll', t:'رول ورق رسم MÅLA، ٣٠ متر', b:'IKEA', d:'٣٠ متر ورق عرضه ٤٥ سم. افرديه على الأرض وسيبيه يرسم براحته، أو استخدميه في أنشطة الورق الكبير.', age:'كل الأعمار', price:399, shop:'ايكيا مصر', url:'https://www.ikea.com/eg/en/p/mala-drawing-paper-roll-70461088/'},
+  {id:'mala-paper', c:'cut', ic:'paper', t:'ورق ملوّن MÅLA بمقاسات مختلفة', b:'IKEA', d:'ورق ألوان ومقاسات للقص واللزق والكروت. عليه عرض لفترة محدودة.', age:'كل الأعمار', price:349, was:549, shop:'ايكيا مصر', url:'https://www.ikea.com/eg/en/p/mala-paper-mixed-colours-mixed-sizes-30193323/'},
+  {id:'mala-chalk', c:'draw', ic:'chalk', t:'طباشير ألوان MÅLA، ٩ قطع', b:'IKEA', d:'للرسم على الأرض في البلكونة أو الجنينة، والألعاب الحركية زي الحجلة.', age:'من ٣ سنين', price:249, shop:'ايكيا مصر', url:'https://www.ikea.com/eg/en/p/mala-chalks-mixed-colours-70193321/'},
+  {id:'mg-scissors', c:'cut', ic:'scissors', t:'مقص أطفال أمان ١٥ سم', b:'M&G', d:'مقص بسنّ مدوّر وغطا أمان. أول مقص للطفل وانتي جنبه.', age:'من ٣ سنين بإشراف', price:78, shop:'المنار', url:'https://elmanar.com.eg/collections/deals/products/m-g-chenguang-safety-sheath-scissors-children-s-handmade-150mm-no-ass913k0'},
+  {id:'mala-scissors', c:'cut', ic:'scissors', t:'مقص MÅLA', b:'IKEA', d:'مقص ستانلس مقاس الإيد الصغيرة. ايكيا بتكتب إنه من ٤ سنين.', age:'من ٤ سنين', price:179, shop:'ايكيا مصر', url:'https://www.ikea.com/eg/en/p/mala-scissors-90456590/'},
+  {id:'tape', c:'cut', ic:'tape', t:'شريط لاصق ورقي (ماسكينج) ٢٤ مم', b:'Simba', d:'بيتقطع بالإيد من غير مقص، وبيتشال من الأرض والحيطة بسهولة. أساسي في أنشطة الخطوط والتوازن.', age:'كل الأعمار', price:36.85, was:47, shop:'جوميا', url:'https://www.jumia.com.eg/slp/marking-tape/'},
+  {id:'sticks', c:'cut', ic:'sticks', t:'عيدان آيس كريم خشب للأشغال', b:'بدون ماركة', d:'للعدّ والتركيب والعرايس والأشكال. دايمًا مفيدة في البيت.', age:'من ٣ سنين', price:58, shop:'جوميا', url:'https://eg.pricena.com/ar/product/ice-cream-sticks-craft-sticks-wooden-for-diy-art-crafts-designs-price-in-Egypt-31701637'},
+  {id:'mg-dough', c:'dough', ic:'dough', t:'صلصال أطفال ٦ ألوان', b:'M&G', d:'صلصال طري لتقوية عضلات الإيد والتشكيل. أرخص بداية لصلصال آمن.', age:'من ٣ سنين بإشراف', price:37.95, was:45, shop:'كارفور مصر', url:'https://www.carrefouregypt.com/mafegy/en/c/NFEGY1420100'},
+  {id:'food-color', c:'sci', ic:'bottle', t:'لون طعام سائل أزرق ٢٨ مل', b:'Savory', d:'لتجارب المية والألوان ومزج الألوان. نقط قليلة بتكفي.', age:'بإشراف ماما', price:25.95, shop:'كارفور مصر', url:'https://www.carrefouregypt.com/mafegy/en/food-colouring-essences/savory-blue-food-colouring-28m/p/445456'},
+  {id:'magnifier', c:'sci', ic:'lens', t:'عدسة مكبرة ٣.٥ مرة، ٦٠ مم', b:'M&G', d:'لاستكشاف ورق الشجر والنمل والقماش. بتحوّل أي خروجة لرحلة علمية.', age:'من ٣ سنين', price:154.99, shop:'المنار', url:'https://elmanar.com.eg/products/m-g-chenguang-3-5x-handheld-magnifying-glass-60-mm-1pcs-no-arcn8261'},
+  {id:'duplo', c:'build', ic:'blocks', t:'صندوق مكعبات LEGO DUPLO ‏10913، ٦٥ قطعة', b:'LEGO', d:'مكعبات كبيرة آمنة للصغيرين، بصندوق تخزين. للعدّ والألوان والبناء والحكايات.', age:'من سنة ونص', price:2500, shop:'نون', url:'https://eg.pricena.com/en/product/65-piece-duplo-brick-box-building-set-price-in-Egypt-36193614'}
+];
+/* بوكسات غرس: تجميعة من نفس المنتجات، بسعر غرس التجريبي */
+const BOXES = [
+  {id:'box-jan', c:'box', ic:'box', t:'بوكس يناير: «أنا وجسمي»', d:'كل أدوات أنشطة يناير اللي مش في كل بيت، ومعاها كروت الروتين ولوحة النجوم مطبوعين، وشهادة التحدي.', age:'من سنتين إلى ٥', items:['mg-crayons','tape','mala-paper','sticks'], extra:['كروت روتين الصبح والنوم مطبوعة','لوحة نجوم «أستنى دوري» + ملصقات','شهادة تحدي الشهر'], price:449, soon:true},
+  {id:'box-art', c:'box', ic:'box', t:'بوكس الفنان الصغير', d:'كل اللي يحتاجه للرسم والقص والتشكيل في صندوق واحد. يكفّي أنشطة الفن في غرس لشهور.', age:'من ٣ سنين', items:['mg-crayons','mg-water','mg-scissors','tape','sticks','mg-dough'], price:449},
+  {id:'box-sci', c:'box', ic:'box', t:'بوكس العالِم الصغير', d:'عدسة وألوان وعيدان ولاصق لأنشطة العلوم: المية والألوان والاستكشاف برّه البيت.', age:'من ٣ سنين', items:['magnifier','food-color','sticks','tape'], price:259}
+];
+const ST_ALL = BOXES.concat(STORE);
+const stById = id => ST_ALL.find(p => p.id === id);
+const boxWorth = b => b.items.reduce((s, i) => s + stById(i).price, 0);
+/* أدوات النشاط → منتجات المتجر */
+const TOOL_SHOP = [
+  [/ألوان مية|جواش/, ['mg-water']],
+  [/ألوان طعام|لون طعام/, ['food-color']],
+  [/^ألوان$|ألوان شمع|قلم عريض/, ['mg-crayons','mala-crayons']],
+  [/مقص/, ['mg-scissors','mala-scissors']],
+  [/لاصق/, ['tape']],
+  [/عيدان آيس كريم/, ['sticks']],
+  [/ورق ملوّن|ورق كرتون|ورق مقوّى/, ['mala-paper']],
+  [/ورق كبير|ورق أبيض|ورقة بيضا|^ورق$/, ['mala-roll']],
+  [/ألعاب صغيرة/, ['duplo']]
+];
+function shopForTools(a){
+  const out = [];
+  a.tools.forEach(t => TOOL_SHOP.forEach(([re, ids]) => { if (re.test(t.trim())) ids.forEach(id => { if (!out.find(o => o.p.id === id)) out.push({tool:t, p:stById(id)}); }); }));
+  if (a.s === 'science' && !out.find(o => o.p.id === 'magnifier')) out.push({tool:'', p:stById('magnifier'), plus:true});
+  return out.slice(0, 3);
+}
+const egp = n => toAr(Number.isInteger(n) ? n : n.toFixed(2)) + ' جنيه';
+function stIcon(k){
+  const W = (inner, bg) => `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" rx="18" fill="${bg}"/>${inner}</svg>`;
+  const I = {
+    crayon: W(['#b04824','#f5b83d','#4f9fcf','#6fb35a'].map((c,i)=>`<g transform="translate(${38+i*22} ${26+(i%2)*6}) rotate(-8)"><rect width="16" height="62" rx="4" fill="${c}"/><path d="M0 0l8-14 8 14z" fill="${c}"/><rect y="20" width="16" height="10" fill="#fff8ec" opacity=".7"/></g>`).join(''), '#fdedc6'),
+    paint: W(`<rect x="28" y="36" width="104" height="52" rx="10" fill="#fff"/>${['#b04824','#f5b83d','#6fb35a','#4f9fcf','#22301f','#c98d62'].map((c,i)=>`<circle cx="${44+(i%3)*36}" cy="${52+Math.floor(i/3)*22}" r="9" fill="${c}"/>`).join('')}<rect x="96" y="14" width="8" height="46" rx="4" fill="#c98d62" transform="rotate(30 100 37)"/>`, '#dcedf7'),
+    roll: W(`<rect x="30" y="40" width="70" height="40" fill="#fff"/><ellipse cx="100" cy="60" rx="14" ry="20" fill="#fff" stroke="#e9dfcb" stroke-width="3"/><ellipse cx="100" cy="60" rx="5" ry="8" fill="#e9dfcb"/><path d="M40 70c10-14 20 6 30-8" stroke="#b04824" stroke-width="4" fill="none" stroke-linecap="round"/>`, '#e0f0da'),
+    paper: W(['#b04824','#f5b83d','#6fb35a','#4f9fcf'].map((c,i)=>`<rect x="${40+i*10}" y="${24+i*8}" width="64" height="56" rx="4" fill="${c}" transform="rotate(${-8+i*5} 80 60)"/>`).join(''), '#fbe7dd'),
+    chalk: W(['#f5b83d','#fbe7dd','#4f9fcf','#6fb35a','#fff'].map((c,i)=>`<rect x="${34+i*20}" y="34" width="14" height="52" rx="7" fill="${c}"/>`).join(''), '#22301f'),
+    scissors: W(`<circle cx="56" cy="80" r="14" fill="none" stroke="#b04824" stroke-width="7"/><circle cx="104" cy="80" r="14" fill="none" stroke="#b04824" stroke-width="7"/><path d="M64 70L100 22M96 70L60 22" stroke="#5b6355" stroke-width="7" stroke-linecap="round"/>`, '#fdedc6'),
+    tape: W(`<circle cx="80" cy="60" r="32" fill="#f5b83d"/><circle cx="80" cy="60" r="14" fill="#fff8ec"/><path d="M108 70h30v14h-36z" fill="#f5b83d"/>`, '#e0f0da'),
+    sticks: W(['#b04824','#f5b83d','#6fb35a','#4f9fcf','#c98d62'].map((c,i)=>`<rect x="${70+i*4}" y="18" width="12" height="84" rx="6" fill="${c}" transform="rotate(${-30+i*15} 80 60)"/>`).join(''), '#fff8ec'),
+    dough: W(`<circle cx="56" cy="70" r="20" fill="#b04824"/><circle cx="92" cy="64" r="24" fill="#6fb35a"/><circle cx="118" cy="80" r="14" fill="#4f9fcf"/><circle cx="76" cy="40" r="14" fill="#f5b83d"/>`, '#fbe7dd'),
+    bottle: W(`<rect x="62" y="40" width="36" height="56" rx="10" fill="#4f9fcf"/><rect x="70" y="24" width="20" height="18" rx="4" fill="#22301f"/><path d="M110 70c0 8 6 12 6 18a6 6 0 0 1-12 0c0-6 6-10 6-18z" fill="#4f9fcf"/>`, '#dcedf7'),
+    lens: W(`<circle cx="70" cy="54" r="28" fill="#dcedf7" stroke="#22301f" stroke-width="8"/><path d="M90 74l30 30" stroke="#b04824" stroke-width="12" stroke-linecap="round"/><path d="M56 44c6-8 16-10 24-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`, '#fdedc6'),
+    blocks: W(`<rect x="34" y="62" width="46" height="30" rx="4" fill="#b04824"/><rect x="80" y="62" width="46" height="30" rx="4" fill="#4f9fcf"/><rect x="56" y="32" width="46" height="30" rx="4" fill="#f5b83d"/>${[[44,62],[64,62],[90,62],[110,62],[66,32],[86,32]].map(([x,y])=>`<rect x="${x}" y="${y-6}" width="10" height="6" rx="2" fill="#22301f" opacity=".25"/>`).join('')}`, '#e0f0da'),
+    box: W(`<path d="M30 46l50-20 50 20v46l-50 20-50-20z" fill="#c98d62"/><path d="M30 46l50 20 50-20M80 66v46" stroke="#22301f" stroke-opacity=".25" stroke-width="3" fill="none"/><path d="M58 36l50 20" stroke="#f5b83d" stroke-width="8"/><circle cx="80" cy="84" r="10" fill="#fff8ec"/><path d="M80 76c-3 3-3 9 0 12 3-3 3-9 0-12z" fill="#6fb35a"/>`, '#2b7246')
+  };
+  return I[k] || I.box;
+}
+function stCard(p){
+  const isBox = p.c === 'box', worth = isBox ? boxWorth(p) : 0;
+  const q = (S.cart || {})[p.id] || 0;
+  return `<article class="card st-card" id="sp-${p.id}"><div class="st-pic">${stIcon(p.ic)}${isBox ? '<span class="st-tag">من غرس</span>' : ''}${p.soon ? '<span class="st-tag soon">قريبًا</span>' : ''}</div>
+  <div class="st-body"><small class="muted">${isBox ? ST_CATS.box : esc(p.b) + '، ' + ST_CATS[p.c]}</small><b class="st-t">${esc(p.t)}</b><p>${esc(p.d)}</p>
+  ${isBox ? `<ul class="st-in">${p.items.map(i => `<li>${esc(stById(i).t)}</li>`).join('')}${(p.extra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  <div class="st-meta"><span class="chip">${esc(p.age)}</span>${(ACT_BY_PROD[p.id] || []).length ? `<span class="chip">في ${toAr(ACT_BY_PROD[p.id].length)} ${ACT_BY_PROD[p.id].length > 2 ? 'أنشطة' : 'نشاط'}</span>` : ''}</div>
+  <div class="st-price"><b>${egp(p.price)}</b>${p.was ? `<s>${egp(p.was)}</s>` : ''}${isBox && worth > p.price ? `<span class="st-save">بتوفّري ${egp(Math.round(worth - p.price))}</span>` : ''}</div>
+  ${isBox ? '<small class="st-src">سعر غرس التجريبي</small>' : `<small class="st-src">السعر من ${esc(p.shop)}، ديسمبر ٢٠٢٦، وممكن يتغيّر. <a href="${p.url}" target="_blank" rel="noopener">شوفيه عند البائع ↗</a></small>`}
+  <div class="st-btns">${p.soon ? `<button type="button" class="btn btn-ghost btn-sm" data-toast="هنبعتلك أول ما بوكس يناير يجهز">بلّغيني</button>` : q ? `<div class="st-qty"><button type="button" data-cart-dec="${p.id}" aria-label="أقل">−</button><b>${toAr(q)}</b><button type="button" data-cart-add="${p.id}" aria-label="زوّدي">+</button></div>` : `<button type="button" class="btn btn-green btn-sm" data-cart-add="${p.id}">أضيفي للسلة</button>`}</div></div></article>`;
+}
+const ACT_BY_PROD = {};
+function stIndex(){ if (stIndex.done) return; stIndex.done = 1; ACTS.forEach(a => shopForTools(a).forEach(o => { (ACT_BY_PROD[o.p.id] = ACT_BY_PROD[o.p.id] || []).push(a.id); })); BOXES.forEach(b => { ACT_BY_PROD[b.id] = [...new Set(b.items.flatMap(i => ACT_BY_PROD[i] || []))]; }); }
+function renderStore(focus){
+  stIndex(); S.cart = S.cart || {}; const cat = renderStore.cat || 'all';
+  $('#stChips').innerHTML = [['all','كل حاجة']].concat(Object.entries(ST_CATS)).map(([k, v]) => `<button type="button" data-st-cat="${k}" aria-pressed="${k === cat}">${v}</button>`).join('');
+  const list = ST_ALL.filter(p => cat === 'all' || p.c === cat);
+  $('#stGrid').innerHTML = list.map(stCard).join('');
+  renderCart();
+  if (focus) { const el = document.getElementById('sp-' + focus); if (el) { setTimeout(() => { el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('st-hi'); setTimeout(() => el.classList.remove('st-hi'), 2200); }, 60); } }
+}
+function renderCart(){
+  const ids = Object.keys(S.cart || {}).filter(id => S.cart[id] > 0), n = ids.reduce((s, id) => s + S.cart[id], 0);
+  const tot = ids.reduce((s, id) => s + stById(id).price * S.cart[id], 0);
+  $('#stCartN').textContent = toAr(n); $('#stCartBtn').hidden = !n;
+  $('#stCartBody').innerHTML = n ? `${ids.map(id => { const p = stById(id); return `<div class="st-line"><span>${esc(p.t)}</span><div class="st-qty sm"><button type="button" data-cart-dec="${id}" aria-label="أقل">−</button><b>${toAr(S.cart[id])}</b><button type="button" data-cart-add="${id}" aria-label="زوّدي">+</button></div><b>${egp(Math.round(p.price * S.cart[id] * 100) / 100)}</b></div>`; }).join('')}
+    <div class="st-tot"><span>الإجمالي</span><b>${egp(Math.round(tot * 100) / 100)}</b></div><p class="muted" style="font-size:13.5px">التوصيل والدفع هيتحددوا مع فتح المتجر.</p>
+    <button type="button" class="btn btn-green" style="width:100%" data-toast="المتجر لسه تجريبي. مع الإطلاق الطلب هيكمل بالدفع عن طريق Paymob">كمّلي الطلب</button>` : '<p class="muted">السلة فاضية.</p>';
+}
+function toolShopHtml(a){
+  const m = shopForTools(a); if (!m.length) return '';
+  return `<div class="st-need"><b>🛒 مش عندك الأدوات دي؟</b><span>اطلبيها من متجر غرس:</span>${m.map(o => `<a href="#store-${o.p.id}">${o.plus ? '➕ ' : ''}${esc(o.p.t)} <small>${egp(o.p.price)}</small></a>`).join('')}</div>`;
+}
+function storeClicks(e){
+  const c = e.target.closest('[data-st-cat]'); if (c) { renderStore.cat = c.dataset.stCat; renderStore(); return; }
+  const a = e.target.closest('[data-cart-add]'); if (a) { const id = a.dataset.cartAdd; S.cart = S.cart || {}; S.cart[id] = (S.cart[id] || 0) + 1; save(); if (curPage === 'store') renderStore(); toast('اتضاف للسلة 🛒'); return; }
+  const d = e.target.closest('[data-cart-dec]'); if (d) { const id = d.dataset.cartDec; S.cart[id] = Math.max(0, (S.cart[id] || 0) - 1); if (!S.cart[id]) delete S.cart[id]; save(); renderStore(); return; }
+  if (e.target.closest('#stCartBtn')) { $('#stCart').classList.toggle('open'); return; }
+  if (e.target.closest('[data-cart-close]')) { $('#stCart').classList.remove('open'); return; }
+}
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -2550,10 +2696,10 @@ const play = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l1
 const SER_ILL = {motor:'motor', values:'values', science:'science', art:'art', letters:'letters', life:'life'};
 
 /* ---------- nav ---------- */
-const NAV = [['activities','الأنشطة'],['videos','الفيديوهات'],['challenge','تحدّي الأسبوع'],['plans','الباقات'],['mine','باقتي'],['parents','ركن الأهل'],['nurseries','للحضانات']];
+const NAV = [['activities','الأنشطة'],['videos','الفيديوهات'],['challenge','تحدّي الأسبوع'],['plans','الباقات'],['mine','باقتي'],['store','المتجر'],['parents','ركن الأهل'],['nurseries','للحضانات']];
 $('#nav').innerHTML = NAV.map(([k,l]) => `<a href="#${k}" data-r="${k}">${l}</a>`).join('');
 $('#drawerPanel').innerHTML = `<div style="margin-bottom:12px">${document.querySelector('.logo').innerHTML}</div>` +
-  [['home','الرئيسية'],...NAV,['mytree','شجرة طفلي'],['printables','للطباعة'],['store','المتجر'],['about','عن غرس']].map(([k,l]) => `<a href="#${k}">${l}</a>`).join('') +
+  [['home','الرئيسية'],...NAV,['mytree','شجرة طفلي'],['printables','للطباعة'],['about','عن غرس']].map(([k,l]) => `<a href="#${k}">${l}</a>`).join('') +
   `<a class="btn btn-green" style="margin-top:14px;color:#fff" href="#today">نشاط النهارده</a>`;
 const drawer = $('#drawer');
 const openDrawer = o => { drawer.classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); };
@@ -2755,7 +2901,7 @@ function renderDetail(id){
     <aside style="display:flex;flex-direction:column;gap:20px">
       <div class="card tools" style="padding:26px"><h2 class="ttl" style="font-size:24px;margin-bottom:6px">هتحتاجي إيه؟</h2>
         ${a.tools.map((t,i)=>`<label><input type="checkbox" data-tool="${i}"><span>${esc(t)}</span></label>`).join('')}
-        <p class="muted" style="font-size:15px;margin-top:6px" id="toolMsg">علّمي على اللي جهّزتيه</p></div>
+        <p class="muted" style="font-size:15px;margin-top:6px" id="toolMsg">علّمي على اللي جهّزتيه</p>${toolShopHtml(a)}</div>
       <div class="card timer" style="padding:22px 26px">
         <div class="ring"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#e9dfcb" stroke-width="10"/><circle id="tRing" cx="55" cy="55" r="46" fill="none" stroke="#f5b83d" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg><b id="tTxt"></b></div>
         <div style="display:flex;flex-direction:column;gap:8px"><b class="ttl" style="font-size:20px">مؤقّت النشاط</b><div style="display:flex;gap:8px"><button class="btn btn-green btn-sm" id="tGo" type="button">ابدئي</button><button class="btn btn-ghost btn-sm" id="tReset" type="button">من الأول</button></div></div></div>
@@ -3044,6 +3190,7 @@ function mineView(){
   $('#mnReport').innerHTML = `<div class="mn-rep">${Object.keys(SERIES).map(k => { const tot = all.filter(d => d.a.s === k).length, n = bySk[k] || 0; return tot ? `<div class="r"><span>${SERIES[k].label}</span><div class="mn-bar"><i style="width:${Math.round(n / tot * 100)}%;background:${SK_COL[k]}"></i></div><span>${toAr(n)}/${toAr(tot)}</span></div>` : ''; }).join('')}</div><div class="mn-note">${doneN ? `🌱 ${esc(nm)} ${Gk('عمل', 'عملت')} ${toAr(doneN)} ${doneN > 2 ? 'أنشطة' : 'نشاط'} لحد دلوقتي${top ? `، وأكتر حاجة ${Gk('بيحبها', 'بتحبها')}: ${SERIES[top[0]].label}` : ''}. كمّلي كده!` : `لسه مفيش أنشطة متعلّم عليها لـ${esc(nm)}. ابدئي بنشاط النهارده، ١٠ دقايق بس.`}</div>`;
   $('#mnFiles').innerHTML = [['ابدئي هنا', 'إزاي تستخدمي الباقة، صفحتين', 'PDF', 'var(--green-soft)'], ['أنشطة الشهر', isFam ? `لمراحل ${[...new Set(kids.map(k => stageOf(k.age)))].join(' و')}` : `٢٠ نشاط لمرحلة ${stageOf(age)}`, 'PDF', 'var(--sun-soft)'], ...(isFam ? [['أنشطة الإخوات', '٤ أنشطة للاتنين سوا', 'PDF', 'var(--sky-soft)']] : []), ['قايمة أدوات الشهر', 'كل اللي هتحتاجيه من البيت', 'PDF', 'var(--sky-soft)'], ['أوراق الطباعة', '٦ صفحات تلوين وقص', 'PDF', 'var(--clay-soft)']]
     .map(([t, d, k, bg]) => `<div class="mn-file"><span class="ic" style="background:${bg}">${k}</span><span><b>${t}</b><small>${d}</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="التحميل هيتفعّل مع أول باقة حقيقية">تحميل</button></div>`).join('');
+  $('#mnFiles').insertAdjacentHTML('afterbegin', `<div class="mn-file"><span class="ic" style="background:var(--sun)">جديد</span><span><b>ملحق «يومنا»</b><small>كروت الروتين، ولوحة النجوم، والجمل الجاهزة. ٨ صفحات</small></span><a class="btn btn-green btn-sm" href="files/ghars-jan-2027-yomna.pdf" target="_blank" rel="noopener" download>تحميل</a></div>`);
   $('#mnChallenge').innerHTML = `<h2 class="ttl mn-h2">تحدّي الشهر 🏅</h2><p><b>«${MONTH.cert}»</b>: في الأسبوع الرابع، ${esc(nm)} ${Gk('يكمّل', 'تكمّل')} ٥ أنشطة ورا بعض ${Gk('وياخد', 'وتاخد')} شهادة باسم${Gk('ه', 'ها')} وجايزة من ماما.${isFam ? ' وكل طفل في البيت ليه شهادته.' : ''}</p><div class="row-btns" style="justify-content:flex-start;margin-top:10px"><a class="btn btn-sun btn-sm" href="#challenge">جهّزي جايزة ماما</a></div>`;
   $('#mnCommunity').innerHTML = `<div class="mn-file"><span class="ic" style="background:var(--green-soft)">💬</span><span><b>جروب المشتركين</b><small>صور، وأسئلة، وسؤال الأسبوع</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="هنا هيتحط رابط جروب المشتركين">ادخلي</button></div><div class="mn-file"><span class="ic" style="background:var(--sun-soft)">🎥</span><span><b>لايف الأهل الشهري</b><small>الخميس ٢٨ يناير، ٩ بالليل</small></span><button class="btn btn-ghost btn-sm" type="button" data-toast="هنفكّرك قبلها بيوم">فكّريني</button></div>`;
   $('#mnMonths').innerHTML = [[MONTH.next.icon, `${MONTH.next.name}: ${MONTH.next.theme}`, `بتوصلك يوم ${MONTH.next.ready}`], ['💐', 'مارس: عيلتي', 'عيد الفطر وعيد الأم'], ['🌷', 'أبريل: الربيع والزرع', 'تجارب برّه البيت']]
@@ -3064,6 +3211,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-mn-done]'); if (b) { const DM = doneMapOf(Math.min(S.kidIdx || 0, mineKids(true).length - 1)); const id = b.dataset.mnDone; if (DM[id]) delete DM[id]; else DM[id] = Date.now(); save(); mineView(); toast(DM[id] ? 'ورقة جديدة في الشجرة 🌱' : 'اتشال'); }
 });
 document.addEventListener('click', dailyClicks);
+document.addEventListener('click', storeClicks);
 document.addEventListener('change', dailyChange);
 document.addEventListener('submit', e => {
   if (e.target.id !== 'mnAddForm') return; e.preventDefault();
@@ -3144,8 +3292,6 @@ $('#printGrid').innerHTML = PRINTS.map(p=>`<div class="card prod"><div class="pi
   <svg width="120" height="150" viewBox="0 0 110 140" aria-hidden="true" style="transform:rotate(-4deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.15))"><rect x="8" y="8" width="94" height="124" rx="10" fill="#fff8ec"/><rect x="22" y="26" width="66" height="10" rx="5" fill="#e9dfcb"/><rect x="22" y="46" width="48" height="10" rx="5" fill="#e9dfcb"/><circle cx="34" cy="92" r="14" fill="#f5b83d"/><path d="M60 110a28 28 0 0 1 28-28a28 28 0 0 1-28 28z" fill="#6fb35a"/></svg></div>
   <div class="body"><b class="ttl" style="font-size:21px">${p.t}</b><p class="muted" style="font-size:15px">${p.d}</p>
   <button class="btn ${p.free?'btn-green':'btn-ghost'} btn-sm" data-print="${p.free?1:0}" style="margin-top:auto">${p.free?'حمّلي مجانًا':(p.price||'')+'، اطلبيها'}</button></div></div>`).join('');
-$('#prodGrid').innerHTML = PRODUCTS.map(p=>`<div class="card prod"><div class="pic ${p.cls}">${ILL.pack().replace('<svg ','<svg style="max-height:180px" ')}</div>
-  <div class="body"><b class="ttl" style="font-size:22px">${p.t}</b><p class="muted">${p.d}</p><span style="font-weight:800;margin-top:auto">${p.p}</span></div></div>`).join('');
 $('#nFeatures').innerHTML = [['خطة شهرية جاهزة','نشاط جماعي لكل يوم، مقسّم حسب السن، ومعاه الأهداف والمهارات.'],['توفير وقت المعلمة','كل اللي محتاجاه في صفحة واحدة: الأدوات والخطوات وإدارة المجموعة.'],['أوراق للفصل كله','كروت وجداول وشهادات بشعار حضانتك.'],['تقرير للأهل','ورقة أسبوعية للأهل فيها اللي اتعلّمه طفلهم ونشاط يكمّلوه في البيت.'],['تدريب للمعلمات','جلسة أونلاين في أول الاشتراك عن التعلّم باللعب.'],['سعر مرن','حسب عدد الفصول، وخصم على التعاقد السنوي.']]
   .map(([t,d],i)=>`<div class="card" style="padding:26px"><span class="ttl" style="display:inline-flex;width:46px;height:46px;border-radius:14px;background:${['var(--sun-soft)','var(--green-soft)','var(--sky-soft)','var(--clay-soft)','var(--sun-soft)','var(--green-soft)'][i]};align-items:center;justify-content:center;font-size:22px">${toAr(i+1)}</span><h3 class="ttl" style="font-size:22px;margin-top:10px">${t}</h3><p class="muted">${d}</p></div>`).join('');
 $('#nForm').addEventListener('submit', e=>{ e.preventDefault();
@@ -3202,6 +3348,7 @@ function route(){
   let page=h, arg='', anchor=null;
   if (h==='today') { location.replace('#activity-'+today.id); return; }
   if (h.startsWith('activity-')) { page='activity'; arg=h.slice(9); }
+  else if (h.startsWith('store-')) { page='store'; arg=h.slice(6); }
   else if (h.startsWith('activities-age-')) { page='activities'; Object.assign(st,{age:h.slice(15),skill:'all',mood:'all',place:'all',time:'all'}); }
   else if (h.startsWith('activities-mood-')) { page='activities'; Object.assign(st,{mood:h.slice(16),age:S.child.age?String(S.child.age):'all',skill:'all',place:'all',time:'all'}); }
   else if (h.startsWith('activities-skill-')) { page='activities'; Object.assign(st,{skill:h.slice(17),age:S.child.age?String(S.child.age):'all',mood:'all',place:'all',time:'all'}); }
@@ -3217,9 +3364,10 @@ function route(){
   if(page==='mytree'||page==='home') renderTree();
   if(page==='challenge') renderWeek();
   if(page==='mine') mineView();
+  if(page==='store') renderStore(arg);
   if(page==='checkout'){ $('#coForm').hidden=false; $('#coDone').hidden=true; renderCheckout(); }
   document.title = page==='home' ? 'غرس | كل يوم بذرة' : ((document.querySelector('#p-'+page+' h1')||{}).textContent||'غرس') + ' | غرس';
-  if(anchor) anchor.scrollIntoView(); else window.scrollTo(0,0);
+  if(anchor) anchor.scrollIntoView(); else if(!(page==='store'&&arg)) window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
 route();
