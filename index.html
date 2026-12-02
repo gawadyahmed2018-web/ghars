@@ -343,6 +343,57 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
 
+/* daily plan, SOS, stars */
+.mn-dayc{padding:26px}
+.dy-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.dy-head h2{font-size:32px}
+.dy-ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--leaf) calc(var(--p)*1%),var(--line) 0)}
+.dy-ring b{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px}
+.dy-q{font-weight:800;margin:14px 0 8px}
+.dy-types,.dy-en{display:flex;flex-wrap:wrap;gap:8px}
+.dy-types button,.dy-en button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:800 15px Tajawal,sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.dy-types button[aria-checked=true],.dy-en button[aria-checked=true]{border-color:var(--green);background:var(--green-soft)}
+.dy-low{background:var(--green-soft);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px}
+.dy-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.dy-it{display:grid;grid-template-columns:34px 40px 1fr;gap:10px;align-items:start;background:var(--cream);border-radius:20px;padding:14px}
+.dy-it.on{background:#eef6e9}
+.dy-it.on .dy-tx>b{text-decoration:line-through;text-decoration-color:var(--leaf);text-decoration-thickness:3px}
+.dy-chk{width:32px;height:32px;border-radius:10px;border:2.5px solid var(--green);background:#fff;cursor:pointer;margin-top:4px;position:relative}
+.dy-chk[aria-pressed=true]{background:var(--green)}
+.dy-chk[aria-pressed=true]::after{content:"";position:absolute;inset:6px 9px 9px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.dy-ic{font-size:28px;line-height:1.2;text-align:center}
+.dy-tx small{color:var(--clay);font-weight:800;font-size:13px}
+.dy-tx b{display:block;font-size:18px;margin:2px 0 4px}
+.dy-tx p{font-size:15px;color:var(--muted);margin:0 0 8px}
+.dy-tx .dy-solo{background:#fff;border-radius:12px;padding:8px 10px;color:var(--ink)}
+.dy-done{background:var(--sun-soft);border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:700}
+.mn-sos{background:var(--clay-soft)}
+.sos-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sos-chips button{border:0;background:#fff;border-radius:999px;padding:7px 12px;font:700 14px Tajawal,sans-serif;color:var(--ink);cursor:pointer}
+.sos-chips button:hover{background:var(--cream)}
+.sos-fab{position:fixed;bottom:22px;left:92px;z-index:40;border:0;border-radius:999px;background:var(--clay);color:#fff;font:800 16px Tajawal,sans-serif;padding:13px 20px;box-shadow:0 8px 24px rgba(34,48,31,.25);cursor:pointer}
+.sos h2{font-size:clamp(26px,4vw,34px);margin:6px 0 14px}
+.sos h3{font-size:18px;margin:16px 0 6px}
+.sos-say{background:var(--green);color:var(--cream);border-radius:20px;padding:16px 18px}
+.sos-say small{display:block;opacity:.8;font-weight:700}
+.sos-say b{font-size:20px;line-height:1.6}
+.sos-steps{padding-inline-start:22px;display:grid;gap:6px}
+.sos-age{background:var(--sun-soft);border-radius:16px;padding:12px 14px;margin-top:12px}
+.sos-more{border-bottom:1px dashed var(--line);padding:10px 0}
+.sos-more summary{cursor:pointer;font-weight:800}
+.sos-more ul{padding-inline-start:20px;margin-top:6px}
+.sos-red{background:var(--clay-soft);border-radius:16px;padding:12px 14px;margin:14px 0 8px;font-size:15px}
+.sos-doc{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.sos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sos-grid button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:16px 10px;font:800 15px Tajawal,sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.sos-grid button span{font-size:32px}
+.sos-grid button:hover{border-color:var(--clay)}
+.st-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.st{width:52px;height:52px;border-radius:14px;border:2px dashed var(--sun);background:#fff;font-size:30px;color:var(--line);cursor:pointer;line-height:1}
+.st.on{background:var(--sun);border-style:solid;color:#fff}
+.st-lbl{display:block;font-weight:800;font-size:14.5px;margin-bottom:6px}
+@media (max-width:640px){.sos-grid{grid-template-columns:1fr 1fr}.dy-it{grid-template-columns:30px 1fr}.dy-ic{display:none}.mn-dayc{padding:18px}.sos-fab{bottom:28px;left:88px;font-size:15px;padding:12px 16px}}
+
 .co-seg{display:inline-flex;background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:4px;gap:4px;align-self:flex-start}
 .co-seg button{border:0;background:none;font:800 15px Tajawal,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--ink)}
 .co-seg button[aria-pressed=true]{background:var(--green);color:#fff}
@@ -861,17 +912,21 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
     </div>
     <div id="mineDash" hidden>
       <div class="demo-bar" id="mineDemoBar">🧪 <b>عرض تجريبي:</b> بنعرض باقة يناير ٢٠٢٧ كأن النهارده <b id="mineToday"></b>. مع الإطلاق كل ده هيبقى على حساب الأم الحقيقي. <span class="co-seg" id="mnDemoType" style="vertical-align:middle;margin-inline-start:6px"><button type="button" data-demo-type="c">باقة طفل</button><button type="button" data-demo-type="f">باقة العيلة</button></span></div>
+      <button type="button" class="sos-fab" id="sosFab">🆘 أعمل إيه دلوقتي؟</button>
       <div class="mn-kids" id="mnKids"></div><div id="mnAddWrap"></div>
       <div class="mn-hero" id="mnHero"></div>
       <div class="mn-stats" id="mnStats"></div>
       <div class="mn-grid">
         <div class="mn-col">
-          <div class="card mn-today" id="mnToday"></div>
+          <div class="card mn-dayc" id="mnDay"></div>
+          <div class="card mn-today" id="mnToday" hidden></div>
           <div class="card mn-box"><div class="mn-head"><h2 class="ttl">خطة الشهر</h2><span class="muted" id="mnPlanNote"></span></div><div id="mnPlan"></div></div>
           <div class="card mn-box" id="mnSibsBox" hidden><div class="mn-head"><h2 class="ttl">أنشطة الإخوات 👫</h2><span class="muted">٤ في الشهر، الكبير مساعد ماما</span></div><div id="mnSibs"></div></div>
           <div class="card mn-box"><div class="mn-head"><h2 class="ttl">تقرير الشهر لحد دلوقتي</h2><span class="muted">التقرير الكامل بيوصلك آخر الشهر</span></div><div id="mnReport"></div></div>
         </div>
         <aside class="mn-col">
+          <div class="card mn-box mn-sos" id="mnSosBox"></div>
+          <div class="card mn-box" id="mnStars"></div>
           <div class="card mn-box"><h2 class="ttl mn-h2">ملفات الشهر</h2><div id="mnFiles"></div></div>
           <div class="card mn-box mn-challenge" id="mnChallenge"></div>
           <div class="card mn-box"><h2 class="ttl mn-h2">عيلة غرس</h2><div id="mnCommunity"></div></div>
@@ -2194,6 +2249,274 @@ const PRODUCTS = [
 const WEEK = [['السبت','رتّب لعبك بنفسك'],['الأحد','ساعد في تحضير الأكل'],['الاتنين','قول شكرًا ٣ مرات'],['التلات','ازرع بذرة في كوباية'],['الأربع','ارسم حد بتحبه وادّيهوله'],['الخميس','العب لعبة من غير شاشة'],['الجمعة','احكي لأهلك أحلى يوم']];
 
 
+/* ---------- غرس: خطة النهارده + أعمل إيه دلوقتي + لوحة النجوم ---------- */
+/* content follows "منهج غرس: الإطار التربوي الكامل" (sections 3–7). Text tokens: [ولد|بنت], {n} = child's name */
+const fillK = (s, kid) => String(s).replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, b, g) => kid.g === 'g' ? g : b).replace(/\{n\}/g, kid.name);
+const bandOf = age => age <= 2 ? 'a' : age === 3 ? 'b' : 'c';
+
+const DAY_TYPES = {
+  home:    {i:'🏠', t:'يوم بيت',        s:'معظم اليوم في البيت'},
+  nursery: {i:'🏫', t:'يوم حضانة',      s:'برّه البيت كام ساعة'},
+  weekend: {i:'👨‍👩‍👧', t:'ويك إند',       s:'العيلة كلها موجودة'},
+  eid:     {i:'🎉', t:'عيد أو زيارات',  s:'ناس كتير وسهر'},
+  sick:    {i:'🤒', t:'{n} عيان',       s:'طاقته قليلة'},
+  travel:  {i:'🚗', t:'سفر أو مشاوير',  s:'عربية وانتظار'},
+  ramadan: {i:'🌙', t:'رمضان',          s:'مواعيد متغيرة'}
+};
+const ENERGY = {
+  hi:  {i:'🔋', t:'طاقتي عالية'},
+  mid: {i:'🙂', t:'طاقتي متوسطة'},
+  low: {i:'😮‍💨', t:'يوم صعب'}
+};
+const AM = {
+  a:'أغنية الصبح نفسها كل يوم، و{n} [يختار|تختار] بين تيشيرتين، وفطار على السفرة من غير شاشة.',
+  b:'نفس الأغنية، و{n} [يلبس|تلبس] البنطلون والشراب لوحد[ه|ها]، وكارت صور فيه خطوات الصبح.',
+  c:'{n} [يلبس|تلبس] لوحد[ه|ها] وانتي بتساعدي في الزراير بس، و[يحط|تحط] طبق[ه|ها]، و[يشيل|تشيل] كارت كل خطوة [يخلّصها|تخلّصها].'
+};
+const CAN = {
+  a:['[يشيل|تشيل] الشوز في مكانها','[يرمي|ترمي] الحفاضة في الزبالة','[يجيب|تجيب] كوبايت[ه|ها] من المطبخ','[يحط|تحط] الهدوم الوسخة في السبت'],
+  b:['[يلبس|تلبس] الشراب لوحد[ه|ها]','[يحط|تحط] الهدوم في السبت','[يرتّب|ترتّب] اللعب في الصندوق','[يمسح|تمسح] الترابيزة بفوطة'],
+  c:['[يصب|تصب] مية من إبريق صغير','[يجهّز|تجهّز] السفرة: معالق وفوط','[يسقي|تسقي] الزرع','[يرتّب|ترتّب] السرير بشكل بسيط','[يطبّق|تطبّق] الفوط']
+};
+const PRIDE = [
+  'امدحي حاجة محددة: «إنت بنيت برج عالي خالص!» بدل «برافو».',
+  'كرري كلامه: لو قال «عربية حمرا» قولي «آه، عربية حمرا بتجري».',
+  'قلّدي لعبه: لو بيرص مكعبات، رصي جنبه زيه بالظبط.',
+  'اوصفي اللي بيعمله زي المذيع: «إنت حطيت الأزرق فوق الأحمر».',
+  'استمتعي وبيّني إنك مبسوطة. وممنوع أوامر أو أسئلة كتير أو تصحيح.'
+];
+const BED = 'حمام ← بيجامة ← سنان ← قصة (٢ أو ٣ بس) ← «أحلى حاجة النهارده» ← حضن ونور واطي.';
+
+function dayBlocks(type, en, kid, ctx){
+  const band = bandOf(kid.age), dn = ctx.dayN, pick = (arr) => arr.at(dn % arr.length);
+  const pool = ACTS.filter(a => a.y.includes(kid.age));
+  const alt = (f) => pool.filter(f).at(dn % Math.max(1, pool.filter(f).length)) || ctx.ta;
+  let act = ctx.ta, spMin = kid.age <= 2 ? 5 : 10;
+  const B = {
+    am:  {k:'am',  w:'الصبح', ic:'☀️', t:'روتين الصبح', d:AM[band]},
+    can: {k:'can', w:'الصبح', ic:'💪', t:'مهمة «أنا أقدر»', d:'{n} ' + pick(CAN[band]) + '. وامدحي المحاولة حتى لو مش مظبوطة.'},
+    sp:  {k:'sp',  w:'العصر', ic:'💚', t:`وقت غرس الخاص، ${toAr(spMin)} دقايق`, d:'{n} [يختار|تختار] اللعبة و[يقود|تقود]، وانتي تمشي ورا[ه|ها]. تريكة النهارده: ' + pick(PRIDE)},
+    mv:  {k:'mv',  w:'العصر', ic:'🏃', t:'وقت حركة', d:'جري أو نط أو رقص، في البلكونة أو الجنينة. ٢٠ دقيقة على الأقل.'},
+    bed: {k:'bed', w:'بالليل', ic:'🌙', t:'روتين النوم', d:BED}
+  };
+  let list = [];
+  const actB = () => ({k:'act', w:'الضهر', ic:'🌱', t:act.t, d:act.d, act, extra:act.solo ? '[يكمّل|تكمّل] لوحد[ه|ها]: ' + act.solo : ''});
+  if (type === 'home') list = [B.am, B.can, actB(), B.sp, B.mv, B.bed];
+  if (type === 'nursery') {
+    act = alt(a => a.min <= 10);
+    list = [Object.assign({}, B.am, {d:'صحيان بدري بنفس الأغنية، وفطار سريع على السفرة. وقوليله مين هيوصّله ومين هيرجّعه.'}),
+      {k:'talk', w:'بعد الرجوع', ic:'🗣', t:'«احكيلي يومك»', d:'بدل «عملت إيه؟» اسألي: «مين لعبت معاه؟» و«إيه أكتر حاجة ضحّكتك؟». واسمعي من غير تصحيح.'},
+      Object.assign(actB(), {w:'العصر'}), B.sp, B.bed];
+  }
+  if (type === 'weekend') {
+    list = [B.am, {k:'fam', w:'الضهر', ic:'👨‍👩‍👧', t:'نشاط العيلة', d:ctx.fam + '. كل واحد في البيت ليه دور.'},
+      {k:'dad', w:'العصر', ic:'🧔', t:'وقت بابا الخاص', d:`النهارده بابا ياخد الوقت الخاص بدل ماما، ${toAr(spMin)} دقايق و{n} [يقود|تقود]. وانتي خدي الوقت ده لنفسك.`},
+      B.mv, Object.assign({}, B.bed, {d:BED + ' ونفس ميعاد الأيام العادية، أو متأخر ساعة بالكتير.'})];
+  }
+  if (type === 'eid') {
+    act = alt(a => a.min <= 10 && a.tools.length <= 3);
+    list = [{k:'prep', w:'قبل الخروج', ic:'🎒', t:'جهّزي {n} قبل الزيارة', d:'قوليله هنروح فين، ومين هناك، وهنقعد قد إيه. وخدي شنطة صغيرة فيها ورق وألوان ولعبة واحدة.'},
+      Object.assign(actB(), {w:'وقت الزيارة', ic:'🧸', t:'نشاط الشنطة: ' + act.t}),
+      {k:'calm', w:'لو الدوشة كترت', ic:'🫧', t:'ركن هادي', d:'خدي {n} أوضة هادية ٥ دقايق: مية، وحضن، ونَفَس عميق. ده مش عقاب، ده راحة.'},
+      Object.assign({}, B.bed, {d:'لو سهر، اعملي الروتين بنسخة قصيرة: بيجامة، سنان، حضن. وبكرة يرجع الميعاد العادي.'})];
+  }
+  if (type === 'sick') {
+    act = alt(a => a.moods.includes('calm') || a.moods.includes('sleep'));
+    list = [{k:'hug', w:'طول اليوم', ic:'🤗', t:'الحضن هو النشاط', d:'مفيش مهام ولا تحديات النهارده. قصص، وصلصال في السرير، وأغاني هادية.'},
+      Object.assign(actB(), {w:'لو [صحصح|صحصحت] شوية', ic:'🛏', d:act.d + ' نسخة هادية في السرير.'}),
+      {k:'doll', w:'العصر', ic:'🩺', t:'«دكتور للعروسة»', d:'{n} [يكشف|تكشف] على العروسة و[يديها|تديها] الدوا. بيساعده يفهم اللي بيحصل له وميخافش.'},
+      Object.assign({}, B.bed, {d:'نوم بدري، وقصة واحدة، وحضن طويل.'})];
+  }
+  if (type === 'travel') {
+    act = alt(a => a.place === 'car');
+    list = [Object.assign({}, B.am, {d:'قوليله من الصبح: «النهارده هنروح... وهنركب العربية قد حلقتين كرتون». الطفل بيهدى لما يعرف اللي جاي.'}),
+      Object.assign(actB(), {w:'في الطريق'}),
+      {k:'wait', w:'وقت الانتظار', ic:'⏳', t:'ألعاب الانتظار', d:'«أنا شايفة حاجة لونها...» و«مين يلاقي عربية حمرا» و«يلا نعدّ الشجر». والشاشة آخر حل مش أول حل.'},
+      Object.assign({}, B.mv, {w:'كل ساعة ونص', d:'وقفة صغيرة {n} [يجري|تجري] فيها ويتمطّع.'}), B.bed];
+  }
+  if (type === 'ramadan') {
+    act = alt(a => a.s === 'art');
+    list = [B.am, Object.assign(actB(), {w:'قبل الفطار'}),
+      {k:'iftar', w:'قبل المغرب', ic:'🍽', t:'مهمة الفطار', d:'{n} [يحط|تحط] التمر على السفرة و[يعدّ|تعدّ] الكوبايات. أحلى «أنا أقدر» في رمضان.'},
+      B.sp, Object.assign({}, B.bed, {d:'النوم بيتأخر في رمضان، بس خليه في ميعاد ثابت كل ليلة بنفس الترتيب: ' + BED})];
+  }
+  if (en === 'low') {
+    const keep = new Set(['sp','bed','hug','dad','prep','calm']);
+    list = list.filter(b => keep.has(b.k));
+    if (!list.find(b => b.k === 'sp' || b.k === 'hug' || b.k === 'dad')) list.unshift(Object.assign({}, B.sp, {t:'وقت غرس الخاص، ٥ دقايق'}));
+    list = list.map(b => b.k === 'sp' ? Object.assign({}, b, {t:'وقت غرس الخاص، ٥ دقايق بس'}) : b);
+  } else if (en === 'mid') {
+    list = list.filter(b => b.k !== 'mv').map(b => b.k === 'act' ? Object.assign({}, b, {extra:''}) : b);
+  } else if (en === 'hi' && !['sick'].includes(type)) {
+    const b2 = pool.filter(a => a.id !== act.id && a.s !== act.s).at((dn * 7) % Math.max(1, pool.length - 1));
+    if (b2) list.splice(list.length - 1, 0, {k:'bonus', w:'لو لسه فيه وقت', ic:'⭐', t:'نشاط زيادة: ' + b2.t, d:b2.d, act:b2});
+  }
+  return list.map(b => Object.assign({}, b, {w:fillK(b.w, kid), t:fillK(b.t, kid), d:fillK(b.d, kid), extra:b.extra ? fillK(b.extra, kid) : ''}));
+}
+
+/* ---------- SOS: أعمل إيه دلوقتي؟ ---------- */
+const SOS = [
+  {k:'tantrum', i:'😤', t:'نوبة غضب وصريخ',
+    why:'مخه لسه مش قادر يتحكم في الإحباط. ده طبيعي جدًا من سنتين لـ٤، ومش معناه إنك فشلتي.',
+    steps:['خليكي هادية وقريبة. صوتك الهادي هو اللي هيهدّيه.','سمّي الشعور: «[إنت زعلان|إنتي زعلانة] قوي عشان...».','مفيش كلام كتير ولا تفاوض دلوقتي. ولو في مكان عام، شيليه لمكان هادي.','أول ما يهدى: حضن. ومن غير محاضرة.'],
+    age:{a:'في السن ده متشرحيش. شيليه من المكان، أو شتّتيه بحاجة تانية.', b:'اقعدي جنبه لحد ما يهدى (تهدئة مع ماما). ولما يهدى قوليله: «كنت [زعلان|زعلانة]، وبعدين هديت».', c:'بعد ما يهدى، اتكلموا: «لما تزعل قوي المرة الجاية، نعمل إيه؟ نخبط المخدة؟ ناخد نفس؟»'},
+    say:'«[إنت زعلان|إنتي زعلانة] قوي. أنا هنا جنبك. لما تهدى هنتكلم.»',
+    prevent:['الجوع والنوم والانتقالات المفاجئة هم أكبر أسباب العصبية.','إنذار قبلها: «كمان ٥ دقايق ونقفل اللعب».','اختيار محدود: «تلبس الأزرق ولا الأحمر؟»'],
+    doc:'لو النوبات بتطول أكتر من ٢٥ دقيقة أو فيها إيذاء لنفسه، أو بتزيد بعد ٥ سنين.'},
+  {k:'hit', i:'👊', t:'بيضرب أو بيعض',
+    why:'مش عارف يعبّر بالكلام لسه، أو بيجرّب رد الفعل. مش معناه إنه طفل عنيف.',
+    steps:['امسكي إيده بهدوء: «مش هسمحلك تضرب».','اهتمي بالمضروب الأول، مش بالضارب.','سمّي الشعور: «[إنت زعلان|إنتي زعلانة] عشان خد اللعبة».','ادّيله بديل: «قول: لأ! دي بتاعتي».'],
+    age:{a:'ابعديه عن الموقف فورًا، وارجعي للعب بعد دقيقة. مفيش شرح طويل.', b:'تهدئة جنب ماما دقيقتين، وبعدين يرجع يلعب.', c:'وقت تهدئة ٤ أو ٥ دقايق، وبعدين يصلّح: «هات للأخ ثلج» أو «ساعده يبني البرج تاني».'},
+    say:'«مش هسمحلك تضرب. الضرب بيوجع. لما تزعل قول: أنا زعلان.»',
+    prevent:['علّميه كلمات الزعل في وقت الهدوء: «لأ!» و«أنا زعلان» و«دي بتاعتي».','لعبة «إيدين ناعمة» و«نخبط المخدة مش الناس».','امدحيه أول ما يستنى أو يطلب بالكلام.'],
+    doc:'لو الضرب بيحصل كل يوم ومش بيقل خالص بعد شهر من الخطوات دي.'},
+  {k:'food', i:'🍽', t:'رافض الأكل',
+    why:'الأطفال من سنتين لـ٥ شهيتهم بتطلع وتنزل، ورفض الأكل الجديد طبيعي في السن ده.',
+    steps:['متضغطيش ومتفاوضيش: «مش جعان؟ ماشي».','سيبي الطبق قدامه ٢٠ أو ٣٠ دقيقة، وبعدين ارفعيه بهدوء.','مفيش أكل بديل مخصوص، ومفيش حلويات كمكافأة.','الوجبة الجاية في ميعادها العادي.'],
+    age:{a:'خليه يمسك الأكل بإيده ويلعب فيه شوية. ده جزء من التعلّم.', b:'حطي حاجة جديدة صغيرة جنب أكل بيحبه، ومن غير ما تقولي «دوق».', c:'خليه يشارك في التحضير، يغسل الخيار أو يقلّب. اللي بيعمله بإيده بيدوقه.'},
+    say:'«ماما بتقرر الأكل إيه وإمتى، وإنت بتقرر تاكل قد إيه.»',
+    prevent:['مفيش سناكس قبل الوجبة بساعة.','مفيش شاشة على السفرة.','الأكل الجديد ممكن يحتاج يظهر ١٠ مرات أو أكتر قبل ما يدوقه.'],
+    doc:'لو وزنه بينزل، أو بيرجّع كتير، أو أكله محدود جدًا في أنواع قليلة خالص.'},
+  {k:'sleep', i:'🌙', t:'مش عاوز ينام',
+    why:'غالبًا مش فاهم إن الوقت خلص، أو مش عاوز يسيبك. الروتين الثابت هو الحل الأقوى.',
+    steps:['ارجعي للروتين بنفس الترتيب: حمام، بيجامة، سنان، قصة، حضن.','لو قام، رجّعيه السرير بهدوء ومن غير كلام كتير.','ردود قصيرة ومملة: «وقت النوم دلوقتي».','نفس الكلام ونفس الهدوء كل مرة. الثبات هو اللي بيكسب.'],
+    age:{a:'اقعدي جنب السرير شوية، وكل يوم ابعدي الكرسي سنة صغيرة.', b:'لوحة نجوم: نجمة لكل ليلة [ينام|تنام] فيها في سرير[ه|ها].', c:'«ساعة النوم»: لما النور الأخضر يولّع الصبح [يقوم|تقوم]. وادّيه اختيار: «أنهي قصة النهارده؟»'},
+    say:'«وقت النوم دلوقتي. أنا بحبك، وهشوفك الصبح.»',
+    prevent:['مفيش شاشة قبل النوم بساعة.','نفس الميعاد كل يوم، وفي الويك إند متأخر ساعة بالكتير.','نشاط حركة كفاية بالنهار.'],
+    doc:'لو بيشخّر جامد كل ليلة، أو بيصحى مرعوب كتير، أو نومه قليل جدًا ومأثر على يومه.'},
+  {k:'toilet', i:'🚽', t:'تدريب الحمام',
+    why:'أغلب الأطفال بيكونوا جاهزين بين سنتين و٣ ونص. الجاهزية أهم من السن.',
+    steps:['علامات الجاهزية: بيقول قبل أو بعد، وبيفضل ناشف ساعتين، ومهتم بالحمام.','قعديه كل ساعة ونص، وبعد الأكل والصحيان.','الحوادث: «ولا يهمك، المرة الجاية». مفيش عقاب أبدًا.','امدحي محاولة القعدة نفسها، مش النتيجة بس.'],
+    age:{a:'لو مش جاهز، استني شهر وجرّبي تاني. ده مش سباق.', b:'لوحة نجوم فورية: ملصق بعد كل مرة نجحت.', c:'لو لسه فيه حوادث كتير بالنهار بعد ٤ سنين، دي حاجة تتسأل للدكتور.'},
+    say:'«ولا يهمك، الحوادث بتحصل. المرة الجاية هنروح الحمام بدري شوية.»',
+    prevent:['هدوم سهلة يقلعها لوحده.','كتاب أو أغنية مخصوصة للحمام.','متبدئيش التدريب وقت تغيير كبير، زي بيبي جديد أو نقل.'],
+    doc:'لو بعد ٤ سنين لسه مش مدرّب بالنهار، أو فيه ألم أو إمساك متكرر.'},
+  {k:'sib', i:'👶', t:'غيرة من أخوه',
+    why:'حاسس إن مكانه اتاخد. الغيرة شعور طبيعي، واللي ممنوع هو الأذى بس.',
+    steps:['سمّي الشعور: «[إنت زعلان|إنتي زعلانة] عشان ماما مشغولة مع البيبي».','متعاقبيهوش على الشعور، بس وقّفي الأذى.','ادّيله دور: «تعالى ساعدني، إنت الكبير».','وقت خاص ليه لوحده النهارده، حتى لو ٥ دقايق.'],
+    age:{a:'شيليه وحضنيه وإنتي بترضعي أو بتغيري للصغير. حضن الإيد التانية.', b:'«لعبة الأخ الكبير»: يجيب الحفاضة، يغني للبيبي.', c:'اتكلموا عن مشاعره: «إيه أصعب حاجة إن عندك أخ؟». واسمعي من غير دفاع.'},
+    say:'«إنت [ابني|بنتي] اللي [بحبه|بحبها] قوي، ومكانك محدش ياخده.»',
+    prevent:['٥ دقايق وقت خاص للكبير لوحده كل يوم.','متقارنيش: «شوف أخوك ساكت إزاي».','أنشطة الإخوات في غرس مصممة إن الكبير يبقى «مساعد ماما».'],
+    doc:'لو الأذى للصغير متكرر وخطير، أو الكبير رجع لسلوكيات صغيرة لفترة طويلة.'},
+  {k:'lie', i:'🤥', t:'بيكدب',
+    why:'تحت ٤ سنين ده غالبًا خيال مش كدب. ومن ٤ لـ٥ الكدب علامة إن مخه بيتطور، وغالبًا بيكدب خوفًا من العقاب.',
+    steps:['متسأليش سؤال إنتي عارفة إجابته: «إنت اللي كسرت الكوباية؟».','قولي اللي حصل: «الكوباية اتكسرت».','ركزي على الحل: «تعالى ننضّف سوا».','اشكري الصراحة أكتر من ما تعاقبي على الغلط.'],
+    age:{a:'في السن ده ده خيال، استمتعي بيه: «بجد؟ الأسد شرب العصير؟»', b:'فرّقي بين الحكاية والحقيقة: «دي حكاية حلوة. والحقيقة إيه؟»', c:'«لما تقولي الحقيقة، أنا مش هزعق. هنصلّح سوا». وقصص عن الصدق وقت النوم.'},
+    say:'«شكرًا إنك قلتلي الحقيقة. تعالى نصلّح سوا.»',
+    prevent:['عقاب أخف لما يقول الحقيقة.','ماما كمان بتقول «أنا غلطت» قدامه.','قصص عن الصدق، زي قيمة «الصدق» في أنشطة غرس.'],
+    doc:'لو الكدب كتير جدًا بعد ٥ سنين ومعاه سرقة أو إيذاء.'},
+  {k:'fear', i:'😨', t:'خايف (ضلمة، كلاب، دكتور)',
+    why:'الخيال بيكبر في السن ده، والخوف جزء طبيعي منه.',
+    steps:['متقوليش «مفيش حاجة تخوّف».','قولي: «[إنت خايف|إنتي خايفة]. أنا جنبك».','قرّبيه للحاجة دي واحدة واحدة.','امدحي الشجاعة الصغيرة: «إنت بصيت على الكلب من بعيد!»'],
+    age:{a:'خليكي قريبة، وحضن. ونور واطي في الأوضة.', b:'قصص ولعب تمثيل: «العروسة خايفة من الدكتور، نطمّنها إزاي؟»', c:'خطة شجاعة بخطوات: صورة كلب، بعدين كلب من بعيد، بعدين نلمسه.'},
+    say:'«[إنت خايف|إنتي خايفة]، وده عادي. أنا جنبك، وإحنا مع بعض.»',
+    prevent:['متخوّفيهوش أبدًا: «العفريت هييجي» أو «الدكتور هيديك حقنة».','حضّريه قبل الدكتور بلعبة «دكتور للعروسة».'],
+    doc:'لو الخوف مانعه من حاجات يومية كتير، أو مستمر وبيزيد.'},
+  {k:'screen', i:'📱', t:'بيصرخ عشان الموبايل',
+    why:'الشاشة بتشد المخ جامد، والقفل المفاجئ صعب على أي طفل.',
+    steps:['إنذار قبلها: «بعد الحلقة دي هنقفل».','اقفلي بهدوء حتى لو عيّط. ومتفتحيهاش تاني عشان العياط.','تجاهلي العياط واقعدي جنبه من غير كلام كتير.','أول ما يهدى: نشاط جاهز معاكي على طول.'],
+    age:{a:'منظمة الصحة العالمية بتنصح بساعة شاشة في اليوم بالكتير من سنتين لـ٤، وكل ما تقل أحسن. شيلي الموبايل من قدامه وشتّتيه بحاجة تانية.', b:'عدّاد صوتي: «لما الجرس يرن نقفل». الجرس هو اللي بيقفل، مش ماما.', c:'اتفقوا قبلها: «حلقتين وبعدين نعمل نشاط». وخليه هو اللي يقفل.'},
+    say:'«الوقت خلص. [إنت زعلان|إنتي زعلانة]، أنا فاهمة. يلا نعمل نشاط سوا.»',
+    prevent:['مفيش شاشة على الأكل وقبل النوم بساعة.','الشاشة متبقاش مكافأة.','نشاط «[يكمّل|تكمّل] لوحده» في غرس بديل لما تكوني مشغولة.'],
+    doc:'لو مفيش أي اهتمام بالناس أو باللعب غير الشاشة، أو تأخر واضح في الكلام.'}
+];
+
+/* ---------- star chart ---------- */
+const STAR_GOAL = {k:'wait', t:'أستنى دوري', d:'كل مرة {n} [يستنى|تستنى] دور[ه|ها] من غير ما [ياخد|تاخد] أو [يزعق|تزعق]، نجمة.'};
+const STAR_N = age => age <= 2 ? 3 : age === 3 ? 4 : 5;
+const REWARDS = ['نعمل كيكة سوا','خروجة جنينة مع ماما','حدوتة زيادة قبل النوم','نلعب استغماية','[يختار|تختار] نشاط بكرة'];
+
+function renderDaily(ctx){
+  const {kid, idx, DM} = ctx, date = ctx.today.date;
+  S.dt = S.dt || {}; S.en = S.en || {}; S.dc = S.dc || {}; S.stars = S.stars || {};
+  const wdNum = new Date(date + 'T00:00:00Z').getUTCDay();
+  const type = S.dt[date] || (wdNum === 5 || wdNum === 6 ? 'weekend' : 'home'), en = S.en[date] || 'mid';
+  const dc = ((S.dc[idx] = S.dc[idx] || {})[date] = S.dc[idx][date] || {});
+  const blocks = dayBlocks(type, en, kid, ctx);
+  const isOn = b => b.act && b.k === 'act' ? !!DM[b.act.id] : !!dc[b.k];
+  const n = blocks.filter(isOn).length;
+  const doneAll = n === blocks.length;
+  $('#mnDay').innerHTML = `<div class="dy-head"><div><span class="eyebrow">خطة النهارده لـ${esc(kid.name)}، ${ctx.today.wd} ${toAr(ctx.today.day)} يناير</span><h2 class="ttl">يومنا النهارده</h2></div><div class="dy-ring" style="--p:${Math.round(n / blocks.length * 100)}"><b>${toAr(n)}/${toAr(blocks.length)}</b></div></div>
+  <p class="dy-q">النهارده يوم إيه؟</p><div class="dy-types" role="radiogroup" aria-label="نوع اليوم">${Object.entries(DAY_TYPES).map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === type}" data-dy-type="${k}"><span>${v.i}</span>${esc(fillK(v.t, kid))}</button>`).join('')}</div>
+  <p class="dy-q">وطاقتك إنتي؟</p><div class="dy-en" role="radiogroup" aria-label="طاقة ماما">${Object.entries(ENERGY).map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === en}" data-dy-en="${k}">${v.i} ${v.t}</button>`).join('')}</div>
+  ${en === 'low' ? `<div class="dy-low">💚 <b>النسخة الأساسية بس.</b> وقت خاص وروتين نوم = يوم كامل، وبيتحسب في الأيام اللي ورا بعض. إنتي مش مقصّرة.</div>` : ''}
+  <ol class="dy-list">${blocks.map(b => `<li class="dy-it ${isOn(b) ? 'on' : ''}"><button type="button" class="dy-chk" data-dy-chk="${b.k}"${b.act && b.k === 'act' ? ` data-dy-act="${b.act.id}"` : ''} aria-pressed="${isOn(b)}" aria-label="${isOn(b) ? 'اتعمل' : 'علّمي إنه اتعمل'}: ${esc(b.t)}"></button><span class="dy-ic">${b.ic}</span><div class="dy-tx"><small>${b.w}</small><b>${esc(b.t)}</b><p>${esc(b.d)}</p>${b.extra ? `<p class="dy-solo">🧩 ${esc(b.extra)}</p>` : ''}${b.act ? `<a class="btn btn-green btn-sm" href="#activity-${b.act.id}">افتحي النشاط (${mins(b.act.min)})</a>` : ''}</div></li>`).join('')}</ol>
+  ${doneAll ? `<div class="dy-done">🌱 خلّصتوا يوم كامل! ${esc(kid.name)} ${kid.g === 'g' ? 'خدت' : 'خد'} ورقة جديدة في الشجرة.</div>` : ''}`;
+  /* SOS side box */
+  $('#mnSosBox').innerHTML = `<h2 class="ttl mn-h2">أعمل إيه دلوقتي؟ 🆘</h2><p class="muted" style="font-size:14.5px">اختاري الموقف، وخدي ٤ خطوات وجملة تقوليها، على سن ${esc(kid.name)}.</p><div class="sos-chips">${SOS.map((s, i) => `<button type="button" data-sos="${i}">${s.i} ${esc(s.t)}</button>`).join('')}</div>`;
+  /* stars */
+  const st = S.stars[idx] = S.stars[idx] || {n:0, r:0}, goal = STAR_N(kid.age);
+  const full = st.n >= goal;
+  $('#mnStars').innerHTML = `<h2 class="ttl mn-h2">لوحة نجوم ${esc(kid.name)} ⭐</h2><p style="font-size:15px"><b>مهارة يناير: «${STAR_GOAL.t}»</b><br><span class="muted">${esc(fillK(STAR_GOAL.d, kid))}</span></p>
+    <div class="st-row">${Array.from({length: goal}, (_, i) => `<button type="button" class="st ${i < st.n ? 'on' : ''}" data-star="${i}" aria-label="نجمة ${toAr(i + 1)}">★</button>`).join('')}</div>
+    <label class="st-lbl" for="stRew">لما ${kid.g === 'g' ? 'تكمّل' : 'يكمّل'} ${toAr(goal)} نجوم:</label><select class="input" id="stRew">${REWARDS.map((r, i) => `<option value="${i}"${i === st.r ? ' selected' : ''}>${esc(fillK(r, kid))}</option>`).join('')}</select>
+    ${full ? `<div class="dy-done" style="margin-top:10px">🎉 ${esc(kid.name)} ${kid.g === 'g' ? 'كمّلت' : 'كمّل'} اللوحة! وقت «${esc(fillK(REWARDS.at(st.r), kid))}». <button type="button" class="btn btn-ghost btn-sm" data-star-reset>لوحة جديدة</button></div>` : ''}
+    <p class="muted" style="font-size:13px;margin-top:8px">${kid.age <= 2 ? 'في سن سنتين النجمة لازم تكون في نفس اللحظة، عشان مش فاهم «بكرة».' : 'المكافأة نشاط مع ماما مش لعبة ولا حلويات. ولما السلوك يبقى عادة (٢ لـ٤ أسابيع)، نشيل اللوحة.'}</p>
+    <div class="row-btns" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn btn-sun btn-sm" id="stDl">نزّلي اللوحة للطباعة</button></div>`;
+  ctx._kid = kid; renderDaily.ctx = ctx;
+}
+
+function openSos(i){
+  const s = SOS.at(i), kid = renderDaily.ctx._kid, band = bandOf(kid.age), F = t => esc(fillK(t, kid));
+  lastFocus = document.activeElement;
+  $('#mBody').innerHTML = `<div class="sos"><span class="eyebrow">أعمل إيه دلوقتي؟ لـ${esc(kid.name)}، ${toAr(kid.age)} ${kid.age > 2 ? 'سنين' : 'سنين'}</span><h2 class="ttl" id="mTitle">${s.i} ${F(s.t)}</h2>
+    <div class="sos-say"><small>قولي كده:</small><b>${F(s.say)}</b></div>
+    <h3>في اللحظة دي</h3><ol class="sos-steps">${s.steps.map(x => `<li>${F(x)}</li>`).join('')}</ol>
+    <div class="sos-age"><b>في سن ${esc(kid.name)}:</b> ${F(s.age[band])}</div>
+    <details class="sos-more"><summary>ليه بيحصل كده؟</summary><p>${F(s.why)}</p></details>
+    <details class="sos-more"><summary>إزاي يقل بعد كده؟</summary><ul>${s.prevent.map(x => `<li>${F(x)}</li>`).join('')}</ul></details>
+    <div class="sos-red">🚫 <b>مهما حصل:</b> مفيش ضرب، ولا شتيمة، ولا تخويف، ولا مقارنة. ولو زعقتي، قولي بعدها «أنا آسفة إني زعقت» واحضنيه. ده أهم درس.</div>
+    <p class="sos-doc">🩺 <b>اسألي الدكتور</b> ${F(s.doc)}</p>
+    <div class="row-btns" style="justify-content:flex-start"><button type="button" class="btn btn-ghost btn-sm" data-sos-back>مواقف تانية</button><button type="button" class="btn btn-ghost btn-sm" data-toast="هنا هيتحط رابط واتساب الدعم">اسألي فريق غرس</button></div></div>`;
+  modal.classList.add('open'); $('#mClose').focus();
+}
+function openSosList(){
+  const kid = renderDaily.ctx._kid; lastFocus = lastFocus || document.activeElement;
+  $('#mBody').innerHTML = `<div class="sos"><span class="eyebrow">لـ${esc(kid.name)}</span><h2 class="ttl" id="mTitle">أعمل إيه دلوقتي؟ 🆘</h2><p class="muted">اختاري اللي بيحصل دلوقتي:</p><div class="sos-grid">${SOS.map((s, i) => `<button type="button" data-sos="${i}"><span>${s.i}</span>${esc(fillK(s.t, kid))}</button>`).join('')}</div></div>`;
+  modal.classList.add('open'); $('#mClose').focus();
+}
+
+async function drawStars(){
+  const kid = renderDaily.ctx._kid, goal = STAR_N(kid.age), st = S.stars[renderDaily.ctx.idx] || {r:0};
+  try { await document.fonts.ready; } catch(e) {}
+  const cv = document.createElement('canvas'); cv.width = 1600; cv.height = 1130; const c = cv.getContext('2d');
+  c.fillStyle = '#fff8ec'; c.fillRect(0, 0, 1600, 1130);
+  c.strokeStyle = '#f5b83d'; c.lineWidth = 18; c.strokeRect(40, 40, 1520, 1050);
+  c.direction = 'rtl'; c.textAlign = 'center'; c.fillStyle = '#22301f';
+  c.font = '800 96px "Baloo Bhaijaan 2", Tajawal, sans-serif'; c.fillText(`لوحة نجوم ${kid.name}`, 800, 210);
+  c.fillStyle = '#2b7246'; c.font = '800 60px "Baloo Bhaijaan 2", Tajawal, sans-serif'; c.fillText(`«${STAR_GOAL.t}»`, 800, 320);
+  c.fillStyle = '#5b6355'; c.font = '700 36px Tajawal, sans-serif'; c.fillText('كل مرة أستنى دوري، ماما تلزّق نجمة', 800, 395);
+  const sz = goal > 4 ? 220 : 260, gap = 40, tw = goal * sz + (goal - 1) * gap, x0 = 800 + tw / 2 - sz;
+  for (let i = 0; i < goal; i++) {
+    const x = x0 - i * (sz + gap), y = 470;
+    c.fillStyle = '#fff'; c.strokeStyle = '#e9dfcb'; c.lineWidth = 6; c.beginPath(); c.roundRect(x, y, sz, sz, 36); c.fill(); c.stroke();
+    c.fillStyle = '#fdedc6'; c.beginPath(); const cx = x + sz / 2, cy = y + sz / 2, R = sz * .36, r = R * .45;
+    for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r : R; c.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } c.closePath(); c.fill();
+    c.fillStyle = '#b04824'; c.font = '800 40px "Baloo Bhaijaan 2", sans-serif'; c.fillText(toAr(i + 1), cx, y + sz - 22);
+  }
+  c.fillStyle = '#22301f'; c.font = '800 50px "Baloo Bhaijaan 2", Tajawal, sans-serif'; c.fillText(`لما أكمّل ${toAr(goal)} نجوم: ${fillK(REWARDS.at(st.r || 0), kid)} 🎁`, 800, 860);
+  c.fillStyle = '#2b7246'; c.font = '800 54px "Baloo Bhaijaan 2", sans-serif'; c.fillText('غَرْس', 800, 1010);
+  return cv;
+}
+
+function dailyClicks(e){
+  const ty = e.target.closest('[data-dy-type]'); if (ty) { const d = renderDaily.ctx.today.date; S.dt[d] = ty.dataset.dyType; save(); mineView(); return; }
+  const en = e.target.closest('[data-dy-en]'); if (en) { const d = renderDaily.ctx.today.date; S.en[d] = en.dataset.dyEn; save(); mineView(); return; }
+  const ck = e.target.closest('[data-dy-chk]'); if (ck) {
+    const {idx, DM, today} = renderDaily.ctx, dc = S.dc[idx][today.date];
+    if (ck.dataset.dyAct) { const id = ck.dataset.dyAct; if (DM[id]) delete DM[id]; else { DM[id] = Date.now(); toast('ورقة جديدة في الشجرة 🌱'); } }
+    else { const k = ck.dataset.dyChk; if (dc[k]) delete dc[k]; else dc[k] = 1; }
+    save(); mineView(); return; }
+  const so = e.target.closest('[data-sos]'); if (so) { openSos(+so.dataset.sos); return; }
+  if (e.target.closest('[data-sos-back]') || e.target.closest('#sosFab')) { openSosList(); return; }
+  const sr = e.target.closest('[data-star]'); if (sr) { const st = S.stars[renderDaily.ctx.idx]; const i = +sr.dataset.star; st.n = st.n === i + 1 ? i : i + 1; save(); mineView(); if (st.n >= STAR_N(renderDaily.ctx._kid.age)) toast('🎉 اللوحة كملت! وقت المكافأة'); else toast('⭐ نجمة! «إنت استنيت دورك، ده كان صعب وعملته»'); return; }
+  if (e.target.closest('[data-star-reset]')) { S.stars[renderDaily.ctx.idx].n = 0; save(); mineView(); return; }
+  if (e.target.closest('#stDl')) { (async () => { const cv = await drawStars(), fn = `لوحة-نجوم-${renderDaily.ctx._kid.name}.png`; await dlReady;
+    if (dlNS) { const blob = await new Promise(r => cv.toBlob(r, 'image/png')); try { await dlNS.save({filename: fn, data: blob}); toast('اتحفظت اللوحة ⭐'); } catch (er) { if (er && er.code !== 'declined') toast('التحميل مش متاح هنا'); } return; }
+    const l = document.createElement('a'); l.download = fn; l.href = cv.toDataURL('image/png'); document.body.appendChild(l); l.click(); l.remove(); })(); return; }
+}
+function dailyChange(e){ if (e.target.id === 'stRew') { S.stars[renderDaily.ctx.idx].r = +e.target.value; save(); mineView(); } }
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -2707,6 +3030,8 @@ function mineView(){
   $('#mnStats').innerHTML = [[`${toAr(doneN)}/٢٠`, `أنشطة ${esc(nm)} الشهر ده`, doneN / 20], [toAr(streak), 'أيام ورا بعض', null], [top ? SERIES[top[0]].label : '—', 'أكتر مهارة اشتغلتوا عليها', null], [toAr(left), `يوم على باقة ${MONTH.next.name}`, null]]
     .map(([v, l, p]) => `<div class="mn-stat"><b>${v}</b><span>${l}</span>${p !== null ? `<div class="mn-bar"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</div>`).join('');
   const ta = today.a;
+  const wiT = plan.findIndex(w => w.days.includes(today));
+  renderDaily({kid, idx, today, ta, DM, dayN: all.indexOf(today), fam: MONTH.weeks.at(Math.max(0, wiT)).fam});
   $('#mnToday').innerHTML = `<div class="tx"><span class="eyebrow">نشاط النهارده لـ${esc(nm)}، ${today.wd} ${toAr(today.day)} يناير</span><h2 class="ttl" style="font-size:32px">${esc(ta.t)}</h2><p class="muted">${esc(ta.d)}</p><div class="chips"><span class="chip">${mins(ta.min)}</span><span class="chip">${SERIES[ta.s].label}</span><span class="chip">${PLACES[ta.place]}</span></div><div class="row-btns" style="justify-content:flex-start;margin-top:6px"><a class="btn btn-green" href="#activity-${ta.id}">يلا نبدأ</a><button class="btn btn-ghost" type="button" data-mn-done="${ta.id}">${DM[ta.id] ? 'اتعمل ✓' : 'علّمي إنه اتعمل'}</button></div></div><div class="ill">${ILL[SER_ILL[ta.s]]()}</div>`;
   const SIB = SIB_YEAR.at(0).acts;
   $('#mnPlanNote').textContent = isFam ? 'من الأحد للخميس نشاط، والويك إند نشاط إخوات' : 'من الأحد للخميس نشاط، والويك إند لعبة عيلة';
@@ -2738,6 +3063,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('#mnAddBtn')) { $('#mnAddWrap').innerHTML = $('#mnAddWrap').innerHTML ? '' : `<form class="mn-add" id="mnAddForm"><input class="input" id="mnAddName" placeholder="اسم الطفل" maxlength="20" required><select class="input" id="mnAddAge"><option value="2">سنتين</option><option value="3">٣ سنين</option><option value="4">٤ سنين</option><option value="5">٥ سنين</option></select><select class="input" id="mnAddG"><option value="b">ولد</option><option value="g">بنت</option></select><button class="btn btn-green btn-sm" type="submit">ضيفي</button></form>`; return; }
   const b = e.target.closest('[data-mn-done]'); if (b) { const DM = doneMapOf(Math.min(S.kidIdx || 0, mineKids(true).length - 1)); const id = b.dataset.mnDone; if (DM[id]) delete DM[id]; else DM[id] = Date.now(); save(); mineView(); toast(DM[id] ? 'ورقة جديدة في الشجرة 🌱' : 'اتشال'); }
 });
+document.addEventListener('click', dailyClicks);
+document.addEventListener('change', dailyChange);
 document.addEventListener('submit', e => {
   if (e.target.id !== 'mnAddForm') return; e.preventDefault();
   const name = $('#mnAddName').value.trim(); if (!name) return;
