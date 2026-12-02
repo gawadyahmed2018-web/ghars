@@ -343,6 +343,24 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
 
+body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!important}
+.st-pic{display:block}a.st-t{color:var(--ink);text-decoration:none;font-weight:800}a.st-t:hover{color:var(--green)}
+.pd-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;padding:22px;align-items:center;margin-top:14px}
+.pd-pic svg{width:100%;height:auto;display:block}
+.pd-info h1{font-size:clamp(28px,4vw,40px);margin:4px 0 8px}.pd-d{font-size:17px;color:var(--muted)}
+.pd-price b{font-size:32px}
+.pd-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.pd-box{padding:22px}.pd-box h2{font-size:22px;margin-bottom:6px}
+.pd-list{list-style:none;padding:0;margin:0}.pd-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.pd-list a{color:var(--ink);font-weight:700}
+.pd-ol{padding-inline-start:20px;display:grid;gap:4px}
+.pd-h{font-size:26px;margin:26px 0 12px}.pd-h small{font-size:15px;font-family:Tajawal,sans-serif}
+.pd-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pd-act{background:#fff;border-radius:18px;padding:12px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;position:relative;padding-inline-start:22px}
+.pd-act .sk{position:absolute;inset-inline-start:10px;top:14px;bottom:14px;width:5px;border-radius:5px}
+.pd-act small{color:var(--muted)}.pd-act:hover{outline:2px solid var(--sun)}
+.dy-bk{color:var(--green);font-weight:800;font-size:14.5px}
+@media (max-width:760px){.pd-main{grid-template-columns:1fr}.pd-pic{max-width:340px;margin:auto}}
+
 /* store */
 .st-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--clay);color:#fff;border-radius:32px;padding:30px 34px;margin:16px 0}
 .st-hero h1{font-size:clamp(36px,5vw,56px);margin-top:10px}.st-hero p{color:var(--clay-soft);font-size:18px;max-width:620px}
@@ -1079,9 +1097,21 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
     <div class="st-chips" id="stChips" role="toolbar" aria-label="الأقسام"></div>
     <div class="st-grid" id="stGrid"></div>
   </div>
+</section>
+
+
+<!-- PRODUCT -->
+<section class="page" id="p-product">
+  <div class="wrap">
+    <div class="crumb" id="pdCrumb"></div>
+    <div class="card pd-main" id="pdMain"></div>
+    <div class="pd-blocks" id="pdBlocks"></div>
+    <div id="pdActs"></div>
+    <div id="pdRel"></div>
+  </div>
+</section>
   <button type="button" class="st-cart-btn" id="stCartBtn" hidden>🛒 السلة <b id="stCartN">٠</b></button>
   <aside class="st-cart" id="stCart" aria-label="السلة"><div class="st-cart-h"><b class="ttl">سلتك</b><button type="button" class="modal-x" data-cart-close aria-label="اقفل" style="position:static">✕</button></div><div id="stCartBody"></div></aside>
-</section>
 
 <!-- ABOUT -->
 <section class="page" id="p-about">
@@ -2480,7 +2510,7 @@ function renderDaily(ctx){
   <p class="dy-q">النهارده يوم إيه؟</p><div class="dy-types" role="radiogroup" aria-label="نوع اليوم">${Object.entries(DAY_TYPES).map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === type}" data-dy-type="${k}"><span>${v.i}</span>${esc(fillK(v.t, kid))}</button>`).join('')}</div>
   <p class="dy-q">وطاقتك إنتي؟</p><div class="dy-en" role="radiogroup" aria-label="طاقة ماما">${Object.entries(ENERGY).map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === en}" data-dy-en="${k}">${v.i} ${v.t}</button>`).join('')}</div>
   ${en === 'low' ? `<div class="dy-low">💚 <b>النسخة الأساسية بس.</b> وقت خاص وروتين نوم = يوم كامل، وبيتحسب في الأيام اللي ورا بعض. إنتي مش مقصّرة.</div>` : ''}
-  <ol class="dy-list">${blocks.map(b => `<li class="dy-it ${isOn(b) ? 'on' : ''}"><button type="button" class="dy-chk" data-dy-chk="${b.k}"${b.act && b.k === 'act' ? ` data-dy-act="${b.act.id}"` : ''} aria-pressed="${isOn(b)}" aria-label="${isOn(b) ? 'اتعمل' : 'علّمي إنه اتعمل'}: ${esc(b.t)}"></button><span class="dy-ic">${b.ic}</span><div class="dy-tx"><small>${b.w}</small><b>${esc(b.t)}</b><p>${esc(b.d)}</p>${b.extra ? `<p class="dy-solo">🧩 ${esc(b.extra)}</p>` : ''}${b.act ? `<a class="btn btn-green btn-sm" href="#activity-${b.act.id}">افتحي النشاط (${mins(b.act.min)})</a>` : ''}</div></li>`).join('')}</ol>
+  <ol class="dy-list">${blocks.map(b => `<li class="dy-it ${isOn(b) ? 'on' : ''}"><button type="button" class="dy-chk" data-dy-chk="${b.k}"${b.act && b.k === 'act' ? ` data-dy-act="${b.act.id}"` : ''} aria-pressed="${isOn(b)}" aria-label="${isOn(b) ? 'اتعمل' : 'علّمي إنه اتعمل'}: ${esc(b.t)}"></button><span class="dy-ic">${b.ic}</span><div class="dy-tx"><small>${b.w}</small><b>${esc(b.t)}</b><p>${esc(b.d)}</p>${b.extra ? `<p class="dy-solo">🧩 ${esc(b.extra)}</p>` : ''}${b.k === 'bed' ? `<p><a class="dy-bk" href="#store-bk-10tales">📚 محتاجة قصص جديدة؟ شوفي كتب متجر غرس</a></p>` : ''}${b.act ? `<a class="btn btn-green btn-sm" href="#activity-${b.act.id}">افتحي النشاط (${mins(b.act.min)})</a>` : ''}</div></li>`).join('')}</ol>
   ${doneAll ? `<div class="dy-done">🌱 خلّصتوا يوم كامل! ${esc(kid.name)} ${kid.g === 'g' ? 'خدت' : 'خد'} ورقة جديدة في الشجرة.</div>` : ''}`;
   /* SOS side box */
   $('#mnSosBox').innerHTML = `<h2 class="ttl mn-h2">أعمل إيه دلوقتي؟ 🆘</h2><p class="muted" style="font-size:14.5px">اختاري الموقف، وخدي ٤ خطوات وجملة تقوليها، على سن ${esc(kid.name)}.</p><div class="sos-chips">${SOS.map((s, i) => `<button type="button" data-sos="${i}">${s.i} ${esc(s.t)}</button>`).join('')}</div>`;
@@ -2558,8 +2588,12 @@ function dailyClicks(e){
 function dailyChange(e){ if (e.target.id === 'stRew') { S.stars[renderDaily.ctx.idx].r = +e.target.value; save(); mineView(); } }
 
 /* ---------- متجر غرس (تجريبي): منتجات حقيقية من محلات في مصر، أسعار ديسمبر ٢٠٢٦ ---------- */
-const ST_CATS = {box:'بوكسات غرس', draw:'ألوان ورسم', cut:'قص ولزق', dough:'صلصال وعجين', sci:'علوم واستكشاف', build:'بناء وتركيب'};
+const ST_CATS = {box:'بوكسات غرس', book:'كتب وقصص', draw:'ألوان ورسم', cut:'قص ولزق', dough:'صلصال وعجين', sci:'علوم واستكشاف', build:'بناء وتركيب'};
 const STORE = [
+  {id:'bk-10tales', c:'book', ic:'book', t:'مجموعة ١٠ قصص أطفال بالعربي (حكايات تعليمية)', b:'بدون ناشر محدد', d:'١٠ قصص قصيرة بجمل بسيطة. بداية رخيصة لمكتبة البيت وروتين قصة النوم.', age:'من ٣ سنين', price:85, shop:'جوميا', url:'https://www.jumia.com.eg/children-teens/generic/'},
+  {id:'bk-10values', c:'book', ic:'book2', t:'مجموعة ١٠ قصص أطفال بالعربي عن القيم والأخلاق', b:'بدون ناشر محدد', d:'قصص قصيرة عن الصدق والمشاركة والأدب. تنفع مع قيمة الشهر في غرس.', age:'من ٣ سنين', price:85, was:150, shop:'جوميا', url:'https://www.jumia.com.eg/children-teens/generic/'},
+  {id:'bk-adam', c:'book', ic:'book3', t:'«حين أكبر»، سلسلة آدم ومشمش', b:'دار السلوى', d:'من سلسلة آدم ومشمش المعروفة بالأغاني التعليمية العربي. رسوماتها مبهجة وجملها قصيرة.', age:'للصغيرين', price:410, shop:'مكتبة البلسم', url:'https://al-balsam.com/collections/best-selling?page=232'},
+  {id:'bk-egypt', c:'book', ic:'book4', t:'Our World: Egypt (عالمنا: مصر)', b:'آية خليل', d:'رحلة في يوم مصري: الأكل والمزيكا والمراكب، ومعاها كلمات عربي. بالإنجليزي، ومناسبة للعيلات اللي بتربي ولادها بلغتين.', age:'من ٣ إلى ٦ سنين', price:605, shop:'ديوان', url:'https://diwanegypt.com/product/our-world-egypt/'},
   {id:'mg-crayons', c:'draw', ic:'crayon', t:'ألوان شمع «صاروخ» ١٢ لون', b:'M&G', d:'ألوان شمع تخينة سهلة المسك، بتتغسل بالمية. مناسبة للإيد الصغيرة من سنتين.', age:'من سنتين', price:159, shop:'المنار', url:'https://elmanar.com.eg/products/m-g-chenguang-12-colors-crayons-for-toddlers-non-toxic-washable-rocket-crayons-easy-grip-washable-crayon-set-for-kids-no-agmx4175'},
   {id:'mala-crayons', c:'draw', ic:'crayon', t:'ألوان شمع MÅLA، ١٢ لون', b:'IKEA', d:'ألوان شمع مش سامة وسهلة المسك. ايكيا بتكتب إنها من ٣ سنين بسبب القطع الصغيرة.', age:'من ٣ سنين', price:129, shop:'ايكيا مصر', url:'https://www.ikea.com/eg/en/p/mala-wax-crayon-mixed-colours-00455547'},
   {id:'mg-water', c:'draw', ic:'paint', t:'ألوان مية ١٢ لون + فرشتين', b:'M&G', d:'علبة ألوان مية للمبتدئين، فيها فرشتين وجاهزة على طول.', age:'من ٣ سنين بإشراف', price:105, shop:'المنار', url:'https://elmanar.com.eg/collections/deals/products/m-g-chenguang-water-color-paint-12colors-with-2-brushes-no-apln6586'},
@@ -2581,6 +2615,28 @@ const BOXES = [
   {id:'box-art', c:'box', ic:'box', t:'بوكس الفنان الصغير', d:'كل اللي يحتاجه للرسم والقص والتشكيل في صندوق واحد. يكفّي أنشطة الفن في غرس لشهور.', age:'من ٣ سنين', items:['mg-crayons','mg-water','mg-scissors','tape','sticks','mg-dough'], price:449},
   {id:'box-sci', c:'box', ic:'box', t:'بوكس العالِم الصغير', d:'عدسة وألوان وعيدان ولاصق لأنشطة العلوم: المية والألوان والاستكشاف برّه البيت.', age:'من ٣ سنين', items:['magnifier','food-color','sticks','tape'], price:259}
 ];
+
+/* تفاصيل صفحة المنتج: ليه اخترناه، إزاي تستخدميه، الأمان */
+const PX = {
+  'mg-crayons':{why:'شكلها التخين بيناسب قبضة الطفل الصغير اللي لسه بيمسك بكف إيده كله، وبتتغسل لو اترسمت على الحيطة.', uses:['خطوط ودواير حرة على رول ورق كبير','تلوين بصمة إيده وتسمية الألوان','لعبة «هات اللون الأحمر» للألوان والكلام'], safe:'مش للأكل. خليها في علبة بعيدة عن متناوله بعد اللعب.'},
+  'mala-crayons':{why:'ألوان ثابتة وسعر حلو، من سلسلة MÅLA اللي فيها كل أدوات الرسم.', uses:['رسم العيلة في نشاط «أنا وجسمي»','تلوين أوراق الطباعة بتاعة الشهر','الرسم على رول الورق على الأرض'], safe:'ايكيا بتكتب إنها مش للأطفال تحت ٣ سنين بسبب القطع الصغيرة.'},
+  'mg-water':{why:'أرخص بداية للألوان المية، وفيها فرشتين. ممتازة لتجارب مزج الألوان.', uses:['مزج لونين وتشوفوا اللون التالت','الرسم بالمية والإسفنج','تلوين ورق شجر من البلكونة'], safe:'بإشراف ماما. فرشي جرنال أو مفرش تحت الشغل.'},
+  'mala-roll':{why:'٣٠ متر بيكفّوا شهور. الرسم الكبير على الأرض بيشغّل الجسم كله مش الإيد بس.', uses:['ترسمي حدود جسمه على الورق ويلوّنها','طريق عربيات يرسمه ويلعب عليه','مفرش للأنشطة اللي فيها ألوان'], safe:'آمن. بس ابعديه عن المية عشان مايتقطعش.'},
+  'mala-paper':{why:'ألوان ومقاسات كتير في علبة واحدة. لأنشطة القص واللزق والكروت والفوانيس.', uses:['تقطيع شرايط بالإيد قبل ما يتعلم المقص','كروت شكر للعيلة','فانوس رمضان ورق'], safe:'آمن.'},
+  'mala-chalk':{why:'الطباشير بيطلّع الطفل برّه البيت، ويشجّع على ألعاب الحركة.', uses:['حجلة على أرض البلكونة','خط يمشي عليه زي البهلوان','يرسم ضله في الشمس'], safe:'مش للأكل. اغسلوا الإيدين بعده.'},
+  'mg-scissors':{why:'أول مقص مناسب، بسنّ مدوّر وغطا. القص بيقوّي عضلات الإيد الصغيرة اللي هيكتب بيها بعدين.', uses:['يقص شرايط ورق رفيعة','يقص صور من مجلات قديمة','يقص صلصال قبل الورق'], safe:'بإشراف كامل، وقاعدة واضحة: المقص للورق بس، وبيقعد على الترابيزة.'},
+  'mala-scissors':{why:'مقص حقيقي على قد الإيد الصغيرة للطفل الأكبر اللي اتعلم القص.', uses:['قص أشكال على خط مرسوم','قص كروت الروتين بتاعة غرس','أشغال يدوية أصعب'], safe:'ايكيا بتكتب إنه من ٤ سنين وفيه حافة حادة. بإشراف.'},
+  'tape':{why:'أكتر أداة بنستخدمها في غرس: خطوط على الأرض، وتعليق رسومات، وألعاب توازن. وبيتشال من غير ما يبوّظ.', uses:['خط على الأرض يمشي عليه بتوازن','مربعات لعبة القفز','لزق رسوماته على الحيطة'], safe:'آمن. شيليه من الأرض بعد اللعب عشان محدش يتزحلق.'},
+  'sticks':{why:'بسيطة ورخيصة وليها ١٠٠ استخدام: عد، وألوان، وعرايس، وبناء.', uses:['عد العيدان وترتيبها بالألوان','عرايس صوابع بوشوش مرسومة','أشكال هندسية على الترابيزة'], safe:'خشب. اتأكدي إن مفيهاش شظايا.'},
+  'mg-dough':{why:'الصلصال من أحسن الأنشطة لتقوية عضلات الإيد، وبيهدّي الطفل وقت العصبية.', uses:['يعمل كور وتعابين ويعدّها','يطبع أشكال بأدوات المطبخ','ركن التهدئة: يعصر الصلصال لما يزعل'], safe:'بإشراف، خصوصًا مع الصغيرين اللي بيحطوا حاجات في بقهم.'},
+  'food-color':{why:'نقطة واحدة بتحوّل المية لتجربة علوم. أساسي في أنشطة المية ومزج الألوان.', uses:['مزج أزرق وأصفر تشوفوا الأخضر','كرفس أو ورقة في مية ملوّنة','بركان بيكنج صودا ملوّن'], safe:'بإشراف ماما. بيبقّع الهدوم.'},
+  'magnifier':{why:'بتحوّل البلكونة أو الجنينة لمعمل. بتشجع الملاحظة والأسئلة.', uses:['يتفرج على النمل وورق الشجر','يقارن بصمات صوابعه','يدوّر على حاجات صغيرة في البيت'], safe:'متسيبهاش في الشمس عشان العدسة ممكن تحرق، ومتبصّوش بيها على الشمس أبدًا.'},
+  'duplo':{why:'مكعبات كبيرة آمنة للصغيرين، وبتكبر معاه. بتعلّم العد والألوان والتخطيط والحكي.', uses:['برج بالألوان بالترتيب','بيت للعرايس وحكاية','عد المكعبات وتقسيمها مع أخوه'], safe:'مناسبة من سنة ونص حسب الشركة.'},
+  'bk-10tales':{why:'القصة كل ليلة جزء أساسي من روتين النوم في غرس، والمجموعة دي بداية رخيصة.', uses:['قصة النوم، ٢ أو ٣ بالكتير','اسأليه: «إيه اللي هيحصل بعد كده؟»','خليه يحكيلك القصة بالصور'], safe:'—'},
+  'bk-10values':{why:'قصص قصيرة عن القيم تنفع مع قيمة الشهر ومع مكتبة المواقف.', uses:['قصة عن الصدق بعد موقف كدب','قصة عن المشاركة مع أنشطة الإخوات','اسأليه: «لو إنت مكانه كنت هتعمل إيه؟»'], safe:'—'},
+  'bk-adam':{why:'آدم ومشمش من أشهر المحتوى العربي التعليمي للصغيرين، والطفل غالبًا يعرفهم من الأغاني.', uses:['اقروها وغنوا الأغنية مع بعض','اسأليه عن الصور: «ده بيعمل إيه؟»','قصة قبل النوم'], safe:'—'},
+  'bk-egypt':{why:'بتعرّف الطفل على يوم مصري بكل تفاصيله. ممتازة للعيلات اللي بتربي ولادها بلغتين.', uses:['دوّروا في الصور على حاجات من بيتكم','نشاط «فلوكة» أو «عيش بلدي» بعد القراية','اتكلموا عن مصر بالعربي والإنجليزي'], safe:'—'}
+};
 const ST_ALL = BOXES.concat(STORE);
 const stById = id => ST_ALL.find(p => p.id === id);
 const boxWorth = b => b.items.reduce((s, i) => s + stById(i).price, 0);
@@ -2618,6 +2674,10 @@ function stIcon(k){
     bottle: W(`<rect x="62" y="40" width="36" height="56" rx="10" fill="#4f9fcf"/><rect x="70" y="24" width="20" height="18" rx="4" fill="#22301f"/><path d="M110 70c0 8 6 12 6 18a6 6 0 0 1-12 0c0-6 6-10 6-18z" fill="#4f9fcf"/>`, '#dcedf7'),
     lens: W(`<circle cx="70" cy="54" r="28" fill="#dcedf7" stroke="#22301f" stroke-width="8"/><path d="M90 74l30 30" stroke="#b04824" stroke-width="12" stroke-linecap="round"/><path d="M56 44c6-8 16-10 24-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`, '#fdedc6'),
     blocks: W(`<rect x="34" y="62" width="46" height="30" rx="4" fill="#b04824"/><rect x="80" y="62" width="46" height="30" rx="4" fill="#4f9fcf"/><rect x="56" y="32" width="46" height="30" rx="4" fill="#f5b83d"/>${[[44,62],[64,62],[90,62],[110,62],[66,32],[86,32]].map(([x,y])=>`<rect x="${x}" y="${y-6}" width="10" height="6" rx="2" fill="#22301f" opacity=".25"/>`).join('')}`, '#e0f0da'),
+    book: W(`<path d="M30 30q24-8 50 4v66q-26-12-50-4z" fill="#b04824"/><path d="M130 30q-24-8-50 4v66q26-12 50-4z" fill="#f5b83d"/><path d="M80 34v66" stroke="#22301f" stroke-width="3"/>`, '#fbe7dd'),
+    book2: W(`<path d="M30 30q24-8 50 4v66q-26-12-50-4z" fill="#2b7246"/><path d="M130 30q-24-8-50 4v66q26-12 50-4z" fill="#6fb35a"/><path d="M80 34v66" stroke="#22301f" stroke-width="3"/><path d="M104 52a8 8 0 0 1 12 0a8 8 0 0 1-6 14a8 8 0 0 1-6-14z" fill="#fff8ec"/>`, '#e0f0da'),
+    book3: W(`<rect x="44" y="22" width="72" height="80" rx="8" fill="#f5b83d"/><circle cx="80" cy="56" r="18" fill="#fff8ec"/><circle cx="74" cy="52" r="3" fill="#22301f"/><circle cx="86" cy="52" r="3" fill="#22301f"/><path d="M73 62q7 6 14 0" stroke="#22301f" stroke-width="3" fill="none"/><rect x="56" y="84" width="48" height="8" rx="4" fill="#b04824"/>`, '#dcedf7'),
+    book4: W(`<rect x="40" y="22" width="80" height="80" rx="8" fill="#4f9fcf"/><path d="M52 84h56l-10-14H62z" fill="#c98d62"/><path d="M80 40v30M80 40l16 22H80" stroke="#fff8ec" stroke-width="4" fill="#fff8ec"/><circle cx="104" cy="36" r="8" fill="#f5b83d"/>`, '#fdedc6'),
     box: W(`<path d="M30 46l50-20 50 20v46l-50 20-50-20z" fill="#c98d62"/><path d="M30 46l50 20 50-20M80 66v46" stroke="#22301f" stroke-opacity=".25" stroke-width="3" fill="none"/><path d="M58 36l50 20" stroke="#f5b83d" stroke-width="8"/><circle cx="80" cy="84" r="10" fill="#fff8ec"/><path d="M80 76c-3 3-3 9 0 12 3-3 3-9 0-12z" fill="#6fb35a"/>`, '#2b7246')
   };
   return I[k] || I.box;
@@ -2625,8 +2685,8 @@ function stIcon(k){
 function stCard(p){
   const isBox = p.c === 'box', worth = isBox ? boxWorth(p) : 0;
   const q = (S.cart || {})[p.id] || 0;
-  return `<article class="card st-card" id="sp-${p.id}"><div class="st-pic">${stIcon(p.ic)}${isBox ? '<span class="st-tag">من غرس</span>' : ''}${p.soon ? '<span class="st-tag soon">قريبًا</span>' : ''}</div>
-  <div class="st-body"><small class="muted">${isBox ? ST_CATS.box : esc(p.b) + '، ' + ST_CATS[p.c]}</small><b class="st-t">${esc(p.t)}</b><p>${esc(p.d)}</p>
+  return `<article class="card st-card" id="sp-${p.id}"><a class="st-pic" href="#product-${p.id}" aria-label="${esc(p.t)}">${stIcon(p.ic)}${isBox ? '<span class="st-tag">من غرس</span>' : ''}${p.soon ? '<span class="st-tag soon">قريبًا</span>' : ''}</a>
+  <div class="st-body"><small class="muted">${isBox ? ST_CATS.box : esc(p.b) + '، ' + ST_CATS[p.c]}</small><a class="st-t" href="#product-${p.id}">${esc(p.t)}</a><p>${esc(p.d)}</p>
   ${isBox ? `<ul class="st-in">${p.items.map(i => `<li>${esc(stById(i).t)}</li>`).join('')}${(p.extra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   <div class="st-meta"><span class="chip">${esc(p.age)}</span>${(ACT_BY_PROD[p.id] || []).length ? `<span class="chip">في ${toAr(ACT_BY_PROD[p.id].length)} ${ACT_BY_PROD[p.id].length > 2 ? 'أنشطة' : 'نشاط'}</span>` : ''}</div>
   <div class="st-price"><b>${egp(p.price)}</b>${p.was ? `<s>${egp(p.was)}</s>` : ''}${isBox && worth > p.price ? `<span class="st-save">بتوفّري ${egp(Math.round(worth - p.price))}</span>` : ''}</div>
@@ -2636,7 +2696,7 @@ function stCard(p){
 const ACT_BY_PROD = {};
 function stIndex(){ if (stIndex.done) return; stIndex.done = 1; ACTS.forEach(a => shopForTools(a).forEach(o => { (ACT_BY_PROD[o.p.id] = ACT_BY_PROD[o.p.id] || []).push(a.id); })); BOXES.forEach(b => { ACT_BY_PROD[b.id] = [...new Set(b.items.flatMap(i => ACT_BY_PROD[i] || []))]; }); }
 function renderStore(focus){
-  stIndex(); S.cart = S.cart || {}; const cat = renderStore.cat || 'all';
+  stIndex(); S.cart = S.cart || {}; if (focus && stById(focus) && renderStore.cat && renderStore.cat !== stById(focus).c) renderStore.cat = 'all'; const cat = renderStore.cat || 'all';
   $('#stChips').innerHTML = [['all','كل حاجة']].concat(Object.entries(ST_CATS)).map(([k, v]) => `<button type="button" data-st-cat="${k}" aria-pressed="${k === cat}">${v}</button>`).join('');
   const list = ST_ALL.filter(p => cat === 'all' || p.c === cat);
   $('#stGrid').innerHTML = list.map(stCard).join('');
@@ -2653,15 +2713,42 @@ function renderCart(){
 }
 function toolShopHtml(a){
   const m = shopForTools(a); if (!m.length) return '';
-  return `<div class="st-need"><b>🛒 مش عندك الأدوات دي؟</b><span>اطلبيها من متجر غرس:</span>${m.map(o => `<a href="#store-${o.p.id}">${o.plus ? '➕ ' : ''}${esc(o.p.t)} <small>${egp(o.p.price)}</small></a>`).join('')}</div>`;
+  return `<div class="st-need"><b>🛒 مش عندك الأدوات دي؟</b><span>اطلبيها من متجر غرس:</span>${m.map(o => `<a href="#product-${o.p.id}">${o.plus ? '➕ ' : ''}${esc(o.p.t)} <small>${egp(o.p.price)}</small></a>`).join('')}</div>`;
 }
 function storeClicks(e){
   const c = e.target.closest('[data-st-cat]'); if (c) { renderStore.cat = c.dataset.stCat; renderStore(); return; }
-  const a = e.target.closest('[data-cart-add]'); if (a) { const id = a.dataset.cartAdd; S.cart = S.cart || {}; S.cart[id] = (S.cart[id] || 0) + 1; save(); if (curPage === 'store') renderStore(); toast('اتضاف للسلة 🛒'); return; }
-  const d = e.target.closest('[data-cart-dec]'); if (d) { const id = d.dataset.cartDec; S.cart[id] = Math.max(0, (S.cart[id] || 0) - 1); if (!S.cart[id]) delete S.cart[id]; save(); renderStore(); return; }
+  const a = e.target.closest('[data-cart-add]'); if (a) { const id = a.dataset.cartAdd; S.cart = S.cart || {}; S.cart[id] = (S.cart[id] || 0) + 1; save(); stRefresh(); toast('اتضاف للسلة 🛒'); return; }
+  const d = e.target.closest('[data-cart-dec]'); if (d) { const id = d.dataset.cartDec; S.cart[id] = Math.max(0, (S.cart[id] || 0) - 1); if (!S.cart[id]) delete S.cart[id]; save(); stRefresh(); return; }
   if (e.target.closest('#stCartBtn')) { $('#stCart').classList.toggle('open'); return; }
   if (e.target.closest('[data-cart-close]')) { $('#stCart').classList.remove('open'); return; }
 }
+
+function qtyBtns(p){ const q = (S.cart || {})[p.id] || 0; return p.soon ? `<button type="button" class="btn btn-ghost" data-toast="هنبعتلك أول ما يجهز">بلّغيني لما يجهز</button>` : q ? `<div class="st-qty"><button type="button" data-cart-dec="${p.id}" aria-label="أقل">−</button><b>${toAr(q)}</b><button type="button" data-cart-add="${p.id}" aria-label="زوّدي">+</button></div>` : `<button type="button" class="btn btn-green" data-cart-add="${p.id}">أضيفي للسلة</button>`; }
+function renderProduct(id){
+  stIndex(); S.cart = S.cart || {};
+  const p = stById(id); if (!p) { location.replace('#store'); return; }
+  const isBox = p.c === 'box', x = PX[p.id] || {}, acts = (ACT_BY_PROD[p.id] || []).map(i => ACTS.find(a => a.id === i)).filter(Boolean);
+  const kidAge = S.child && S.child.age, fit = kidAge ? acts.filter(a => a.y.includes(kidAge)) : acts;
+  const rel = isBox ? p.items.map(stById) : ST_ALL.filter(q => q.id !== p.id && q.c === p.c).slice(0, 4);
+  const worth = isBox ? boxWorth(p) : 0;
+  $('#pdCrumb').innerHTML = `<a href="#home">الرئيسية</a> ‹ <a href="#store">المتجر</a> ‹ ${esc(p.t)}`;
+  $('#pdMain').innerHTML = `<div class="pd-pic">${stIcon(p.ic)}</div><div class="pd-info">
+    <small class="muted">${isBox ? ST_CATS.box : esc(p.b) + '، ' + ST_CATS[p.c]}</small><h1 class="ttl">${esc(p.t)}</h1><p class="pd-d">${esc(p.d)}</p>
+    <div class="chips"><span class="chip">${esc(p.age)}</span>${acts.length ? `<span class="chip">في ${toAr(acts.length)} ${acts.length > 2 ? 'أنشطة' : 'نشاط'} من غرس</span>` : ''}</div>
+    <div class="st-price pd-price"><b>${egp(p.price)}</b>${p.was ? `<s>${egp(p.was)}</s>` : ''}${isBox && worth > p.price ? `<span class="st-save">بتوفّري ${egp(Math.round(worth - p.price))}</span>` : ''}</div>
+    <p class="st-src">${isBox ? 'سعر غرس التجريبي، والبوكس لسه بيتجهز.' : `السعر من ${esc(p.shop)}، ديسمبر ٢٠٢٦، وممكن يتغيّر. <a href="${p.url}" target="_blank" rel="noopener">شوفيه عند البائع ↗</a>`}</p>
+    <div class="row-btns" style="justify-content:flex-start;margin-top:10px">${qtyBtns(p)}<a class="btn btn-ghost" href="#store">كمّلي تسوّق</a></div></div>`;
+  const blocks = [];
+  if (isBox) blocks.push(`<div class="card pd-box"><h2 class="ttl">جوّه البوكس</h2><ul class="pd-list">${p.items.map(i => { const q = stById(i); return `<li><a href="#product-${q.id}">${esc(q.t)}</a><span>${egp(q.price)}</span></li>`; }).join('')}${(p.extra || []).map(t => `<li><span>${esc(t)}</span><span class="muted">من غرس</span></li>`).join('')}</ul>${worth ? `<p class="muted" style="margin-top:8px">لو اشتريتيهم لوحدهم: ${egp(Math.round(worth * 100) / 100)}</p>` : ''}</div>`);
+  if (x.why) blocks.push(`<div class="card pd-box" style="background:var(--green-soft)"><h2 class="ttl">ليه اخترناه لغرس؟</h2><p>${esc(x.why)}</p></div>`);
+  if (x.uses) blocks.push(`<div class="card pd-box"><h2 class="ttl">٣ أفكار في البيت</h2><ol class="pd-ol">${x.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ol></div>`);
+  if (x.safe && x.safe !== '—') blocks.push(`<div class="card pd-box" style="background:var(--clay-soft)"><h2 class="ttl">للأمان</h2><p>${esc(x.safe)}</p></div>`);
+  $('#pdBlocks').innerHTML = blocks.join('');
+  $('#pdActs').innerHTML = acts.length ? `<h2 class="ttl pd-h">بيتستخدم في الأنشطة دي${kidAge && fit.length ? ` <small class="muted">(اللي على سن ${esc(kidName())} الأول)</small>` : ''}</h2><div class="pd-acts">${fit.concat(acts.filter(a => !fit.includes(a))).slice(0, 8).map(a => `<a class="pd-act" href="#activity-${a.id}"><span class="sk" style="background:${SK_COL[a.s]}"></span><b>${esc(a.t)}</b><small>${mins(a.min)}، ${ageText(a)}</small></a>`).join('')}</div>` : (p.c === 'book' ? `<h2 class="ttl pd-h">في غرس</h2><p class="muted">القصة جزء من <a href="#mine">روتين النوم</a> كل ليلة: قصتين أو تلاتة بالكتير، وبعدها «أحلى حاجة النهارده».</p>` : '');
+  $('#pdRel').innerHTML = rel.length ? `<h2 class="ttl pd-h">${isBox ? 'المنتجات اللي في البوكس' : 'ممكن يعجبك كمان'}</h2><div class="st-grid">${rel.map(stCard).join('')}</div>` : '';
+  renderCart(); document.title = p.t + ' | متجر غرس';
+}
+function stRefresh(){ if (curPage === 'store') renderStore(); else if (curPage === 'product') renderProduct(location.hash.slice(9)); else renderCart(); }
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -3341,7 +3428,7 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.fo
 $$('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
 
 /* ---------- router ---------- */
-const PAGES=['mine','checkout','home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','about'];
+const PAGES=['mine','checkout','home','activities','activity','mytree','videos','challenge','plans','parents','printables','nurseries','store','product','about'];
 let curPage='home';
 function route(){
   let h = decodeURIComponent(location.hash.slice(1)) || 'home';
@@ -3349,14 +3436,15 @@ function route(){
   if (h==='today') { location.replace('#activity-'+today.id); return; }
   if (h.startsWith('activity-')) { page='activity'; arg=h.slice(9); }
   else if (h.startsWith('store-')) { page='store'; arg=h.slice(6); }
+  else if (h.startsWith('product-')) { page='product'; arg=h.slice(8); }
   else if (h.startsWith('activities-age-')) { page='activities'; Object.assign(st,{age:h.slice(15),skill:'all',mood:'all',place:'all',time:'all'}); }
   else if (h.startsWith('activities-mood-')) { page='activities'; Object.assign(st,{mood:h.slice(16),age:S.child.age?String(S.child.age):'all',skill:'all',place:'all',time:'all'}); }
   else if (h.startsWith('activities-skill-')) { page='activities'; Object.assign(st,{skill:h.slice(17),age:S.child.age?String(S.child.age):'all',mood:'all',place:'all',time:'all'}); }
   else if (!PAGES.includes(h)) { anchor=document.getElementById(h); const pg=anchor&&anchor.closest('.page'); page=pg?pg.id.slice(2):'home'; }
-  curPage=page;
+  curPage=page; document.body.dataset.page=page;
   $$('.page').forEach(p=>p.classList.remove('on'));
   document.getElementById('p-'+page).classList.add('on');
-  $$('.nav a').forEach(a=>a.classList.toggle('active', a.dataset.r===page || (page==='activity'&&a.dataset.r==='activities')));
+  $$('.nav a').forEach(a=>a.classList.toggle('active', a.dataset.r===page || (page==='activity'&&a.dataset.r==='activities') || (page==='product'&&a.dataset.r==='store')));
   openDrawer(false);
   if(page!=='activity'){ clearInterval(timerInt); cancelAnimationFrame(dmT); }
   if(page==='activities') renderActs();
@@ -3365,8 +3453,9 @@ function route(){
   if(page==='challenge') renderWeek();
   if(page==='mine') mineView();
   if(page==='store') renderStore(arg);
+  if(page==='product') renderProduct(arg);
   if(page==='checkout'){ $('#coForm').hidden=false; $('#coDone').hidden=true; renderCheckout(); }
-  document.title = page==='home' ? 'غرس | كل يوم بذرة' : ((document.querySelector('#p-'+page+' h1')||{}).textContent||'غرس') + ' | غرس';
+  if(page!=='product') document.title = page==='home' ? 'غرس | كل يوم بذرة' : ((document.querySelector('#p-'+page+' h1')||{}).textContent||'غرس') + ' | غرس';
   if(anchor) anchor.scrollIntoView(); else if(!(page==='store'&&arg)) window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
