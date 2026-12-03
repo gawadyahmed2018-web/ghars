@@ -343,6 +343,14 @@ footer a{color:#cfd8c9}footer a:hover{color:#fff}
 .dm-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
 .dm-prog i{display:block;height:100%;background:var(--green);width:0}
 
+.ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px;background:var(--line);box-shadow:0 14px 40px rgba(34,48,31,.14)}
+.ph-hero{border-radius:36px}
+.hero-art .blob{inset:-4% -3% -6% 8%}
+.series .art.photo{padding:0;display:block;flex:none}.series .art.photo .ph{border-radius:0;box-shadow:none;aspect-ratio:16/10}
+.st-hero-ill.ph{width:300px;flex:none;border-radius:22px;box-shadow:none}
+.st-pic.photo .ph,.pd-pic .ph{border-radius:0;box-shadow:none}
+.card .ph-top{border-radius:18px;box-shadow:none;aspect-ratio:16/9;margin-bottom:12px}
+
 body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!important}
 .st-pic{display:block}a.st-t{color:var(--ink);text-decoration:none;font-weight:800}a.st-t:hover{color:var(--green)}
 .pd-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;padding:22px;align-items:center;margin-top:14px}
@@ -809,7 +817,7 @@ body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!i
 
   <div class="wrap section reveal" style="padding-top:0">
     <div class="split">
-      <div id="nurseryIll" class="card" style="padding:20px;background:var(--sky-soft)"></div>
+      <div id="nurseryIll"></div>
       <div><span class="eyebrow" style="background:var(--sky-soft);color:var(--ink)">للحضانات والمدارس</span><h2 class="ttl" style="font-size:clamp(30px,4vw,44px);margin-top:10px">منهج أنشطة جاهز لفصلك</h2>
         <p class="muted" style="font-size:19px;margin:10px 0 16px">أنشطة جماعية مرتّبة حسب السن، وخطة أسبوعية للمعلمة، وأوراق للفصل كله، كل شهر.</p>
         <a href="#nurseries" class="btn btn-ghost">اعرفي أكتر</a></div>
@@ -976,7 +984,7 @@ body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!i
           <div class="card mn-dayc" id="mnDay"></div>
           <div class="card mn-today" id="mnToday" hidden></div>
           <div class="card mn-box"><div class="mn-head"><h2 class="ttl">خطة الشهر</h2><span class="muted" id="mnPlanNote"></span></div><div id="mnPlan"></div></div>
-          <div class="card mn-box" id="mnSibsBox" hidden><div class="mn-head"><h2 class="ttl">أنشطة الإخوات 👫</h2><span class="muted">٤ في الشهر، الكبير مساعد ماما</span></div><div id="mnSibs"></div></div>
+          <div class="card mn-box" id="mnSibsBox" hidden><img class="ph ph-top" src="img/siblings-s.jpg" alt="أخت كبيرة بتساعد أخوها الصغير يبني برج مكعبات" loading="lazy"><div class="mn-head"><h2 class="ttl">أنشطة الإخوات 👫</h2><span class="muted">٤ في الشهر، الكبير مساعد ماما</span></div><div id="mnSibs"></div></div>
           <div class="card mn-box"><div class="mn-head"><h2 class="ttl">تقرير الشهر لحد دلوقتي</h2><span class="muted">التقرير الكامل بيوصلك آخر الشهر</span></div><div id="mnReport"></div></div>
         </div>
         <aside class="mn-col">
@@ -1043,7 +1051,7 @@ body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!i
 <section class="page" id="p-parents">
   <div class="wrap">
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ ركن الأهل</div>
-    <div class="page-head"><h1 class="ttl">ركن الأهل</h1><p class="muted">مقالات بتتقري في ٣ دقايق، وكل مقال فيه حاجة واحدة تقدري تجرّبيها النهارده.</p></div>
+    <div class="split" style="margin:10px 0 26px"><div class="page-head"><h1 class="ttl">ركن الأهل</h1><p class="muted">مقالات بتتقري في ٣ دقايق، وكل مقال فيه حاجة واحدة تقدري تجرّبيها النهارده.</p><a class="btn btn-ghost" href="#mine" style="margin-top:14px">أعمل إيه لما طفلي يتعصّب؟ 🆘</a></div><div id="parentsPh"></div></div>
     <div class="cats" id="artCats"></div>
     <div class="grid g3" id="allArticles"></div>
     <div style="margin-top:56px;max-width:860px"><h2 class="ttl" style="font-size:34px;margin-bottom:18px">أسئلة بتتكرر</h2><div id="faq"></div></div>
@@ -1067,7 +1075,7 @@ body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!i
       <div class="page-head"><span class="eyebrow" style="background:var(--sky-soft);color:var(--ink)">غرس للحضانات والمدارس</span><h1 class="ttl" style="margin-top:12px">منهج أنشطة جاهز لفصلك، كل شهر</h1>
         <p class="muted">وفّري على المعلمات ساعات التحضير، وادّي الأطفال يوم مليان حركة وتعلّم.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a href="#n-form" class="btn btn-green">اطلبي عرض سعر</a><span class="muted" style="font-weight:700;align-self:center">من ٤٩٩ جنيه للفصل في الشهر</span></div></div>
-      <div class="card" style="padding:20px;background:var(--sky-soft)" id="nurseryIll2"></div>
+      <div id="nurseryIll2"></div>
     </div>
     <div class="grid g3" style="margin-top:40px" id="nFeatures"></div>
     <div class="card" style="padding:34px;margin-top:40px" id="n-form">
@@ -1091,7 +1099,7 @@ body:not([data-page=store]):not([data-page=product]) .st-cart-btn{display:none!i
     <div class="crumb"><a href="#home">الرئيسية</a> ‹ المتجر</div>
     <div class="st-hero">
       <div><span class="eyebrow" style="background:var(--sun);color:var(--ink)">تجريبي</span><h1 class="ttl">متجر غرس</h1><p>أدوات أنشطة غرس في مكان واحد. اخترناها آمنة لسن طفلك، ومن محلات موجودة في مصر، وكل منتج مكتوب جنبه الأنشطة اللي بيتستخدم فيها.</p></div>
-      <svg viewBox="0 0 160 120" class="st-hero-ill" aria-hidden="true"><path d="M30 46l50-20 50 20v46l-50 20-50-20z" fill="#c98d62"/><path d="M30 46l50 20 50-20M80 66v46" stroke="#22301f" stroke-opacity=".25" stroke-width="3" fill="none"/><path d="M58 36l50 20" stroke="#f5b83d" stroke-width="8"/><circle cx="80" cy="84" r="10" fill="#fff8ec"/><path d="M80 76c-3 3-3 9 0 12 3-3 3-9 0-12z" fill="#6fb35a"/></svg>
+      <img class="st-hero-ill ph" src="img/supplies-s.jpg" alt="أدوات رسم وأشغال للأطفال: ألوان مية وألوان شمع ومقص وشريط لاصق وصلصال وعيدان" loading="lazy">
     </div>
     <div class="demo-bar">🧪 <b>المتجر تجريبي:</b> المنتجات والأسعار حقيقية من محلات أونلاين في مصر (ايكيا، المنار، كارفور، جوميا، نون) وقت ما بحثنا في ديسمبر ٢٠٢٦. الطلب لسه مش شغال، وأسعار البوكسات أسعار مبدئية.</div>
     <div class="st-chips" id="stChips" role="toolbar" aria-label="الأقسام"></div>
@@ -2513,11 +2521,11 @@ function renderDaily(ctx){
   <ol class="dy-list">${blocks.map(b => `<li class="dy-it ${isOn(b) ? 'on' : ''}"><button type="button" class="dy-chk" data-dy-chk="${b.k}"${b.act && b.k === 'act' ? ` data-dy-act="${b.act.id}"` : ''} aria-pressed="${isOn(b)}" aria-label="${isOn(b) ? 'اتعمل' : 'علّمي إنه اتعمل'}: ${esc(b.t)}"></button><span class="dy-ic">${b.ic}</span><div class="dy-tx"><small>${b.w}</small><b>${esc(b.t)}</b><p>${esc(b.d)}</p>${b.extra ? `<p class="dy-solo">🧩 ${esc(b.extra)}</p>` : ''}${b.k === 'bed' ? `<p><a class="dy-bk" href="#store-bk-10tales">📚 محتاجة قصص جديدة؟ شوفي كتب متجر غرس</a></p>` : ''}${b.act ? `<a class="btn btn-green btn-sm" href="#activity-${b.act.id}">افتحي النشاط (${mins(b.act.min)})</a>` : ''}</div></li>`).join('')}</ol>
   ${doneAll ? `<div class="dy-done">🌱 خلّصتوا يوم كامل! ${esc(kid.name)} ${kid.g === 'g' ? 'خدت' : 'خد'} ورقة جديدة في الشجرة.</div>` : ''}`;
   /* SOS side box */
-  $('#mnSosBox').innerHTML = `<h2 class="ttl mn-h2">أعمل إيه دلوقتي؟ 🆘</h2><p class="muted" style="font-size:14.5px">اختاري الموقف، وخدي ٤ خطوات وجملة تقوليها، على سن ${esc(kid.name)}.</p><div class="sos-chips">${SOS.map((s, i) => `<button type="button" data-sos="${i}">${s.i} ${esc(s.t)}</button>`).join('')}</div>`;
+  $('#mnSosBox').innerHTML = `${PH('comfort', 'أم بتحضن بنتها وهي زعلانة', 'ph-top')}<h2 class="ttl mn-h2">أعمل إيه دلوقتي؟ 🆘</h2><p class="muted" style="font-size:14.5px">اختاري الموقف، وخدي ٤ خطوات وجملة تقوليها، على سن ${esc(kid.name)}.</p><div class="sos-chips">${SOS.map((s, i) => `<button type="button" data-sos="${i}">${s.i} ${esc(s.t)}</button>`).join('')}</div>`;
   /* stars */
   const st = S.stars[idx] = S.stars[idx] || {n:0, r:0}, goal = STAR_N(kid.age);
   const full = st.n >= goal;
-  $('#mnStars').innerHTML = `<h2 class="ttl mn-h2">لوحة نجوم ${esc(kid.name)} ⭐</h2><p style="font-size:15px"><b>مهارة يناير: «${STAR_GOAL.t}»</b><br><span class="muted">${esc(fillK(STAR_GOAL.d, kid))}</span></p>
+  $('#mnStars').innerHTML = `${PH('stars', 'إيد طفل بتلزق نجمة على لوحة نجوم على التلاجة', 'ph-top')}<h2 class="ttl mn-h2">لوحة نجوم ${esc(kid.name)} ⭐</h2><p style="font-size:15px"><b>مهارة يناير: «${STAR_GOAL.t}»</b><br><span class="muted">${esc(fillK(STAR_GOAL.d, kid))}</span></p>
     <div class="st-row">${Array.from({length: goal}, (_, i) => `<button type="button" class="st ${i < st.n ? 'on' : ''}" data-star="${i}" aria-label="نجمة ${toAr(i + 1)}">★</button>`).join('')}</div>
     <label class="st-lbl" for="stRew">لما ${kid.g === 'g' ? 'تكمّل' : 'يكمّل'} ${toAr(goal)} نجوم:</label><select class="input" id="stRew">${REWARDS.map((r, i) => `<option value="${i}"${i === st.r ? ' selected' : ''}>${esc(fillK(r, kid))}</option>`).join('')}</select>
     ${full ? `<div class="dy-done" style="margin-top:10px">🎉 ${esc(kid.name)} ${kid.g === 'g' ? 'كمّلت' : 'كمّل'} اللوحة! وقت «${esc(fillK(REWARDS.at(st.r), kid))}». <button type="button" class="btn btn-ghost btn-sm" data-star-reset>لوحة جديدة</button></div>` : ''}
@@ -2611,9 +2619,9 @@ const STORE = [
 ];
 /* بوكسات غرس: تجميعة من نفس المنتجات، بسعر غرس التجريبي */
 const BOXES = [
-  {id:'box-jan', c:'box', ic:'box', t:'بوكس يناير: «أنا وجسمي»', d:'كل أدوات أنشطة يناير اللي مش في كل بيت، ومعاها كروت الروتين ولوحة النجوم مطبوعين، وشهادة التحدي.', age:'من سنتين إلى ٥', items:['mg-crayons','tape','mala-paper','sticks'], extra:['كروت روتين الصبح والنوم مطبوعة','لوحة نجوم «أستنى دوري» + ملصقات','شهادة تحدي الشهر'], price:449, soon:true},
-  {id:'box-art', c:'box', ic:'box', t:'بوكس الفنان الصغير', d:'كل اللي يحتاجه للرسم والقص والتشكيل في صندوق واحد. يكفّي أنشطة الفن في غرس لشهور.', age:'من ٣ سنين', items:['mg-crayons','mg-water','mg-scissors','tape','sticks','mg-dough'], price:449},
-  {id:'box-sci', c:'box', ic:'box', t:'بوكس العالِم الصغير', d:'عدسة وألوان وعيدان ولاصق لأنشطة العلوم: المية والألوان والاستكشاف برّه البيت.', age:'من ٣ سنين', items:['magnifier','food-color','sticks','tape'], price:259}
+  {id:'box-jan', c:'box', ic:'box', ph:'box', t:'بوكس يناير: «أنا وجسمي»', d:'كل أدوات أنشطة يناير اللي مش في كل بيت، ومعاها كروت الروتين ولوحة النجوم مطبوعين، وشهادة التحدي.', age:'من سنتين إلى ٥', items:['mg-crayons','tape','mala-paper','sticks'], extra:['كروت روتين الصبح والنوم مطبوعة','لوحة نجوم «أستنى دوري» + ملصقات','شهادة تحدي الشهر'], price:449, soon:true},
+  {id:'box-art', c:'box', ic:'box', ph:'supplies', t:'بوكس الفنان الصغير', d:'كل اللي يحتاجه للرسم والقص والتشكيل في صندوق واحد. يكفّي أنشطة الفن في غرس لشهور.', age:'من ٣ سنين', items:['mg-crayons','mg-water','mg-scissors','tape','sticks','mg-dough'], price:449},
+  {id:'box-sci', c:'box', ic:'box', ph:'sci', t:'بوكس العالِم الصغير', d:'عدسة وألوان وعيدان ولاصق لأنشطة العلوم: المية والألوان والاستكشاف برّه البيت.', age:'من ٣ سنين', items:['magnifier','food-color','sticks','tape'], price:259}
 ];
 
 /* تفاصيل صفحة المنتج: ليه اخترناه، إزاي تستخدميه، الأمان */
@@ -2685,7 +2693,7 @@ function stIcon(k){
 function stCard(p){
   const isBox = p.c === 'box', worth = isBox ? boxWorth(p) : 0;
   const q = (S.cart || {})[p.id] || 0;
-  return `<article class="card st-card" id="sp-${p.id}"><a class="st-pic" href="#product-${p.id}" aria-label="${esc(p.t)}">${stIcon(p.ic)}${isBox ? '<span class="st-tag">من غرس</span>' : ''}${p.soon ? '<span class="st-tag soon">قريبًا</span>' : ''}</a>
+  return `<article class="card st-card" id="sp-${p.id}"><a class="st-pic${p.ph ? ' photo' : ''}" href="#product-${p.id}" aria-label="${esc(p.t)}">${p.ph ? PH(p.ph, p.t) : stIcon(p.ic)}${isBox ? '<span class="st-tag">من غرس</span>' : ''}${p.soon ? '<span class="st-tag soon">قريبًا</span>' : ''}</a>
   <div class="st-body"><small class="muted">${isBox ? ST_CATS.box : esc(p.b) + '، ' + ST_CATS[p.c]}</small><a class="st-t" href="#product-${p.id}">${esc(p.t)}</a><p>${esc(p.d)}</p>
   ${isBox ? `<ul class="st-in">${p.items.map(i => `<li>${esc(stById(i).t)}</li>`).join('')}${(p.extra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   <div class="st-meta"><span class="chip">${esc(p.age)}</span>${(ACT_BY_PROD[p.id] || []).length ? `<span class="chip">في ${toAr(ACT_BY_PROD[p.id].length)} ${ACT_BY_PROD[p.id].length > 2 ? 'أنشطة' : 'نشاط'}</span>` : ''}</div>
@@ -2732,7 +2740,7 @@ function renderProduct(id){
   const rel = isBox ? p.items.map(stById) : ST_ALL.filter(q => q.id !== p.id && q.c === p.c).slice(0, 4);
   const worth = isBox ? boxWorth(p) : 0;
   $('#pdCrumb').innerHTML = `<a href="#home">الرئيسية</a> ‹ <a href="#store">المتجر</a> ‹ ${esc(p.t)}`;
-  $('#pdMain').innerHTML = `<div class="pd-pic">${stIcon(p.ic)}</div><div class="pd-info">
+  $('#pdMain').innerHTML = `<div class="pd-pic">${p.ph ? PH(p.ph, p.t) : stIcon(p.ic)}</div><div class="pd-info">
     <small class="muted">${isBox ? ST_CATS.box : esc(p.b) + '، ' + ST_CATS[p.c]}</small><h1 class="ttl">${esc(p.t)}</h1><p class="pd-d">${esc(p.d)}</p>
     <div class="chips"><span class="chip">${esc(p.age)}</span>${acts.length ? `<span class="chip">في ${toAr(acts.length)} ${acts.length > 2 ? 'أنشطة' : 'نشاط'} من غرس</span>` : ''}</div>
     <div class="st-price pd-price"><b>${egp(p.price)}</b>${p.was ? `<s>${egp(p.was)}</s>` : ''}${isBox && worth > p.price ? `<span class="st-save">بتوفّري ${egp(Math.round(worth - p.price))}</span>` : ''}</div>
@@ -2780,6 +2788,7 @@ const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catc
 let tt; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2800); }
 const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="#22301f" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 const play = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#22301f"/></svg>`;
+const SER_PH = {motor:'hero', values:'siblings', science:'sci', art:'art', letters:'bedtime', life:'table'};
 const SER_ILL = {motor:'motor', values:'values', science:'science', art:'art', letters:'letters', life:'life'};
 
 /* ---------- nav ---------- */
@@ -2822,13 +2831,15 @@ const artCard = (a, i) => `<button class="card article" data-art="${i}"><div cla
 const faqHtml = list => list.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* ---------- home ---------- */
-$('#heroIll').innerHTML = ILL.hero();
+const PH = (n, alt, cls = '', eager) => `<img class="ph ${cls}" src="img/${n}.jpg" srcset="img/${n}-s.jpg 640w, img/${n}.jpg 1200w" sizes="(max-width:700px) 92vw, 600px" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+$('#heroIll').innerHTML = PH('hero', 'أم بتبني برج كوبايات ملونة مع ابنها على أرض الصالة', 'ph-hero', 1);
 $('#probIll').innerHTML = ILL.problem();
-$('#packIll').innerHTML = ILL.pack();
-$('#plansIll').innerHTML = ILL.pack();
-$('#nurseryIll').innerHTML = ILL.nursery();
-$('#nurseryIll2').innerHTML = ILL.nursery();
-$('#aboutIll').innerHTML = ILL.about();
+$('#packIll').innerHTML = PH('box', 'بوكس أنشطة غرس مفتوح وفيه ألوان وعيدان وكروت روتين ولوحة نجوم');
+$('#plansIll').innerHTML = PH('box', 'بوكس أنشطة غرس مفتوح وفيه ألوان وعيدان وكروت روتين ولوحة نجوم');
+$('#nurseryIll').innerHTML = PH('nursery', 'معلمة حضانة قاعدة في دايرة مع أطفال بيلعبوا بكوبايات ملونة');
+$('#nurseryIll2').innerHTML = PH('nursery', 'معلمة حضانة قاعدة في دايرة مع أطفال بيلعبوا بكوبايات ملونة');
+$('#aboutIll').innerHTML = PH('art', 'بنت صغيرة بترسم بألوان مية على ترابيزة المطبخ');
+$('#parentsPh').innerHTML = PH('comfort', 'أم بتحضن بنتها وهي زعلانة وبتطبطب عليها');
 $('#heroStats').innerHTML = [[toAr(ACTS.length),'نشاط جاهز'],['٦','مهارات'],['٧','حالات'],['٤','أعمار من ٢ إلى ٥']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
 $('#stepsGrid').innerHTML = [['step1','اختاري سن طفلك','من سنتين إلى ٥ سنين. الأنشطة بتتظبط على سنّه.'],['step2','افتحي نشاط النهارده','الأدوات والخطوات ونصيحة صغيرة، كله في صفحة واحدة تتقري في دقيقة.'],['step3','العبوا سوا… وازرعوا بذرة','بعد كل نشاط، شجرة طفلك بتكبر ورقة جديدة.']]
   .map(([k,t,d],i) => `<div class="card step"><span class="num">${toAr(i+1)}</span><div class="art">${ILL[k]()}</div><h3 class="ttl" style="font-size:24px">${t}</h3><p class="muted">${d}</p></div>`).join('');
@@ -2851,7 +2862,7 @@ function tick(){ const n=new Date(), m=new Date(n); m.setHours(24,0,0,0); let s=
   const el=$('#cd'); if(el) el.innerHTML = `النشاط الجاي بعد <b>${p(h)}</b>:<b>${p(mm)}</b>:<b>${p(ss)}</b>`; }
 tick(); setInterval(tick, 1000);
 $('#seriesGrid').innerHTML = Object.entries(SERIES).map(([k,S2]) => { const n = ACTS.filter(a => a.s===k).length;
-  return `<a class="series ${S2.cls}" href="#activities-skill-${k}"><div class="art">${ILL[SER_ILL[k]]()}</div><div class="txt"><div><b>${S2.label}</b><span>${S2.desc}</span></div><span class="chip" style="color:var(--ink)">${toAr(n)} أنشطة</span></div></a>`; }).join('');
+  return `<a class="series ${S2.cls}" href="#activities-skill-${k}"><div class="art photo">${PH(SER_PH[k], S2.label)}</div><div class="txt"><div><b>${S2.label}</b><span>${S2.desc}</span></div><span class="chip" style="color:var(--ink)">${toAr(n)} أنشطة</span></div></a>`; }).join('');
 $('#homeVideos').innerHTML = VIDEOS.slice(0,3).map(v => vidCard(v,true)).join('');
 $('#allVideos').innerHTML = VIDEOS.map(v => vidCard(v)).join('');
 $('#homeArticles').innerHTML = ARTICLES.slice(0,3).map(artCard).join('');
